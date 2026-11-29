@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Systems.UnlimitedMultihits` (off by default): removes the game's per-hit limits on Poseidon's Attack and Special splashes, Artemis' Support Fire and Hestia's Cardio Gain etc. Every hit can trigger them: no one-per-strike rule, no shared cooldown, no count-per-window cap.
+- `BreakerRush.LimitWaves` in tuning (on by default): each Breaker Rush ring fires at most `MaxWaves` waves (1), instead of one at every foe it catches. Every caught foe is still knocked back.
+
+### Changed
+
+- Grape Juice: restores 10 health on pickup (was 20)
+- Hostile Environment requirement update: Demeter bucket now includes Local Climate
+
 ## [1.2.2] - 2026-11-25
 
 ### Added

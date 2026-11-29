@@ -15,6 +15,7 @@ local CONFIG_LABELS = {
 	OfferRequirements = 'Offer requirement changes',
 	ScytheSlows = "Chronos' thrown scythes can be slowed",
 	SprintFollowsMoveSpeed = 'Sprint speed follows move speed',
+	UnlimitedMultihits = 'Remove per-hit limits on Poseidon splashes, Supporting Fire and Hestia Magick on hit',
 	WrathOfOlympus = 'Wrath of Olympus support',
 	MoreDashBoons = 'More Dash Boons support',
 	AnkhSwapSecondaries = 'Ankh Scepter: Attack draws foes in, Special launches shades',

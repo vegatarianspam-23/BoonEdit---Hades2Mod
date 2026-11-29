@@ -124,7 +124,7 @@ BOON_EDIT_REQUIREMENTS = {
 	} } },
 	{ Trait = 'SelfCastBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'AresExCastBoon', 'AresCastBoon' },
-		{ 'CastNovaBoon', 'DemeterCastBoon' },
+		{ 'CastNovaBoon', 'DemeterCastBoon', 'CastAttachBoon' },
 	} } },
 	{ Trait = 'AllCloseBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		Group('PoseidonCoreTraits'),

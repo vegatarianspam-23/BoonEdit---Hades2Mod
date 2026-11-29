@@ -944,7 +944,6 @@ if boon_edit_on('MoreDashBoons') then
 	local function blink(name, description)
 		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = description }
 	end
-
 	boon_text({
 		Traits = {
 			SWuFlameBlinkBoon = blink('Flame Blink',
@@ -954,7 +953,7 @@ if boon_edit_on('MoreDashBoons') then
 				math.floor(mod.tuning.MoreDashBoons.FlutterCharmChance * 100 + 0.5) ..
 				'% chance to inflict {$Keywords.Charm}.'),
 			SWuThunderBlinkBoon = blink('Thunder Blink',
-				'Creates chain-lightning from your dash trail.'),
+				'Foes caught in your dash trail are struck by chain-lightning.'),
 			SWuCrystalBlinkBoon = blink('Crystal Blink',
 				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',

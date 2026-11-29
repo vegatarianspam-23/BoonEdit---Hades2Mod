@@ -62,7 +62,7 @@ mod.tuning.FestiveFog = {
 }
 
 mod.tuning.GrapeJuice = {
-	Heal = 20,
+	Heal = 10,
 }
 
 mod.tuning.PowerSurge = {
@@ -843,6 +843,9 @@ mod.tuning.BreakerRush = {
 
 	ChainDelay = 0.15,
 
+	LimitWaves = true,
+	MaxWaves = 1,
+
 	ImpactFx = 'SWuBreakerRushCircle',
 	ImpactRadius = 260,
 	RingScale = 1.0,
@@ -1028,6 +1031,12 @@ mod.tuning.MoreDashBoons = {
 	FlutterProjectile = 'BlinkTrailProjectileAphrodite',
 	FlutterCharmChance = 0.15,
 
+	ThunderSpark = 'BlinkTrailZeusSpark',
+	ThunderRadius = 70,
+	ThunderInterval = 0.1,
+	ThunderLinger = 0.5,
+	ThunderCap = 8,
+
 	CrystalProjectile = 'BlinkTrailDemeterProjectileTracking',
 	CrystalEffect = 'ChillEffect',
 
@@ -1045,7 +1054,9 @@ mod.tuning.MoreDashBoons = {
 	WaveProjectile = 'PoseidonBlinkWave',
 	WaveInterval = 0.25,
 	WaveGrace = 0.3,
-	WaveCap = 2,
+	WaveCap = 4,
+	WaveSpread = 20,
+	WaveRange = 2,
 
 	BlindingEffect = 'ArtemisBoonHuntersMark',
 

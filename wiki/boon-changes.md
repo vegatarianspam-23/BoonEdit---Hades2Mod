@@ -39,7 +39,7 @@
 ## Dionysus
 
 - **Happy Haze** — Also reduces damage taken while standing in the fog, by the same amount as its damage bonus.
-- **Grape Juice** — Also restores 20 health on pickup.
+- **Grape Juice** — Also restores 10 health on pickup.
 
 ## Hades
 

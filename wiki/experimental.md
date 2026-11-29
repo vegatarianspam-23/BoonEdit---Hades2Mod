@@ -32,7 +32,7 @@ Each entry can be switched on in the config, under `Experimental`.
   - **Flawless Execution** and **Distress Call** both removed as Hermes legendaries.
   - **Paid Dues** also counts Water boons, and **Double Time** also counts Air boons, for their requirement and the 8-boon guarantee.
 
-- **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed). Every dash boon is replaced by a copy, and like a core slot you're offered only one, or two while you hold Family Trade (MoreDuos); each one you hold fires from the same dash.
+- **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed).
   - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor).
   - **Flutter Blink** — arrows repeat with Ripple Effect.
   - **Sworn Blink** — compatible with MoreDuos Volcanic Rift.

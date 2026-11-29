@@ -145,6 +145,7 @@ local config = {
     OfferRequirements = true;
     ScytheSlows = true;
     SprintFollowsMoveSpeed = true;
+    UnlimitedMultihits = false;
   };
 
   Experimental = {

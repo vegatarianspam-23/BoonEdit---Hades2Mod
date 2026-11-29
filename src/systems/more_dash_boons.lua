@@ -75,7 +75,7 @@ local MORE_DASH_OVERRIDES = {
 		trait.OnEnemyDamagedAction = {
 			ValidProjectiles = { tuning.CrystalProjectile },
 			ValidProjectilesLookup = game.ToLookup({ tuning.CrystalProjectile }),
-			FunctionName = 'ApplyRoot',
+			FunctionName = _PLUGIN.guid .. '.SWuCrystalBlink',
 			Args = { EffectName = tuning.CrystalEffect },
 		}
 	end,
@@ -94,6 +94,11 @@ local MORE_DASH_OVERRIDES = {
 	SWuWaveBlinkBoon = function(trait)
 		local action = trait[MORE_DASH_ON_SPRINT]
 		if action then action.FunctionName = _PLUGIN.guid .. '.SWuWaveBlink' end
+	end,
+
+	SWuThunderBlinkBoon = function(trait)
+		local action = trait[MORE_DASH_ON_SPRINT]
+		if action then action.FunctionName = _PLUGIN.guid .. '.SWuThunderBlink' end
 	end,
 
 	SWuBlindingBlinkBoon = function(trait)
@@ -567,6 +572,10 @@ once('MoreDashBoonsProjectiles', function()
 
 		local tuning = mod.tuning.MoreDashBoons
 		if args.Name == tuning.SwornProjectile and more_dash_holds('SWuSwornBlinkBoon') then return nil end
+		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId
+			and more_dash_holds('SWuThunderBlinkBoon') then
+			return nil
+		end
 
 		if args.Name == tuning.VolcanicMine and more_dash_holds('SWuVolcanicBlinkBoon') then
 			return more_dash_mine_blast(args, tuning)
@@ -579,14 +588,22 @@ end)
 local function more_dash_wave(args, tuning)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or hero.IsDead then return end
-	game.CreateProjectileFromUnit({
-		Name = args.ProjectileName or tuning.WaveProjectile,
-		Id = hero.ObjectId,
-		Angle = game.GetAngle({ Id = hero.ObjectId }) or 0,
-		FireFromTarget = true,
-		DamageMultiplier = args.DamageMultiplier,
-		ProjectileCap = tuning.WaveCap,
-	})
+	local name = args.ProjectileName or tuning.WaveProjectile
+	local facing = game.GetAngle({ Id = hero.ObjectId }) or 0
+	local range = game.GetBaseDataValue({ Type = 'Projectile', Name = name, Property = 'Range' })
+	local properties = type(range) == 'number' and { Range = range * tuning.WaveRange } or nil
+
+	for _, offset in ipairs({ -tuning.WaveSpread, tuning.WaveSpread }) do
+		game.CreateProjectileFromUnit({
+			Name = name,
+			Id = hero.ObjectId,
+			Angle = facing + offset,
+			FireFromTarget = true,
+			DamageMultiplier = args.DamageMultiplier,
+			ProjectileCap = tuning.WaveCap,
+			DataProperties = properties,
+		})
+	end
 end
 
 
@@ -679,7 +696,7 @@ end
 function more_dash_flutter_held()
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or not more_dash_live() then return end
-	local names = { SWuFlutterBlinkBoon = true, [MORE_DASH_GUID .. '-AphroditeBlinkTrailBoon'] = true }
+	local names ={ SWuFlutterBlinkBoon = true, [MORE_DASH_GUID .. '-AphroditeBlinkTrailBoon'] = true }
 	for _, trait in ipairs(hero.Traits or {}) do
 		if names[trait.Name] and not trait.OnEnemyDamagedAction then
 			trait.OnEnemyDamagedAction = more_dash_flutter_action(mod.tuning.MoreDashBoons)
@@ -693,4 +710,102 @@ function mod.SWuFlutterBlink(enemy)
 	if is_allied_summon(enemy) then return end
 	if not rolls(mod.tuning.MoreDashBoons.FlutterCharmChance) then return end
 	game.thread(obsession_try_charm, enemy)
+end
+
+
+function mod.SWuCrystalBlink(enemy, functionArgs, triggerArgs)
+	if not more_dash_live() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	return game.ApplyRoot(enemy, functionArgs, triggerArgs)
+end
+
+
+local function more_dash_segment_distance(point, a, b)
+	local dx, dy = b.X - a.X, b.Y - a.Y
+	local length = dx * dx + dy * dy
+	local t = 0
+	if length > 0 then
+		t = math.max(0, math.min(1, ((point.X - a.X) * dx + (point.Y - a.Y) * dy) / length))
+	end
+	local x, y = a.X + t * dx - point.X, a.Y + t * dy - point.Y
+	return math.sqrt(x * x + y * y)
+end
+
+
+local function more_dash_in_trail(point, trail, radius)
+	if #trail == 1 then return more_dash_segment_distance(point, trail[1], trail[1]) <= radius end
+	for i = 2, #trail do
+		if more_dash_segment_distance(point, trail[i - 1], trail[i]) <= radius then return true end
+	end
+	return false
+end
+
+
+local function more_dash_thunder_strike(args, tuning, trail, struck)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or hero.IsDead then return end
+	for _, enemy in pairs(game.ActiveEnemies or {}) do
+		local id = enemy.ObjectId
+		if id and not struck[id] and not enemy.IsDead and not boon_ignores(enemy) and not is_allied_summon(enemy) then
+			local here = game.GetLocation({ Id = id })
+			if type(here) == 'table' and here.X and more_dash_in_trail(here, trail, tuning.ThunderRadius) then
+				struck[id] = true
+				local properties = {
+					NumJumps = (game.GetBaseDataValue({ Type = 'Projectile', Name = tuning.ThunderSpark, Property = 'NumJumps' }) or 0)
+						+ game.GetTotalHeroTraitValue('ZeusSparkBonusBounces'),
+				}
+				if game.HeroHasTrait('ReboundingSparkBoon') then
+					properties.AllowRepeatedOwnerJumpHit = true
+					properties.AffectsSelf = true
+				end
+				game.CreateProjectileFromUnit({
+					Name = tuning.ThunderSpark,
+					Id = hero.ObjectId,
+					DestinationId = id,
+					FireFromTarget = true,
+					DamageMultiplier = args.DamageMultiplier,
+					ProjectileCap = tuning.ThunderCap,
+					DataProperties = properties,
+				})
+			end
+		end
+	end
+end
+
+
+function mod.SWuThunderBlink(args)
+	local zerp = MORE_DASH_GUID .. '.StartZeusBlink'
+	if not more_dash_live() then
+		return game.CallFunctionName(zerp, args)
+	end
+	game.thread(game.CallFunctionName, zerp, args)
+
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	local state = game.MapState
+	if not hero or not state then return end
+	local run = (state.SWuThunderRun or 0) + 1
+	state.SWuThunderRun = run
+
+	local tuning = mod.tuning.MoreDashBoons
+	local start = game.GetLocation({ Id = hero.ObjectId })
+	if type(start) ~= 'table' or not start.X then return end
+	local trail, struck = { { X = start.X, Y = start.Y } }, {}
+	local regen = game.GetWeaponDataValue({ Id = hero.ObjectId, WeaponName = 'WeaponBlink', Property = 'ClipRegenInterval' }) or 0
+	local blink = game.GetWeaponDataValue({ Id = hero.ObjectId, WeaponName = 'WeaponBlink', Property = 'BlinkDuration' }) or 0
+	local drawUntil = game._worldTime + regen + blink - 0.1
+	local fadeAt = drawUntil + tuning.ThunderLinger
+
+	more_dash_thunder_strike(args, tuning, trail, struck)
+	while game.MapState == state and game._worldTime < fadeAt do
+		game.wait(tuning.ThunderInterval, 'BlinkTrailPresentation')
+		if not more_dash_holds('SWuThunderBlinkBoon') then break end
+		if game._worldTime < drawUntil and state.SWuThunderRun == run then
+			local here = game.GetLocation({ Id = hero.ObjectId })
+			if type(here) == 'table' and here.X then
+				local last = trail[#trail]
+				local dx, dy = here.X - last.X, here.Y - last.Y
+				if dx * dx + dy * dy > 1 then table.insert(trail, { X = here.X, Y = here.Y }) end
+			end
+		end
+		more_dash_thunder_strike(args, tuning, trail, struck)
+	end
 end

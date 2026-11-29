@@ -126,11 +126,16 @@ function breaker_rush_splash()
 
 	arterial_spray_begin({ ProjectileName = traitArgs.ProjectileName })
 
+	local limit = tuning.LimitWaves and tuning.MaxWaves or math.huge
+	local fired = 0
+
 	local ok, err = pcall(function()
 		for _, unit in ipairs(caught) do
 			local angle = game.GetAngleBetween({ DestinationId = unit.ObjectId, Id = hero.ObjectId })
 
 			for i = 1, count do
+				if fired >= limit then break end
+				fired = fired + 1
 				game.CreateProjectileFromUnit({
 					Name = traitArgs.ProjectileName,
 					Id = hero.ObjectId,

@@ -52,7 +52,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **Hereditary Bane** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush or Rousing Reception.
 - **Hostile Environment**
   - Meat Grinder, Sword Ring
-  - Arctic Gale, Arctic Ring
+  - Arctic Gale, Arctic Ring, Local Climate
 - **Incandescent Aura**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Rousing Reception
   - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
