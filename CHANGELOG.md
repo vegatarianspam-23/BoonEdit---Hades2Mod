@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-11-30
+
 ### Added
 
 - `Systems.UnlimitedMultihits` (off by default): removes the game's per-hit limits on Poseidon's Attack and Special splashes, Artemis' Support Fire and Hestia's Cardio Gain etc. Every hit can trigger them: no one-per-strike rule, no shared cooldown, no count-per-window cap.
@@ -234,6 +236,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.2.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.1...1.2.2
 [1.2.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.1.6...1.2.0
