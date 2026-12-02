@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-01
+
 ### Changed
 
 - Local Climate (reworked): Your casts now form around you and follow you (moved from Hostile Environment). Gain a flat damage bonus for your casts. Exclusions added with Glowing Coal, Lightning Lance, Tipsy Shot and Howling Soul.
@@ -245,6 +247,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.2.4]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.1...1.2.2
 [1.2.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.0...1.2.1
