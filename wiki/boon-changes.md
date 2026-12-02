@@ -29,7 +29,7 @@
 
 ## Demeter
 
-- **Local Climate** — Also applies to your normal cast.
+- **Local Climate** — Your casts form around you and follow you. Your casts do +20/30/40/50% damage (no longer doubled while you are in the binding circle).
 - **Snow Queen** — Fires at the start of each encounter instead of each location, without priming more mana.
 - **Steady Growth** — Now also rarifies a boon on pickup as well.
 - **Tranquil Gain** — New Effect: when channeling your Omega moves for 0.5 seconds, rapidly restore mana.
@@ -118,7 +118,7 @@
 - **Ecstatic Obsession** replaced with **Nervous Wreck** (Aphrodite x Hera): same effect as before (as Aphrodite's legendary), but kept Ecstatic Obession's old requirements.
 - **Glorious Disaster** (Apollo × Zeus) — No longer needs the extra channeled Magick.
 - **Hearty Appetite** — Additionally grants a large healing drop on pickup, and again every 5 encounters, and all healing is improved by 50% tonight.
-- **Hostile Environment** (Demeter × Ares) — Additionally, your regular cast also follows you around. With Circe's Staff aspect, also follows Familiars. Now compatible with Glowing Coal, Lightning Lance, Tipsy Shot, Howling Soul, and also Prominence Flare and Volcanic Crown.
+- **Hostile Environment** (Demeter × Ares) — Reworked: your Blade Rifts and Demeter storms converge into one storm that hunts down the nearest foe, and each rift/storm projectile lasts 2x as long.
 - **Killer Current** (Zeus × Poseidon) — New Effect: Froth-afflicted foes have a 30% chance of being struck by lightning after taking damage (30 damage per bolt).
 - **Love Handles** replaced with **Smoldering Forge** (Aphrodite × Hephaestus) — striking a foe with Glow with Weapon has a 25% chance to create a Heartthrob.
 - **Natural Selection** (Demeter × Poseidon) — New Effect: on pickup, gain 3 triple-poms. Every 8 encounters, gain another one.

@@ -342,15 +342,46 @@ function more_dash_cap(hero)
 end
 
 
+local moreDashNames = nil
+
+function more_dash_is_blink(trait)
+	if type(trait) ~= 'table' then return false end
+	if trait[MORE_DASH_ON_SPRINT] then return true end
+	if not moreDashNames then
+		moreDashNames = {}
+		for _, copy in ipairs(MORE_DASH_COPIES) do
+			moreDashNames[copy.Name] = true
+			moreDashNames[more_dash_source(copy)] = true
+		end
+	end
+	return moreDashNames[trait.Name] == true
+end
+
+
 function mod.SWuMoreDashLimit(source)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero then return true end
-	local held = 0
+	local held, seen = 0, {}
 	for _, trait in ipairs(hero.Traits or {}) do
-		if trait[MORE_DASH_ON_SPRINT] and not (source and trait.Name == source.Name) then held = held + 1 end
+		local name = trait.Name
+		if more_dash_is_blink(trait) and not seen[name] and not (source and name == source.Name) then
+			seen[name] = true
+			held = held + 1
+		end
 	end
 	return held < more_dash_cap(hero)
 end
+
+
+once('MoreDashBoonsLimit', function()
+	modutil.mod.Path.Wrap('IsTraitEligible', function(base, traitData, args)
+		if boon_edit_mod_present(MORE_DASH_GUID) and more_dash_live() and more_dash_is_blink(traitData)
+			and not mod.SWuMoreDashLimit(traitData) then
+			return false
+		end
+		return base(traitData, args)
+	end)
+end)
 
 
 function more_dash_trail_hook()

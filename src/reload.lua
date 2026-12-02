@@ -840,6 +840,50 @@ function sjson_HestiaVfx(data)
 end
 
 
+function sjson_AresVfx(data)
+	if not data or not data.Animations then return end
+
+	local existing = {}
+	for _, animation in ipairs(data.Animations) do
+		existing[animation.Name] = true
+	end
+
+	local tuning = mod.tuning.HostileEnvironment
+	local fx = tuning.RiftFx
+	if existing[fx.In] then return end
+
+	local function color(c)
+		return sjson.to_object({ Red = c.Red, Green = c.Green, Blue = c.Blue }, { 'Red', 'Green', 'Blue' })
+	end
+	local function particle(name)
+		return sjson.to_object({ Name = name }, { 'Name' })
+	end
+
+	local copies = {
+		{ Name = fx.In, InheritFrom = 'AresBladeSpinIn', ChainTo = fx.Spin, VisualFx = fx.Particles, Hue = tuning.RiftHue },
+		{ Name = fx.Spin, InheritFrom = 'AresBladeSpin', ChainTo = fx.Out, VisualFx = fx.Particles, Hue = tuning.RiftHue },
+		{ Name = fx.Out, InheritFrom = 'AresBladeSpinOut', VisualFx = fx.Particles, Hue = tuning.RiftHue },
+		{
+			Name = fx.Particles,
+			InheritFrom = 'AresBladeSpinParticles',
+			Random = {
+				particle('AresBladeSpinParticleA'),
+				particle('AresBladeSpinParticleB'),
+				particle(fx.Slice),
+				particle('AresBladeSpinParticleD'),
+			},
+		},
+		{ Name = fx.Slice, InheritFrom = 'AresBladeSpinParticleC', Color = color(tuning.RiftColor) },
+		{ Name = fx.Shadow, InheritFrom = 'AresBladeSpinShadow', VisualFx = fx.GlowRing },
+		{ Name = fx.GlowRing, InheritFrom = 'AresBladeSpinGlowRing', Color = color(tuning.RiftColor) },
+	}
+
+	for _, copy in ipairs(copies) do
+		table.insert(data.Animations, sjson.to_object(copy, { 'Name', 'InheritFrom' }))
+	end
+end
+
+
 function sjson_CastVfx(data)
 	if not data or not data.Animations then return end
 

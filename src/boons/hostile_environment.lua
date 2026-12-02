@@ -1,260 +1,301 @@
 ---@meta _
 
 
-once('HostileEnvironmentCastFollows', function()
-	modutil.mod.Path.Wrap("CheckCastDetach", function(base, weaponData, args, triggerArgs)
-		if hostile_environment_keeps_cast() then return end
-		return base(weaponData, args, triggerArgs)
-	end)
+once('HostileEnvironmentHunters', function()
+	if not boon_edit_on('HostileEnvironment') then return end
 
-	modutil.mod.Path.Wrap("HestiaCastDefense", function(base, weaponData, traitArgs, triggerArgs)
-		base(weaponData, traitArgs, triggerArgs)
-		cast_defense_follows_caster()
-	end)
+	local duo = game.TraitData.SelfCastBoon
+	duo.OnProjectileArmFunction = nil
+	duo.OnWeaponFiredFunctions = nil
+	duo.OnWeaponChargeCanceledFunctions = nil
+	duo.PropertyChanges = nil
+	duo.AddOutgoingDamageModifiers = nil
+	duo.StatLines = { 'BoonEditHuntingDurationStatDisplay' }
+	duo.HuntingDurationMultiplier = mod.tuning.HostileEnvironment.DurationMultiplier
+	duo.ExtractValues = {
+		{ Key = 'HuntingDurationMultiplier', ExtractAs = 'TooltipHuntingDuration', Format = 'PercentDelta' },
+	}
 
-	modutil.mod.Path.Wrap("CheckFamiliarLink", function(base, weaponData, functionArgs, triggerArgs)
-		base(weaponData, functionArgs, triggerArgs)
-		familiar_cast_follows_familiar()
-	end)
-
-	modutil.mod.Path.Wrap("DemeterCastBlast", function(base, weaponData, traitArgs, triggerArgs)
-		local storms = game.MapState.CastStorms
-		local before = storms and storms[#storms]
-		base(weaponData, traitArgs, triggerArgs)
-		cast_storm_follows_caster(triggerArgs, before)
-	end)
-
-	modutil.mod.Path.Wrap("FireCastAtLocation", function(base, triggerArgs, ...)
-		if hostile_environment_cast_thrown(triggerArgs) then return end
-		return base(hostile_environment_cast_on_caster(triggerArgs), ...)
-	end)
-
-	modutil.mod.Path.Wrap("AttachCastAtLocation", function(base, triggerArgs, ...)
-		if hostile_environment_cast_thrown(triggerArgs) then return end
-		return base(triggerArgs, ...)
-	end)
-
-	modutil.mod.Path.Wrap("CheckPlayerOnFirePowers", function(base, triggerArgs, ...)
-		local result = base(triggerArgs, ...)
-		hostile_environment_cast_on_throw(triggerArgs)
-		return result
-	end)
-
-	modutil.mod.Path.Wrap("FireAnywhereCastAtLocation", function(base, owner, weaponData, functionArgs, triggerArgs)
-		if not hostile_environment_keeps_cast() then
-			return base(owner, weaponData, functionArgs, triggerArgs)
-		end
-		return hostile_environment_anywhere_cast(triggerArgs)
-	end)
-
-	modutil.mod.Path.Wrap("OnDemeterCastArmed", function(base, triggerArgs, functionArgs)
-		base(triggerArgs, functionArgs)
-		hostile_environment_cast_armed(triggerArgs)
-	end)
-
-	modutil.mod.Path.Wrap("CheckArmedApolloCast", function(base, triggerArgs, functionArgs)
-		if hostile_environment_flare_fired(triggerArgs, functionArgs) then return end
-		return base(triggerArgs, functionArgs)
+	modutil.mod.Path.Wrap('CreateProjectileFromUnit', function(base, args)
+		if not hostile_environment_hunts(args) then return base(args) end
+		return hostile_environment_hunter(base, args)
 	end)
 end)
 
 
-function hostile_environment_keeps_cast()
-	return boon_edit_on('HostileEnvironment') and game.HeroHasTrait('SelfCastBoon')
-end
-
-function cast_defense_follows_caster()
-	if not hostile_environment_keeps_cast() then return end
-
-	local defenses = game.SessionMapState.CastDefense
-	local projectileId = defenses and defenses[#defenses]
-	if not projectileId then return end
-
-	game.AttachProjectiles({ Ids = { projectileId }, DestinationId = game.CurrentRun.Hero.ObjectId })
-end
-
-function familiar_cast_follows_familiar()
-	if not hostile_environment_keeps_cast() then return end
-
-	local projectileId = game.SessionMapState.FamiliarCastProjectileId
-	local anchorId = game.MapState.FamiliarLocationId
-	if not projectileId or not anchorId then return end
-
-	game.AttachProjectiles({ Ids = { projectileId }, DestinationId = anchorId })
+function hostile_environment_on()
+	return boon_edit_on('HostileEnvironment') and hero_has_trait_raw('SelfCastBoon')
 end
 
 
-function cast_storm_follows_caster(triggerArgs, before)
-	if not hostile_environment_keeps_cast() then return end
+local HUNT_INTERVAL = 0.1
 
-	local storms = game.MapState.CastStorms
-	local ids = storms and storms[#storms]
-	if not ids or ids == before or game.IsEmpty(ids) then return end
+local hunterLookup = nil
+local riftLookup = nil
+local movingLookup = nil
+local orbitLookup = nil
+local spawningGale = false
+mod.HuntingProjectiles = mod.HuntingProjectiles or {}
 
-	local anchorId = game.CurrentRun.Hero.ObjectId
-	if triggerArgs and triggerArgs.UnitIdOverride then
-		anchorId = game.MapState.FamiliarLocationId
+local function hostile_environment_lookups()
+	if hunterLookup then return end
+	local tuning = mod.tuning.HostileEnvironment
+	hunterLookup = {}
+	local lists = { tuning.Rifts, tuning.Storms }
+	if tuning.CycloneHunts then table.insert(lists, tuning.CycloneStorms) end
+	for _, list in ipairs(lists) do
+		for _, name in ipairs(list) do hunterLookup[name] = true end
 	end
-	if not anchorId then return end
+	riftLookup = game.ToLookup(tuning.Rifts)
+	movingLookup = game.ToLookup(tuning.MovingStorms)
+	orbitLookup = game.ToLookup(tuning.OrbitingStorms)
+end
 
-	game.AttachProjectiles({ Ids = ids, DestinationId = anchorId })
+function hostile_environment_hunts(args)
+	if spawningGale or type(args) ~= 'table' or not args.Name then return false end
+	hostile_environment_lookups()
+	if not hunterLookup[args.Name] then return false end
+	return hostile_environment_on()
+end
+
+function hostile_environment_is_hunting(projectileId)
+	return projectileId ~= nil and mod.HuntingProjectiles[projectileId] ~= nil
 end
 
 
-function hostile_environment_cast_on_throw(triggerArgs)
-	if not hostile_environment_keeps_cast() or not triggerArgs then return end
-	if not mod.tuning.HostileEnvironment.InstantCasts[triggerArgs.name] then return end
+local function hostile_environment_gale()
+	for _, name in ipairs(mod.tuning.HostileEnvironment.GaleTraits) do
+		local trait = game.GetHeroTrait(name)
+		local fired = trait and trait.OnWeaponFiredFunctions
+		local args = fired and fired.FunctionArgs
+		local projectile = args and args.ProjectileNames and args.ProjectileNames[1]
+		if projectile then
+			local multiplier = args.DamageMultiplier
+			if type(multiplier) ~= 'number' then multiplier = 1 end
+			return projectile, multiplier
+		end
+	end
+end
 
+
+local function hostile_environment_room()
+	return game.CurrentRun and game.CurrentRun.CurrentRoom
+end
+
+local function hostile_environment_cluster()
+	local cluster = mod.HuntingCluster
+	if not cluster then return nil end
+	if cluster.Room ~= hostile_environment_room()
+		or (game._worldTime or 0) - (cluster.Heartbeat or 0) > 1
+		or not game.IdExists({ Id = cluster.AnchorId }) then
+		mod.HuntingCluster = nil
+		return nil
+	end
+	return cluster
+end
+
+local function hostile_environment_ensure(location)
+	local cluster = hostile_environment_cluster()
+	if cluster then return cluster, false end
+	cluster = {
+		AnchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = location.X, LocationY = location.Y }),
+		Members = {},
+		Room = hostile_environment_room(),
+		Heartbeat = game._worldTime or 0,
+	}
+	mod.HuntingCluster = cluster
+	return cluster, true
+end
+
+local function hostile_environment_join(ids, location)
+	local cluster, fresh = hostile_environment_ensure(location)
+	local member = { Ids = ids }
+	if not fresh then
+		member.FeederId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = location.X, LocationY = location.Y })
+	end
+	cluster.Members[ids[1]] = member
+	game.AttachProjectiles({ Ids = ids, DestinationId = member.FeederId or cluster.AnchorId })
+	if fresh then game.thread(hostile_environment_hunt, cluster) end
+end
+
+local function hostile_environment_origin(args)
+	local location = args.DestinationId and game.GetLocation({ Id = args.DestinationId })
+	if location then return location end
 	local hero = game.CurrentRun and game.CurrentRun.Hero
-	if not hero or triggerArgs.OwnerTable ~= hero then return end
-
-	local session = game.SessionMapState
-	session.BoonEditThrownCasts = (session.BoonEditThrownCasts or 0) + 1
-	game.FireWeaponFromUnit({ Weapon = 'WeaponCast', Id = hero.ObjectId, DestinationId = hero.ObjectId, FireFromTarget = true })
+	return hero and game.GetLocation({ Id = hero.ObjectId })
 end
 
-function hostile_environment_cast_thrown(triggerArgs)
-	local copies = mod.RippleCastCopies
-	if copies and triggerArgs and triggerArgs.ProjectileId and copies[triggerArgs.ProjectileId] then return false end
+local function hostile_environment_orbiter(base, args, duration)
+	local origin = hostile_environment_origin(args)
+	if not origin then return base(args) end
 
-	local session = game.SessionMapState
-	local thrown = session and session.BoonEditThrownCasts or 0
-	if thrown <= 0 then return false end
+	local cluster, fresh = hostile_environment_ensure(origin)
+	local orbiter = game.ShallowCopyTable(args)
+	orbiter.DestinationId = cluster.AnchorId
+	orbiter.DataProperties = game.MergeTables(game.ShallowCopyTable(args.DataProperties or {}), {
+		TotalFuse = duration,
+		AttachToOwner = false,
+	})
 
-	session.BoonEditThrownCasts = thrown - 1
-	return true
+	local orbiterId = base(orbiter)
+	if orbiterId then
+		cluster.Members[orbiterId] = { Ids = { orbiterId }, Orbit = true }
+		mod.HuntingProjectiles[orbiterId] = orbiterId
+	end
+	if fresh then game.thread(hostile_environment_hunt, cluster) end
+	return orbiterId
 end
 
-function hostile_environment_cast_on_caster(triggerArgs)
-	if not hostile_environment_keeps_cast() or not triggerArgs then return triggerArgs end
 
-	local hero = game.CurrentRun and game.CurrentRun.Hero
-	local location = hero and game.GetLocation({ Id = hero.ObjectId })
-	if not location then return triggerArgs end
+function hostile_environment_hunter(base, args)
+	local tuning = mod.tuning.HostileEnvironment
 
-	local moved = game.ShallowCopyTable(triggerArgs)
-	moved.LocationX = location.X
-	moved.LocationY = location.Y
-	return moved
-end
+	local fuse = (args.DataProperties and args.DataProperties.TotalFuse)
+		or game.GetBaseDataValue({ Type = 'Projectile', Name = args.Name, Property = 'TotalFuse' })
+	if type(fuse) ~= 'number' or fuse <= 0 then fuse = 3 end
+	local duration = fuse * tuning.DurationMultiplier
 
-function hostile_environment_anywhere_cast(triggerArgs)
-	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then return end
+	if orbitLookup[args.Name] then return hostile_environment_orbiter(base, args, duration) end
+
+	local frostRift = tuning.RiftsCarryGale and riftLookup[args.Name]
+
+	local hunter = game.ShallowCopyTable(args)
+	local data = {
+		TotalFuse = duration,
+		AttachToOwner = false,
+	}
+	if movingLookup[args.Name] then
+		data.Speed = 0
+		data.Acceleration = 0
+	end
+	hunter.DataProperties = game.MergeTables(game.ShallowCopyTable(args.DataProperties or {}), data)
+	if frostRift then
+		hunter.ThingProperties = game.MergeTables(game.ShallowCopyTable(args.ThingProperties or {}), {
+			Graphic = tuning.RiftFx.In,
+			AttachedAnim = tuning.RiftFx.Shadow,
+		})
+	end
+
+	local hunterId = base(hunter)
+	if not hunterId then return hunterId end
+
+	local location = game.GetLocation({ IsProjectile = true, Id = hunterId })
+	if not location then return hunterId end
+
+	local ids = { hunterId }
 
 	local hero = game.CurrentRun.Hero
-	game.FireWeaponFromUnit({ Weapon = 'WeaponCast', Id = hero.ObjectId, DestinationId = hero.ObjectId, FireFromTarget = true })
-
-	local doubleBoltChance = game.GetTotalHeroTraitValue('DoubleBoltChance')
-	if not game.RandomChance(doubleBoltChance * game.GetTotalHeroTraitValue('LuckMultiplier', { IsMultiplier = true })) then
-		return
+	local galeName, galeMultiplier = hostile_environment_gale()
+	if frostRift and galeName and hero then
+		local galeAnchor = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = location.X, LocationY = location.Y })
+		spawningGale = true
+		local ok, galeId = pcall(game.CreateProjectileFromUnit, {
+			Name = galeName,
+			Id = hero.ObjectId,
+			DestinationId = galeAnchor,
+			FireFromTarget = true,
+			DamageMultiplier = galeMultiplier,
+			BlastRadiusModifier = args.BlastRadiusModifier,
+			DataProperties = { AttachToOwner = false, IgnoreCancelAttachedProjectiles = true, TotalFuse = duration },
+		})
+		spawningGale = false
+		game.Destroy({ Id = galeAnchor })
+		if ok and galeId then table.insert(ids, galeId) end
 	end
 
-	local dropLocation = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = triggerArgs.ProjectileX, LocationY = triggerArgs.ProjectileY })
-	game.wait(0.3, game.RoomThreadName)
-	local derivedValues = game.GetDerivedPropertyChangeValues({
-		ProjectileName = 'ZeusCastAnywhereBlast',
-		WeaponName = 'WeaponAnywhereCast',
-		Type = 'Projectile',
-	})
-	game.CreateProjectileFromUnit({
-		Name = 'ZeusCastAnywhereBlast',
-		WeaponName = 'WeaponAnywhereCast',
-		DataProperties = derivedValues.PropertyChanges,
-		DestinationId = dropLocation,
-		Id = hero.ObjectId,
-		FireFromTarget = true,
-	})
-	game.Destroy({ Id = dropLocation })
+	for _, id in ipairs(ids) do mod.HuntingProjectiles[id] = hunterId end
+	hostile_environment_join(ids, location)
+	return hunterId
 end
 
 
-local function hostile_environment_cast_anchor(projectileId)
-	if projectileId ~= nil and projectileId == game.SessionMapState.FamiliarCastProjectileId then
-		return game.MapState.FamiliarLocationId
+local function hostile_environment_release(member)
+	local leftover = {}
+	for i = 2, #member.Ids do
+		if game.ProjectileExists({ Id = member.Ids[i] }) then table.insert(leftover, member.Ids[i]) end
 	end
-	return game.CurrentRun.Hero.ObjectId
+	if #leftover > 0 then game.ExpireProjectiles({ ProjectileIds = leftover }) end
+	for _, id in ipairs(member.Ids) do mod.HuntingProjectiles[id] = nil end
+	if member.FeederId then game.Destroy({ Id = member.FeederId }) end
 end
 
-function hostile_environment_cast_armed(triggerArgs)
-	if not hostile_environment_keeps_cast() then return end
-	if not triggerArgs or not triggerArgs.ProjectileId then return end
-	if not triggerArgs.LocationX or not triggerArgs.LocationY then return end
+local function hostile_environment_tend(cluster, hunting)
+	local tuning = mod.tuning.HostileEnvironment
+	local anyLeft = false
 
-	local encounter = game.CurrentRun.CurrentRoom and game.CurrentRun.CurrentRoom.Encounter
-	if encounter and encounter.BossKillPresentation then return end
-
-	local session = game.SessionMapState
-	local repeats = session.InvalidRepeatCastIds
-	if repeats and repeats[triggerArgs.ProjectileId] then return end
-
-	session.BoonEditArmedCasts = session.BoonEditArmedCasts or {}
-	session.BoonEditArmedCasts[triggerArgs.ProjectileId] = true
-
-	hostile_environment_flare(triggerArgs, hostile_environment_cast_anchor(triggerArgs.ProjectileId))
-	volcanic_crown_ring(triggerArgs.LocationX, triggerArgs.LocationY)
-end
-
-function hostile_environment_armed_early(projectileId)
-	local armed = game.SessionMapState and game.SessionMapState.BoonEditArmedCasts
-	return projectileId ~= nil and armed ~= nil and armed[projectileId] == true
-end
-
-
-local function hostile_environment_flare_args()
-	local trait = game.GetHeroTrait('ApolloExCastBoon')
-	local death = trait and trait.OnProjectileDeathFunction
-	return death and death.Args
-end
-
-function hostile_environment_flare_fired(triggerArgs, functionArgs)
-	local args = hostile_environment_flare_args()
-	if not args or not functionArgs or functionArgs.ProjectileName ~= args.ProjectileName then return false end
-	return hostile_environment_armed_early(triggerArgs and triggerArgs.ProjectileId)
-end
-
-function hostile_environment_flare(triggerArgs, anchorId)
-	local args = hostile_environment_flare_args()
-	if not args or not anchorId then return end
-
-	local session = game.SessionMapState
-	if glorious_disaster_supercharged() and game.HeroHasTrait('ApolloSecondStageCastBoon') then
-		session.SuperchargeCast = true
+	for hunterId, member in pairs(cluster.Members) do
+		if not game.ProjectileExists({ Id = hunterId }) then
+			hostile_environment_release(member)
+			cluster.Members[hunterId] = nil
+		else
+			anyLeft = true
+			if member.FeederId then
+				if game.GetDistance({ Id = member.FeederId, DestinationId = cluster.AnchorId }) <= tuning.ConvergeRadius then
+					game.Destroy({ Id = member.FeederId })
+					member.FeederId = nil
+				elseif hunting or not tuning.HoldWhenNoFoes then
+					game.Move({ Id = member.FeederId, DestinationId = cluster.AnchorId, Speed = tuning.SeekSpeed })
+				else
+					game.Stop({ Id = member.FeederId })
+				end
+			end
+			if not member.Orbit then
+				game.AttachProjectiles({ Ids = member.Ids, DestinationId = member.FeederId or cluster.AnchorId })
+			end
+		end
 	end
 
-	local castId = triggerArgs.ProjectileId
-	local modifier = game.GetProjectileProperty({ ProjectileId = castId, Property = 'BlastRadiusModifier' })
-	local derivedValues = game.GetDerivedPropertyChangeValues({
-		ProjectileName = args.ProjectileName,
-		WeaponName = triggerArgs.WeaponName,
-		Type = 'Projectile',
-		MatchProjectileName = true,
-	})
+	return anyLeft
+end
 
-	local dropLocation = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = triggerArgs.LocationX, LocationY = triggerArgs.LocationY })
-	local flareId = game.CreateProjectileFromUnit({
-		Name = args.ProjectileName,
-		Id = game.CurrentRun.Hero.ObjectId,
-		DestinationId = dropLocation,
-		FireFromTarget = true,
-		BlastRadiusModifier = modifier,
-		DamageMultiplier = args.DamageMultiplier,
-		DataProperties = derivedValues.PropertyChanges,
-		ThingProperties = derivedValues.ThingPropertyChanges,
-	})
-	game.Destroy({ Id = dropLocation })
-	if not flareId then return end
 
-	game.AttachProjectiles({ Ids = { flareId }, DestinationId = anchorId })
+function hostile_environment_is_foe(enemy)
+	if not enemy or enemy.IsDead or enemy.SkipModifiers or enemy.AlwaysTraitor then return false end
+	if not enemy.TriggersOnHitEffects or not enemy.ObjectId then return false end
+	return not game.IsUntargetable({ Id = enemy.ObjectId })
+end
 
-	local marked = session.MarkedEnemies
-	if marked and marked[castId] then
-		marked[flareId] = game.DeepCopyTable(marked[castId])
+function hostile_environment_target(anchorId)
+	local closestId, closestDistance = nil, nil
+	for _, enemy in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
+		if hostile_environment_is_foe(enemy) then
+			local distance = game.GetDistance({ Id = anchorId, DestinationId = enemy.ObjectId })
+			if not closestDistance or distance < closestDistance then
+				closestId, closestDistance = enemy.ObjectId, distance
+			end
+		end
+	end
+	return closestId, closestDistance
+end
+
+
+function hostile_environment_hunt(cluster)
+	local tuning = mod.tuning.HostileEnvironment
+	local speed = tuning.SeekSpeed
+	local anchorId = cluster.AnchorId
+
+	while game.IdExists({ Id = anchorId }) and mod.HuntingCluster == cluster do
+		cluster.Heartbeat = game._worldTime or 0
+		local targetId, distance = hostile_environment_target(anchorId)
+		local hunting = targetId ~= nil
+		if not hostile_environment_tend(cluster, hunting) then break end
+
+		if hunting then
+			if distance < speed * HUNT_INTERVAL then
+				game.Move({ Id = anchorId, DestinationId = targetId, Duration = HUNT_INTERVAL })
+			else
+				game.Move({ Id = anchorId, DestinationId = targetId, Speed = speed })
+			end
+		elseif tuning.HoldWhenNoFoes then
+			game.Stop({ Id = anchorId })
+		end
+		game.wait(HUNT_INTERVAL, game.RoomThreadName)
 	end
 
-	if game.HeroHasTrait('ApolloSecondStageCastBoon') and (session.SuperchargeCast
-		or (game.HeroHasTrait('TransformExCastTalent') and not game.IsEmpty(game.MapState.TransformArgs)))
-	then
-		session.ValidSuperchargeCastIds[flareId] = true
-		session.SuperchargeCast = nil
+	for hunterId, member in pairs(cluster.Members) do
+		hostile_environment_release(member)
+		cluster.Members[hunterId] = nil
 	end
+	if mod.HuntingCluster == cluster then mod.HuntingCluster = nil end
+	game.Destroy({ Id = anchorId })
 end

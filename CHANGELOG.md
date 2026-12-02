@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Local Climate (reworked): Your casts now form around you and follow you (moved from Hostile Environment). Gain a flat damage bonus for your casts. Exclusions added with Glowing Coal, Lightning Lance, Tipsy Shot and Howling Soul.
+- Hostile Environment (reworked): your Blade Rifts and Demeter storms converge and seek out foes, each projectile lasts twice as long. Exclusions lifted with Glowing Coal, Lightning Lance, Tipsy Shot and Howling Soul.
+
+### Fixed
+
+- MoreDashBoons compatibility: blink boons are no longer offered once you hold one (two with Family Trade).
+
 ## [1.2.3] - 2026-11-30
 
 ### Added

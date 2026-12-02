@@ -126,6 +126,10 @@ BOON_EDIT_REQUIREMENTS = {
 		{ 'AresExCastBoon', 'AresCastBoon' },
 		{ 'CastNovaBoon', 'DemeterCastBoon', 'CastAttachBoon' },
 	} } },
+	{ Trait = 'SelfCastBoon', When = { 'HostileEnvironment' }, Set = { OneFromEachSet = {
+		{ 'AresExCastBoon' },
+		{ 'CastNovaBoon', 'DemeterSprintBoon' },
+	} } },
 	{ Trait = 'AllCloseBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		Group('PoseidonCoreTraits'),
 		{ 'AphroditeWeaponBoon', 'AphroditeSpecialBoon', 'AphroditeManaBoon' },
@@ -291,6 +295,11 @@ BOON_EDIT_BROAD_RULES = {
 
 BOON_EDIT_COMPATIBLE = {
 	{ When = { 'HostileEnvironment' }, Trait = 'SelfCastBoon', With = mod.tuning.HostileEnvironment.CompatibleCasts },
+}
+
+
+BOON_EDIT_EXCLUSIVE = {
+	{ When = { 'LocalClimate' }, Trait = 'CastAttachBoon', With = mod.tuning.LocalClimate.ExclusiveCasts },
 }
 
 
@@ -519,6 +528,48 @@ local function rebuild_compatible()
 end
 
 
+local function exclusive_list(traitName)
+	local trait = game.TraitData[traitName]
+	if not trait then return nil end
+	local list = exclusion_lists(traitName)[1]
+	if list then return list end
+	trait.GameStateRequirements = trait.GameStateRequirements or {}
+	local requirement = { Path = { 'CurrentRun', 'Hero', 'TraitDictionary' }, HasNone = {} }
+	table.insert(trait.GameStateRequirements, requirement)
+	return requirement.HasNone
+end
+
+
+local function rebuild_exclusive()
+	mod.BoonEditExclusiveAdded = mod.BoonEditExclusiveAdded or {}
+	local added = mod.BoonEditExclusiveAdded
+
+	for traitName, names in pairs(added) do
+		local list = exclusion_lists(traitName)[1]
+		if list then
+			for name in pairs(names) do boon_list_set(list, name, false) end
+		end
+		added[traitName] = nil
+	end
+
+	if config.enabled == false then return end
+	for _, rule in ipairs(BOON_EDIT_EXCLUSIVE) do
+		if boon_edit_when(rule.When) then
+			for _, other in ipairs(rule.With) do
+				for _, pair in ipairs({ { rule.Trait, other }, { other, rule.Trait } }) do
+					local list = exclusive_list(pair[1])
+					if list and not game.Contains(list, pair[2]) then
+						table.insert(list, pair[2])
+						added[pair[1]] = added[pair[1]] or {}
+						added[pair[1]][pair[2]] = true
+					end
+				end
+			end
+		end
+	end
+end
+
+
 local function apply_rules(names)
 	for _, rule in ipairs(BOON_EDIT_REQUIREMENTS) do
 		if boon_edit_when(rule.When) then
@@ -590,6 +641,7 @@ function boon_edit_sync_groups()
 	if boon_edit_on('WrathOfOlympus') then relink(names) end
 	rebuild_infection()
 	rebuild_compatible()
+	rebuild_exclusive()
 
 	hermes_trait_set(MIDNIGHT_OIL_TRAIT, boon_edit_on('MidnightOil'), 'LuckyBoon')
 	hermes_trait_set(DOUBLE_TIME_TRAIT, boon_edit_on('DoubleTime'), 'TimeStopLastStandBoon')

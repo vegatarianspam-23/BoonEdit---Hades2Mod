@@ -26,7 +26,12 @@ sjson.hook(castVfx, function(data)
 	return sjson_CastVfx(data)
 end)
 
-local poseidonVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Poseidon_VFX.sjson')
+local aresVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Ares_VFX.sjson')
+sjson.hook(aresVfx, function(data)
+	return sjson_AresVfx(data)
+end)
+
+local poseidonVfx =rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Poseidon_VFX.sjson')
 sjson.hook(poseidonVfx, function(data)
 	return sjson_PoseidonVfx(data)
 end)

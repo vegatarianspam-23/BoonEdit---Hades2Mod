@@ -110,7 +110,7 @@ function mod.VolcanicCrown(triggerArgs, _args)
 	local repeats = game.SessionMapState.InvalidRepeatCastIds
 	if repeats and triggerArgs.ProjectileId and repeats[triggerArgs.ProjectileId] then return end
 
-	if hostile_environment_armed_early(triggerArgs.ProjectileId) then return end
+	if local_climate_armed_early(triggerArgs.ProjectileId) then return end
 
 	volcanic_crown_ring(triggerArgs.LocationX, triggerArgs.LocationY)
 end

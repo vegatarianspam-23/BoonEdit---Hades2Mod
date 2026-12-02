@@ -51,8 +51,9 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **Grand Caldera** — Volcanic Strike or Volcanic Flourish.
 - **Hereditary Bane** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush or Rousing Reception.
 - **Hostile Environment**
-  - Meat Grinder, Sword Ring
-  - Arctic Gale, Arctic Ring, Local Climate
+  - Meat Grinder
+  - Arctic Gale, Frigid Rush
+  - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot removed
 - **Incandescent Aura**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Rousing Reception
   - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
@@ -66,6 +67,8 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
   - Wave Strike, Wave Flourish, Breaker Rush
   - Slippery Slope, Tidal Ring
   - Geyser Spout, High Surf, Ocean Swell
+- **Local Climate**
+    - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
 - **Midnight Oil** — any Hex.
 - **Nervous Wreck**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain

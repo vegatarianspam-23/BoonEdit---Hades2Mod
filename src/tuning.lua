@@ -178,8 +178,40 @@ mod.tuning.GloriousDisaster = {
 }
 
 mod.tuning.HostileEnvironment = {
-	CompatibleCasts = { 'CastProjectileBoon', 'CastAnywhereBoon', 'CastLobBoon' },
+	CompatibleCasts = { 'CastProjectileBoon', 'CastAnywhereBoon', 'CastLobBoon', 'HadesCastProjectileBoon' },
+	Rifts = { 'AresProjectile', 'BlinkTrailProjectileAres', 'SWuBloodMoonGrinder' },
+	Storms = {
+		'DemeterCastStorm', 'DemeterSprintStorm', 'DemeterOmegaStorm',
+		'SWuStormFrontCastStorm', 'SWuStormFrontSprintStorm',
+		'SWuWinterSolsticeGust', 'SWuStormFrontGust',
+		'SWuHarvestMoonStorm',
+	},
+	CycloneHunts = false,
+	CycloneStorms = { 'DemeterMiniStorm', 'SWuStormFrontMiniStorm' },
+	MovingStorms = { 'DemeterMiniStorm', 'SWuStormFrontMiniStorm' },
+	OrbitingStorms = { 'DemeterOmegaStorm' },
+	SeekSpeed = 350,
+	ConvergeRadius = 40,
+	HoldWhenNoFoes = false,
+	DurationMultiplier = 2,
+	RiftsCarryGale = false,
+	GaleTraits = { 'CastNovaBoon', 'DemeterSprintBoon' },
+	RiftHue = 0.58,
+	RiftColor = { Red = 0.55, Green = 0.8, Blue = 1.0 },
+	RiftFx = {
+		In = 'BoonEditFrostRiftIn',
+		Spin = 'BoonEditFrostRiftSpin',
+		Out = 'BoonEditFrostRiftOut',
+		Particles = 'BoonEditFrostRiftParticles',
+		Slice = 'BoonEditFrostRiftSlice',
+		Shadow = 'BoonEditFrostRiftShadow',
+		GlowRing = 'BoonEditFrostRiftGlowRing',
+	},
+}
+
+mod.tuning.LocalClimate = {
 	InstantCasts = { WeaponCastProjectile = true, WeaponCastLob = true, WeaponCastProjectileHades = true },
+	ExclusiveCasts = { 'CastProjectileBoon', 'CastAnywhereBoon', 'CastLobBoon', 'HadesCastProjectileBoon' },
 }
 
 mod.tuning.SeismicHammer = {

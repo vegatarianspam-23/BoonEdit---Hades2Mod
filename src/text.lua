@@ -215,8 +215,11 @@ if boon_edit_on('HostileEnvironment') then
 	boon_text({
 		Traits = {
 			SelfCastBoon = {
-				Description = 'Your {$Keywords.CastEX} is stronger, and all your {$Keywords.CastSet} form around you and follow you.',
+				Description = 'Your Blade Rift and {$Keywords.SlowField} effects converge into one storm that hunts down foes.',
 			},
+		},
+		StatLines = {
+			BoonEditHuntingDurationStatDisplay = { Name = 'Rift and Gust Bonus Duration:', Index = 1 },
 		},
 	})
 end
@@ -241,8 +244,11 @@ if boon_edit_on('LocalClimate') then
 	boon_text({
 		Traits = {
 			CastAttachBoon = {
-				Description = 'Your {$Keywords.CastSet} deal more damage. If you are in the binding circle, the bonus is doubled.',
+				Description = 'Your {$Keywords.CastSet} are stronger and follow you.',
 			},
+		},
+		StatLines = {
+			BoonEditLocalClimateDamageStatDisplay = { Name = 'Bonus Cast Damage:', Index = 1 },
 		},
 	})
 end

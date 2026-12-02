@@ -16,7 +16,7 @@ end)
 function mod.MeatGrinderCastArmed(triggerArgs, functionArgs)
 	local projectileId = triggerArgs.ProjectileId
 	local dataProperties = {}
-	if game.HeroHasTrait('SelfCastBoon') and projectileId ~= game.SessionMapState.FamiliarCastProjectileId then
+	if cast_follows() and projectileId ~= game.SessionMapState.FamiliarCastProjectileId then
 		dataProperties.AttachToOwner = true
 		dataProperties.IgnoreCancelAttachedProjectiles = true
 	end
@@ -35,7 +35,7 @@ end
 
 
 function familiar_rift_follows_familiar(projectileId, riftId)
-	if not riftId or not hostile_environment_keeps_cast() then return end
+	if not riftId or not local_climate_keeps_cast() then return end
 	if projectileId == nil or projectileId ~= game.SessionMapState.FamiliarCastProjectileId then return end
 
 	local anchorId = game.MapState.FamiliarLocationId
