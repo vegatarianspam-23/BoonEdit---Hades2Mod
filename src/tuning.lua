@@ -789,7 +789,7 @@ mod.tuning.HermesLegendaries = {
 
 mod.tuning.PaidDues = {
 	Element = 'Fire',
-	GoldPerDamage = 1,
+	GoldPerDamage = 2,
 }
 
 mod.tuning.PostHaste = {

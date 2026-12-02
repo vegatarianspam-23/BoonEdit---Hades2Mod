@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Paid Dues now costs 2 Gold per point of damage blocked (was 1)
+
 ## [1.2.4] - 2026-12-01
 
 ### Changed
