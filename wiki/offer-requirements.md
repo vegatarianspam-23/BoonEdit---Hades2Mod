@@ -68,7 +68,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
   - Slippery Slope, Tidal Ring
   - Geyser Spout, High Surf, Ocean Swell
 - **Local Climate**
-    - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
+  - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
 - **Midnight Oil** — any Hex.
 - **Nervous Wreck**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
