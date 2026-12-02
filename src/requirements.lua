@@ -654,6 +654,7 @@ function boon_edit_sync_groups()
 		or boon_edit_on('DoubleTime') and DOUBLE_TIME_TRAIT or 'TimeStopLastStandBoon')
 
 	boon_edit_mod_sync()
+	hermes_legendary_chance_sync()
 
 	if config.enabled == false then return end
 	apply_rules(names)

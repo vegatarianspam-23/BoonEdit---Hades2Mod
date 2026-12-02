@@ -15,6 +15,20 @@ HERMES_LEGENDARY_EXTRA_ELEMENTS = {
 }
 
 
+HERMES_VANILLA_LEGENDARY_CHANCE = HERMES_VANILLA_LEGENDARY_CHANCE or game.HeroData.HermesData.RarityChances.Legendary
+
+
+function hermes_legendary_chance_sync(count)
+	local tuning = mod.tuning.HermesLegendaries
+	local chance = boon_edit_hermes_duos_on() and tuning.HermesDuosLegendaryChance or tuning.LegendaryChance
+	if config.enabled == false then
+		game.HeroData.HermesData.RarityChances.Legendary = HERMES_VANILLA_LEGENDARY_CHANCE
+		return
+	end
+	game.HeroData.HermesData.RarityChances.Legendary = chance * math.max(count or 1, 1)
+end
+
+
 local function hermes_listed(traitName)
 	local hermes = game.LootData.HermesUpgrade
 	return hermes ~= nil and hermes.Traits ~= nil and game.Contains(hermes.Traits, traitName)
@@ -103,7 +117,19 @@ end
 
 function hermes_legendary_unlocked(traitName)
 	if not hermes_legendary_element(traitName) then return false end
-	return hermes_legendary_keepsake() or hermes_legendary_element_met(traitName)
+	return (mod.tuning.HermesLegendaries.KeepsakeUnlocks and hermes_legendary_keepsake()) or hermes_legendary_element_met(traitName)
+end
+
+
+function hermes_legendary_offerable_count()
+	local count = 0
+	for _, traitName in ipairs(hermes_legendary_names()) do
+		local data = game.TraitData[traitName]
+		if not game.HeroHasTrait(traitName) and game.IsTraitEligible(data) and game.HasTraitRequirements(traitName) then
+			count = count + 1
+		end
+	end
+	return count
 end
 
 
@@ -147,6 +173,9 @@ end
 
 once('HermesLegendaries', function()
 	modutil.mod.Path.Wrap('SetTraitsOnLoot', function(base, lootData, ...)
+		if lootData and lootData.Name == 'HermesUpgrade' and game.CurrentRun then
+			hermes_legendary_chance_sync(hermes_legendary_offerable_count())
+		end
 		local result = base(lootData, ...)
 		hermes_legendary_rarities(lootData)
 		return result

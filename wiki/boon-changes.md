@@ -68,7 +68,7 @@
 - **Quick Buck** — Now a Fire boon (was Air).
 - **Hard Target** replaced with: **Post Haste**: reduces boon effect cooldowns by 20%/25%/30%/35%. A Water boon (Hard Target was Air).
 - **Midnight Oil** (new, Water): Your Hex needs 20%/30%/40%/50% less Magick to charge up. Only offered while you hold a Hex.
-- **Paid Dues** (Legendary) — Costs 1 Gold per point of damage blocked (was 3). Now a Fire boon (was Air).
+- **Paid Dues** (Legendary) — Costs 2 Gold per point of damage blocked (was 3). Now a Fire boon (was Air).
 - **Double Time** (new Legendary, Earth, was Second Wind): You can cast and dash an additional time.
 - **Flawless Execution** (new Legendary, Air): For every second that foes are present, you deal 1% more damage and you take 1% less damage, both up to 100%. The bonus resets whenever you are hit with an attack, and can't reset again for 5 seconds.
 - **Distress Call** (new Legendary, Water, moved from MoreDuos): At the start of each encounter, summon an ally to fight for you for 8 seconds. With Zagreus' Journey installed, Thanatos, Megaera and Bouldy can answer too.

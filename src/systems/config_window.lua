@@ -264,4 +264,6 @@ function boon_edits_draw_config()
 	for _, tree in ipairs(layout.Sections) do
 		if rom.ImGui.CollapsingHeader(tree.Label) then config_draw_tree(tree) end
 	end
+
+	if tuning_override_draw then tuning_override_draw() end
 end

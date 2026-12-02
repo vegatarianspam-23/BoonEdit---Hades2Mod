@@ -1,0 +1,199 @@
+---@meta _
+
+tuning_override_keys = {
+	{ 'CarnalPleasure.ManaPerPlasma', 'Magick toward Heart Breaker per Plasma' },
+	{ 'CarnalPleasure.DamagePerPlasma', 'Heartthrob power per Plasma' },
+	{ 'CarnalPleasure.SizePerPlasma', 'Heartthrob size per Plasma (0.01 = 1%)' },
+	{ 'CarnalPleasure.PickupHeartthrobChance', 'Heartthrob chance on Plasma pickup' },
+
+	{ 'EcstaticObsession.CharmChance', 'Charm chance' },
+	{ 'EcstaticObsession.CharmDuration', 'Charm seconds' },
+	{ 'EcstaticObsession.MaxCharmed', 'Most foes Charmed at once' },
+	{ 'EcstaticObsession.DamagePerFriendly', 'Bonus per Charmed foe' },
+	{ 'EcstaticObsession.MaxDamageBonus', 'Cap on that bonus' },
+	{ 'EcstaticObsession.SpareBosses', 'Guardians are never Charmed' },
+
+	{ 'SmolderingForge.HeartthrobChance', 'Heartthrob chance' },
+
+	{ 'DazzlingDisplay.Chance', 'Daze chance' },
+	{ 'DazzlingDisplay.PotencyBonus', 'Miss chance at Common' },
+	{ 'DazzlingDisplay.PomPotencyBonus', 'Miss chance per Pom level' },
+	{ 'DazzlingDisplay.PotencyRarityMultipliers', 'Miss chance scaling by rarity' },
+
+	{ 'EasyShot.DamageMultiplier', 'Damage multiplier' },
+	{ 'EasyShot.CritChance', 'Critical chance' },
+
+	{ 'MeatGrinder.PlasmaChance', 'Plasma chance per rift hit' },
+	{ 'MeatGrinder.PlasmaCooldown', 'Seconds between Plasma' },
+
+	{ 'ProfuseBleeding.SpillChance', 'Plasma chance on wounded foes' },
+	{ 'ProfuseBleeding.FreshRendMultiplier', 'Chance multiplier on fresh Rend' },
+
+	{ 'BloodSpree.KillHealChance', 'Heal chance on kill' },
+
+	{ 'ArterialSpray.SecondWavePower', 'Second wave damage multiplier' },
+
+	{ 'StabbingRush.ProjectileCap', 'Most blades at once' },
+
+	{ 'PhalanxShot.Cooldown', 'Seconds to re-arm' },
+
+	{ 'NaturalSelection.PomsOnPickup', 'Triple-Poms on pickup' },
+	{ 'NaturalSelection.LevelsPerPom', 'Levels per Pom' },
+	{ 'NaturalSelection.EncountersPerPom', 'Encounters per extra Pom' },
+
+	{ 'SteadyGrowth.RarityOnPickup', 'Boons rarified on pickup' },
+
+	{ 'TranquilGain.HoldSeconds', 'Seconds channeling before restoring' },
+
+	{ 'WinterHarvest.ExecuteThreshold', 'Execute below this health fraction' },
+
+	{ 'HostileEnvironment.DurationMultiplier', 'Rift and storm duration multiplier' },
+	{ 'HostileEnvironment.SeekSpeed', 'Hunting storm speed' },
+	{ 'HostileEnvironment.HoldWhenNoFoes', 'Storm waits when no foes are left' },
+
+	{ 'FestiveFog.ShelterPerBonus', 'Fog damage reduction (1 = same as bonus)' },
+	{ 'GrapeJuice.Heal', 'Health restored on pickup' },
+
+	{ 'UnseenIre.DamageMultiplier', 'Damage multiplier while Invisible' },
+
+	{ 'SmithyRush.TrailInterval', 'Seconds between blasts' },
+	{ 'SmithyRush.ImpactRadius', 'Blast radius' },
+
+	{ 'ToughGain.PomDamageReduction', 'Damage reduced per Pom' },
+	{ 'ToughGain.MaxDamageReduction', 'Most damage reduced' },
+	{ 'ToughGain.HeinousAffront', 'Also counts Heinous Affront' },
+
+	{ 'MoltenTouch.GlowBonus', 'Glow bonus by rarity' },
+
+	{ 'CryoPounder.FrozenGlowMultiplier', 'Glow multiplier on frozen foes' },
+
+	{ 'SeismicHammer.RechargeReduction', 'Seconds of cooldown removed' },
+	{ 'SeismicHammer.OmegaCastReducesCooldowns', 'Omega Cast also reduces cooldowns' },
+
+	{ 'ChainReaction.SkipChance', 'Chance a blast skips its recharge' },
+	{ 'ChainReaction.HephaestusOnly', 'Only Hephaestus cooldowns' },
+
+	{ 'BraveFace.DamageBlocked', 'Damage resisted' },
+	{ 'BraveFace.ManaPerDamage', 'Magick per point resisted' },
+
+	{ 'NuptialVow.DamagePerHitched', 'Bonus per Hitched foe' },
+
+	{ 'MeanStreak.PauseInMenus', 'Timer pauses in menus' },
+
+	{ 'MidnightOil.Saving', 'Magick saved at Common' },
+	{ 'MidnightOil.MaxSaving', 'Most Magick saved' },
+	{ 'MidnightOil.Rarities', 'Saving scaling by rarity' },
+
+	{ 'StutterStep.RushInterval', 'Seconds between trail hits' },
+
+	{ 'PassionRush.TrailInterval', 'Seconds between trail hits' },
+
+	{ 'CardioGain.SprintManaGain', 'Magick per second sprinting' },
+
+	{ 'VolcanicCrown.FireballDamage', 'Fireball damage by rarity' },
+	{ 'VolcanicCrown.PomDamage', 'Damage per Pom level' },
+	{ 'VolcanicCrown.Fireballs', 'Fireballs' },
+	{ 'VolcanicCrown.Bounces', 'Bounces' },
+	{ 'VolcanicCrown.FireDamage', 'Fire damage per tick' },
+	{ 'VolcanicCrown.FireDuration', 'Fire seconds' },
+
+	{ 'BurningMeteor.FireballMultiplier', 'Fireball damage multiplier' },
+	{ 'BurningMeteor.SizeMultiplier', 'Fireball size multiplier' },
+
+	{ 'BurningDesire.ScorchCap', 'Most Scorch on a foe' },
+
+	{ 'ScaldingVapor.MaxClouds', 'Most clouds at once' },
+
+	{ 'GeyserSpout.Knockback', 'Knockback force' },
+
+	{ 'BreakerRush.WaveDamage', 'Wave damage by rarity' },
+	{ 'BreakerRush.PomDamage', 'Damage per Pom level' },
+	{ 'BreakerRush.TrailInterval', 'Seconds between waves' },
+	{ 'BreakerRush.Knockback', 'Knockback force' },
+	{ 'BreakerRush.LimitWaves', 'Limit waves at once' },
+	{ 'BreakerRush.MaxWaves', 'Most waves at once' },
+
+	{ 'RippleEffect.RepeatChance', 'Repeat chance' },
+	{ 'RippleEffect.Falloff', 'Chance multiplier per repeat' },
+	{ 'RippleEffect.MaxRepeats', 'Most repeats' },
+
+	{ 'BeachBall.BlastDamage', 'Blast damage' },
+	{ 'BeachBall.BlastRadius', 'Blast radius' },
+	{ 'BeachBall.FireOnDash', 'Fires on dash' },
+
+	{ 'IonicGain.ManaPerSecond', 'Magick per second near the Font' },
+	{ 'IonicGain.Range', 'Font range' },
+
+	{ 'PowerSurge.RestoreCooldown', 'Seconds between Magick-restore strikes' },
+
+	{ 'GloriousDisaster.BoltDamage', 'Bolt damage' },
+
+	{ 'KillerCurrent.BoltChance', 'Bolt chance on Froth foes' },
+	{ 'KillerCurrent.BoltPower', 'Bolt damage' },
+	{ 'KillerCurrent.BoltCooldown', 'Seconds between bolts' },
+
+	{ 'ThunderRush.FireRate', 'Fire rate multiplier' },
+
+	{ 'ThermalDynamics.ScorchFraction', 'Scorch per lightning damage' },
+
+	{ 'ShockingLoss.HitChance', 'Destroy chance per bolt' },
+	{ 'ShockingLoss.FirstHitMultiplier', "Chance multiplier on a foe's first bolt" },
+	{ 'ShockingLoss.GuardianInterval', 'Seconds between Guardian strikes' },
+
+	{ 'SunWorshiper.RepeatChance', 'Repeat chance' },
+	{ 'SunWorshiper.MaxRepeats', 'Most repeats' },
+	{ 'SunWorshiper.AllyKillsCount', 'Ally kills can also summon' },
+
+	{ 'HeartyAppetite.HealingBonus', 'Healing multiplier' },
+	{ 'HeartyAppetite.FoodOnPickup', 'Food on pickup' },
+	{ 'HeartyAppetite.EncountersPerFood', 'Encounters per food' },
+
+	{ 'EnfeeblementOfCowards.ProjectileSpeed', 'Foe projectile speed multiplier' },
+	{ 'HarmForTheAfflicted.Interval', 'Seconds between hits' },
+
+	{ 'DistressCall.Duration', 'Seconds each ally fights' },
+	{ 'DistressCall.Cooldown', 'Seconds between calls' },
+	{ 'DistressCall.OnEncounterStart', 'Calls at encounter start' },
+	{ 'DistressCall.AllowInBoss', 'Works in Guardian fights' },
+
+	{ 'FlawlessExecution.StepInterval', 'Seconds per step' },
+	{ 'FlawlessExecution.PercentPerStep', 'Damage per step' },
+	{ 'FlawlessExecution.MaxPercent', 'Most damage' },
+	{ 'FlawlessExecution.DefensePerStep', 'Defense per step' },
+	{ 'FlawlessExecution.MaxDefense', 'Most defense' },
+	{ 'FlawlessExecution.IncludeTraps', 'Trap hits also reset it' },
+	{ 'FlawlessExecution.ResetGrace', 'Seconds before it can reset again' },
+
+	{ 'PaidDues.GoldPerDamage', 'Gold per damage blocked' },
+
+	{ 'DoubleTime.ExtraCasts', 'Extra Casts' },
+	{ 'DoubleTime.ExtraDashes', 'Extra dashes' },
+	{ 'DoubleTime.DashRechargeMultiplier', 'Dash recharge multiplier' },
+	{ 'DoubleTime.DashCooldownMultiplier', 'Dash cooldown multiplier' },
+
+	{ 'HermesLegendaries.LegendaryChance', 'Offer chance per Hermes Legendary' },
+	{ 'HermesLegendaries.HermesDuosLegendaryChance', 'Same, with Hermes Duos on' },
+	{ 'HermesLegendaries.KeepsakeOfferChance', 'Offered-first chance with Metallic Droplet' },
+	{ 'HermesLegendaries.GuaranteeElementCount', 'Boons of an Element that guarantee its Legendary' },
+
+	{ 'CherishedHeirloom.ExtraKeepsake', 'Choose a second keepsake on pickup' },
+
+	{ 'AromaticPhial.Blessings', 'Blessings' },
+	{ 'AromaticPhial.HeroicBlessings', 'Blessings at Heroic' },
+
+	{ 'WhiteAntler.MaxHealth', 'Max Health' },
+
+	{ 'MetallicDroplet.ResidualFraction', 'Speed boost kept after the timer' },
+
+	{ 'EnduringCoil.FuseMultiplier', 'Fuse multiplier' },
+	{ 'HiddenHelix.ExtraProjectiles', 'Extra projectiles' },
+	{ 'HiddenKnives.RingDegrees', 'Spread in degrees' },
+	{ 'RisingHelix.MaxDamageBonus', 'Most damage bonus' },
+	{ 'WhirlingHelix.SpeedMultiplier', 'Speed multiplier' },
+
+	{ 'AspectOfSupay.SprintDamageBonus', 'Sprint damage bonus' },
+	{ 'AspectOfSupay.RarityMultipliers', 'Bonus scaling by rarity' },
+
+	{ 'MoreDashBoons.MaxHeld', 'Most dash boons held' },
+	{ 'MoreDashBoons.FamilyTradeMaxHeld', 'Most held with Family Trade' },
+}

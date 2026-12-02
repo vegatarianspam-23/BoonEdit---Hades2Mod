@@ -146,6 +146,8 @@ function boon_edit_new_duo(name, icon, without)
 end
 
 import 'tuning.lua'
+import 'systems/tuning_override_keys.lua'
+import 'systems/tuning_override.lua'
 
 
 SCREEN_WAIT_TRIES = 40

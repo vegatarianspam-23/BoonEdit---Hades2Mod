@@ -1,4 +1,5 @@
 ---@meta _
+-- never change the meaning of an old key to keep tuning_override_keys.lua in sync.
 
 
 mod.tuning = {}
@@ -783,13 +784,16 @@ mod.tuning.FlawlessExecution = {
 
 mod.tuning.HermesLegendaries = {
 	Keepsake = 'TimedBuffKeepsake',
+	LegendaryChance = 0.025,
+	HermesDuosLegendaryChance = 0.05,
+	KeepsakeUnlocks = false,
 	KeepsakeOfferChance = 0.10,
 	GuaranteeElementCount = 8,
 }
 
 mod.tuning.PaidDues = {
 	Element = 'Fire',
-	GoldPerDamage = 1,
+	GoldPerDamage = 2,
 }
 
 mod.tuning.PostHaste = {

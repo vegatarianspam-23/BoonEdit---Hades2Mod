@@ -90,7 +90,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **Scalding Vapor**
   - Tidal Ring, Slippery Slope
   - Glowing Coal, Controlled Burn, Volcanic Crown
-- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or Metallic Droplet, or 8 boons of that Element from any god. Metallic Droplet also gives each a 10% chance to be offered first; reaching 8 boons of an Element guarantees its Legendary on Hermes' next offer, once per run.
+- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god. Each one you can be offered has a 2.5% chance per boon roll. Metallic Droplet gives each unlocked one a 10% chance to be offered first; reaching 8 boons of an Element guarantees its Legendary on Hermes' next offer, once per run.
   - **Double Time** (Earth) — Nimble Limbs, Racing Thoughts, Winner's Circle or Stutter Step.
   - **Flawless Execution** (Air) — Nitro Boost, Hasty Retreat or Mean Streak.
   - **Paid Dues** (Fire) — Travel Deal or Quick Buck.

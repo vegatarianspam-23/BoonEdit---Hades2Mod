@@ -67,10 +67,6 @@ once('DoubleTime', function()
 		game.TraitData[DOUBLE_TIME_TRAIT] = doubleTime
 	end
 
-	if boon_edit_on('DoubleTime') then
-		game.HeroData.HermesData.RarityChances.Legendary = game.HeroData.BoonData.RarityChances.Legendary
-	end
-
 	modutil.mod.Path.Wrap("DemeterCastBlast", function(base, weaponData, traitArgs, triggerArgs)
 		double_time_extend_nova(traitArgs)
 		return base(weaponData, traitArgs, triggerArgs)
