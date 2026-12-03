@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When an Olympian has no new boons left to offer and every choice would be a trade, one choice is now Shared Wealth, so you're never forced to trade (`SharedWealthOnTrade` in config).
+
+### Changed
+
+- Carnal Pleasure: each Plasma collected now counts as using 10 Magick for Magick consumption effects (Heart Breaker and other Magick-use boons). Heartthrobs no longer gain power for each Plasma you have by default.
+
+### Fixed
+
+- scaled down max heartthrob orb projectile size for Carnal Pleasure 
+
 ## [1.4.0] - 2026-12-02
 
 ### Added

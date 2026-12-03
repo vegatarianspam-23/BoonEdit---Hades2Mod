@@ -1,7 +1,6 @@
 ---@meta _
 
 
-local HEART_BREAKER = 'ManaBurstBoon'
 local HEARTTHROB = 'AphroditeBurst'
 
 
@@ -17,10 +16,13 @@ boon_patch('CarnalPleasure', 'BloodManaBurstBoon', function(carnal)
 	carnal.BoonEditManaPerPlasma = tuning.ManaPerPlasma
 	carnal.BoonEditDamagePerPlasma = tuning.DamagePerPlasma
 
-	carnal.StatLines = { 'BoonEditCarnalDamageStatDisplay' }
+	carnal.StatLines = { 'BoonEditCarnalManaStatDisplay' }
+	if tuning.BonusPower then table.insert(carnal.StatLines, 'BoonEditCarnalDamageStatDisplay') end
 
 	local extracts = {
-		{ Key = 'BoonEditDamagePerPlasma', ExtractAs = 'TooltipDamagePerPlasma', IncludeSigns = true },
+		{ Key = 'BoonEditManaPerPlasma', ExtractAs = 'TooltipManaPerPlasma' },
+		{ Key = 'BoonEditDamagePerPlasma', ExtractAs = 'TooltipDamagePerPlasma', IncludeSigns = true,
+			SkipAutoExtract = not tuning.BonusPower or nil },
 	}
 	for _, extract in ipairs(carnal.ExtractValues or {}) do
 		if extract.SkipAutoExtract then table.insert(extracts, extract) end
@@ -29,11 +31,26 @@ boon_patch('CarnalPleasure', 'BloodManaBurstBoon', function(carnal)
 end)
 
 
-once('CarnalPleasureHeartBreaker', function()
+once('CarnalPleasureManaSpend', function()
 	modutil.mod.Path.Wrap("BloodDropUse", function(base, args, consumable)
 		local result = base(args, consumable)
-		carnal_pleasure_feed_heart_breaker()
+		carnal_pleasure_spend_mana()
 		return result
+	end)
+
+	modutil.mod.Path.Wrap("CheckClearCastManaRefund", function(base, functionArgs, manaDelta, triggerArgs)
+		if triggerArgs and triggerArgs.BoonEditPlasmaSpend then return end
+		return base(functionArgs, manaDelta, triggerArgs)
+	end)
+
+	modutil.mod.Path.Wrap("CheckOverTimeManaRefund", function(base, functionArgs, manaDelta, triggerArgs)
+		if triggerArgs and triggerArgs.BoonEditPlasmaSpend then return end
+		return base(functionArgs, manaDelta, triggerArgs)
+	end)
+
+	modutil.mod.Path.Wrap("ChargeSpell", function(base, manaDelta, args)
+		if args and args.BoonEditPlasmaSpend and not mod.tuning.CarnalPleasure.ChargeHex then return end
+		return base(manaDelta, args)
 	end)
 
 	modutil.mod.Path.Wrap("CalculateBaseDamageAdditions", function(base, attacker, victim, triggerArgs)
@@ -57,33 +74,30 @@ function carnal_pleasure_grow_heartthrob(args)
 	if not args or args.Name ~= HEARTTHROB then return end
 	if not carnal_pleasure_held() then return end
 
-	local scale = 1 + carnal_pleasure_plasma() * mod.tuning.CarnalPleasure.SizePerPlasma
-	if scale <= 1 then return end
+	local tuning = mod.tuning.CarnalPleasure
+	local plasma = carnal_pleasure_plasma()
+	if plasma <= 0 then return end
 
-	args.BlastRadiusModifier = (args.BlastRadiusModifier or 1) * scale
-	args.ScaleMultiplier = (args.ScaleMultiplier or 1) * scale
+	args.BlastRadiusModifier = (args.BlastRadiusModifier or 1) * (1 + plasma * tuning.BlastSizePerPlasma)
+	args.ScaleMultiplier = (args.ScaleMultiplier or 1) * (1 + math.min(plasma * tuning.VisualSizePerPlasma, tuning.MaxVisualSize))
 end
 
 
-function carnal_pleasure_feed_heart_breaker()
+function carnal_pleasure_spend_mana()
 	if not carnal_pleasure_held() then return end
 
-	local breaker = game.GetHeroTrait(HEART_BREAKER)
-	local action = breaker and breaker.OnManaSpendAction
-	if not action or not action.FunctionArgs then return end
-
-	local plasma = 1 * game.GetTotalHeroTraitValue('BloodDropMultiplier', { IsMultiplier = true })
+	local plasma = game.GetTotalHeroTraitValue('BloodDropMultiplier', { IsMultiplier = true })
 	local mana = plasma * mod.tuning.CarnalPleasure.ManaPerPlasma
 	if mana <= 0 then return end
 
-	game.CheckManaBurst(action.FunctionArgs, mana)
+	game.thread(game.CheckOnManaSpendPowers, -mana, { BoonEditPlasmaSpend = true })
 end
 
 
 function carnal_pleasure_heartthrob_power(attacker, triggerArgs)
 	if not triggerArgs or triggerArgs.EffectName or triggerArgs.SourceProjectile ~= HEARTTHROB then return 0 end
 	if attacker ~= (game.CurrentRun and game.CurrentRun.Hero) then return 0 end
-	if not carnal_pleasure_held() then return 0 end
+	if not carnal_pleasure_held() or not mod.tuning.CarnalPleasure.BonusPower then return 0 end
 
 	return carnal_pleasure_plasma() * mod.tuning.CarnalPleasure.DamagePerPlasma
 end

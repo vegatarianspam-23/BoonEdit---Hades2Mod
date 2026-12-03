@@ -16,6 +16,7 @@ local CONFIG_LABELS = {
 	OfferRequirements = 'Offer requirement changes',
 	ScytheSlows = "Chronos' thrown scythes can be slowed",
 	SprintFollowsMoveSpeed = 'Sprint speed follows move speed',
+	SharedWealthOnTrade = 'Offer Shared Wealth when an Olympian only has trades left',
 	UnlimitedMultihits = 'Remove per-hit limits on Poseidon splashes, Supporting Fire and Hestia Magick on hit',
 	WrathOfOlympus = 'Wrath of Olympus support',
 	MoreDashBoons = 'More Dash Boons support',

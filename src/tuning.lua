@@ -52,9 +52,13 @@ mod.tuning.WhirlingHelix = {
 }
 
 mod.tuning.CarnalPleasure = {
-	ManaPerPlasma = 20,
+	ManaPerPlasma = 10,
+	ChargeHex = false,
+	BonusPower = false,
 	DamagePerPlasma = 1,
-	SizePerPlasma = 0.01,
+	BlastSizePerPlasma = 0.01,
+	VisualSizePerPlasma = 0.005,
+	MaxVisualSize = 0.5,
 	PickupHeartthrobChance = 0,
 }
 

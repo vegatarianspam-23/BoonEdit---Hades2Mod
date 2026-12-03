@@ -108,12 +108,14 @@ if boon_edit_on('CarnalPleasure') then
 	boon_text({
 		Traits = {
 			BloodManaBurstBoon = {
-				Description = 'Your {$Keywords.HeartBurstPlural} grow in {$Keywords.BaseDamage} and size for each ' ..
-					'{$Keywords.BloodDrop} you have, and collecting {$Keywords.BloodDrop} creates more.',
+				Description = 'Your {$Keywords.HeartBurstPlural} grow in ' ..
+					(mod.tuning.CarnalPleasure.BonusPower and '{$Keywords.BaseDamage} and size' or 'size') .. ' for each ' ..
+					'{$Keywords.BloodDrop} you have, and collecting {$Keywords.BloodDrop} counts as using {!Icons.Mana}.',
 			},
 		},
 		StatLines = {
-			BoonEditCarnalDamageStatDisplay = { Name = '{$Keywords.HeartBurst} Power per Plasma:', Index = 1 },
+			BoonEditCarnalManaStatDisplay = { Name = 'Magick Counted per Plasma:', Index = 1 },
+			BoonEditCarnalDamageStatDisplay = { Name = '{$Keywords.HeartBurst} Power per Plasma:', Index = 2 },
 		},
 	})
 end

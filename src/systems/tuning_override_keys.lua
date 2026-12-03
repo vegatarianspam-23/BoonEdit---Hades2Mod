@@ -1,9 +1,13 @@
 ---@meta _
 
 tuning_override_keys = {
-	{ 'CarnalPleasure.ManaPerPlasma', 'Magick toward Heart Breaker per Plasma' },
+	{ 'CarnalPleasure.ManaPerPlasma', 'Magick counted as used per Plasma' },
+	{ 'CarnalPleasure.ChargeHex', 'Plasma Magick also charges your Hex' },
+	{ 'CarnalPleasure.BonusPower', 'Heartthrobs gain power per Plasma' },
 	{ 'CarnalPleasure.DamagePerPlasma', 'Heartthrob power per Plasma' },
-	{ 'CarnalPleasure.SizePerPlasma', 'Heartthrob size per Plasma (0.01 = 1%)' },
+	{ 'CarnalPleasure.BlastSizePerPlasma', 'Heartthrob blast size per Plasma (0.01 = 1%)' },
+	{ 'CarnalPleasure.VisualSizePerPlasma', 'Heartthrob orb size per Plasma (0.01 = 1%)' },
+	{ 'CarnalPleasure.MaxVisualSize', 'Most extra Heartthrob orb size (0.5 = 50%)' },
 	{ 'CarnalPleasure.PickupHeartthrobChance', 'Heartthrob chance on Plasma pickup' },
 
 	{ 'EcstaticObsession.CharmChance', 'Charm chance' },

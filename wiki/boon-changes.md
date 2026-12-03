@@ -116,7 +116,7 @@
 - **Brave Face** (Hephaestus × Hera) — Resists up to 50% of any damage rather than 30%, and each point resisted costs 5 Magick instead of 10.
 - **Burning Desire** — additionally lifts the ceiling on Scorch, from vanilla's 999.
 - **Chain Reaction** (Hestia × Hephaestus) — New Effect: Hephaestus blasts (and More Duos' Land Mine) have a 25% chance to skip their recharge.
-- **Carnal Pleasure** (Aphrodite × Ares) — Reworked: each Plasma collected counts as 20 Magick used toward Heart Breaker, and Heartthrobs gain +1 power and grow 1% in size for each Plasma you have.
+- **Carnal Pleasure** (Aphrodite × Ares) — Reworked: each Plasma collected counts as using 10 Magick for all effects that trigger on Magick use (Heart Breaker, Power Surge, Cinerary Circle, Righteous Pike), and Heartthrob blasts grow 1% in size for each Plasma you have.
 - **Cherished Heirloom** (Demeter × Hera) — Every keepsake is upgraded by one rarity this night, and your current one is refreshed at its new rarity. Additionally, choose another to keep for the rest of the night on pickup. Zagreus' Journey support is experimental and off by default (`Experimental.Mods.WrathOfOlympus` in config).
 - **Cryo Pounder** (Demeter × Hephaestus) — Reworked: Frozen foes with Glow take 50% extra damage.
 - **Ecstatic Obsession** replaced with **Nervous Wreck** (Aphrodite x Hera): same effect as before (as Aphrodite's legendary), but kept Ecstatic Obession's old requirements.
@@ -142,3 +142,4 @@
 - **Anvil of Fates** — Instead of random chance, choose from up to 3 hammer upgrades to sacrifice / gain.
 - **Sprint speed** — Boons and items that only raised your move speed (Ignited Ichor, Word of Smaller Stature, the cat familiar) now raise your Sprint speed by the same amount, and Plasma raises Sprint speed in proportion to run speed, so running is never faster than Sprinting.
 - **Chronos' thrown scythes** — His thrown scythes are now slowed by ranged-shot slows (Enfeeblement of Cowards, Demeter's gusts, More Duos' Air Control) while inside them, which the game skipped for them.
+- **Shared Wealth instead of forced trades** — When an Olympian has no new boons left and every choice would be a trade, one choice becomes Shared Wealth instead.

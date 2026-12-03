@@ -148,6 +148,7 @@ local config = {
   Systems = {
     OfferRequirements = true;
     ScytheSlows = true;
+    SharedWealthOnTrade = true;
     SprintFollowsMoveSpeed = true;
     UnlimitedMultihits = false;
   };
