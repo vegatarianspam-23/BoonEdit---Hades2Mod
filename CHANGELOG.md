@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
 ### Added
 
 - Circe's healing boost: all healing is improved by 50% this night (was 25%). It adds with Hearty Appetite's bonus, so holding both gives +100% healing.
@@ -270,6 +272,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.4.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.4...1.3.0
 [1.2.4]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.2...1.2.3
