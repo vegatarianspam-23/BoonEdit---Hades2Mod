@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Added
 
 - When an Olympian has no new boons left to offer and every choice would be a trade, one choice is now Shared Wealth, so you're never forced to trade (`SharedWealthOnTrade` in config).
@@ -284,6 +286,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.4...1.3.0
 [1.2.4]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.3...1.2.4
