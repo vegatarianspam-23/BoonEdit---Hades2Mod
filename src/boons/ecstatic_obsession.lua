@@ -158,12 +158,12 @@ local function obsession_timed_guardian(unit)
 end
 
 
-local function obsession_duration(unit)
+local function obsession_duration(unit, base)
 	local tuning = mod.tuning.EcstaticObsession
 	if obsession_timed_guardian(unit) and tuning.GuardianCharmDuration then
-		return tuning.GuardianCharmDuration
+		return math.min(tuning.GuardianCharmDuration, base or tuning.GuardianCharmDuration)
 	end
-	return tuning.CharmDuration
+	return base or tuning.CharmDuration
 end
 
 
@@ -182,7 +182,7 @@ local function obsession_at_cap()
 end
 
 
-local function obsession_charm_ready(unit)
+local function obsession_charm_ready(unit, base)
 	if unit.ReachedAIStageEnd then return false end
 	if unit.ObjectId and game.IsInvulnerable({ Id = unit.ObjectId }) then return false end
 	if obsession_at_cap() then return false end
@@ -191,7 +191,7 @@ local function obsession_charm_ready(unit)
 
 	local tuning = mod.tuning.EcstaticObsession
 	return game.CheckCooldownNoTrigger('BoonEditObsessionCharm' .. tostring(unit.ObjectId),
-		obsession_duration(unit) + tuning.GuardianCharmCooldown, true)
+		obsession_duration(unit, base) + tuning.GuardianCharmCooldown, true)
 end
 
 
@@ -213,7 +213,7 @@ local function obsession_break_pattern(unit)
 end
 
 
-local function obsession_flash(unit)
+local function obsession_flash(unit, base)
 	local tuning = mod.tuning.EcstaticObsession
 	local color = tuning.BossCharmFlashColor and game.Color[tuning.BossCharmFlashColor]
 	if not color then return end
@@ -224,7 +224,7 @@ local function obsession_flash(unit)
 		MinFraction = 0,
 		MaxFraction = tuning.BossCharmFlashStrength,
 		Color = color,
-		Duration = obsession_duration(unit),
+		Duration = obsession_duration(unit, base),
 	})
 end
 
@@ -260,8 +260,8 @@ function obsession_soft_charm_end(unit, duration)
 end
 
 
-local function obsession_soft_charm(unit)
-	local duration = obsession_duration(unit)
+local function obsession_soft_charm(unit, base)
+	local duration = obsession_duration(unit, base)
 
 	unit.BoonEditSoftCharmed = true
 	game.RemoveOutgoingDamageModifier(unit, SOFT_CHARM_MODIFIER_NAME)
@@ -280,14 +280,15 @@ local function obsession_soft_charm(unit)
 end
 
 
-local function obsession_charm(unit)
+local function obsession_charm(unit, base)
 	local tuning = mod.tuning.EcstaticObsession
+	local duration = obsession_duration(unit, base)
 
 	if tuning.SoftCharmUnits and game.Contains(tuning.SoftCharmUnits, unit.Name) then
-		obsession_soft_charm(unit)
+		obsession_soft_charm(unit, base)
 		game.CheckCooldown('BoonEditObsessionCharm' .. tostring(unit.ObjectId),
-			obsession_duration(unit) + tuning.GuardianCharmCooldown, true)
-		obsession_flash(unit)
+			duration + tuning.GuardianCharmCooldown, true)
+		obsession_flash(unit, base)
 		return
 	end
 
@@ -297,7 +298,7 @@ local function obsession_charm(unit)
 		EffectName = 'Charm',
 		DataProperties = {
 			Type = 'CHARM',
-			Duration = obsession_duration(unit),
+			Duration = duration,
 			Active = true,
 			TimeModifierFraction = 0,
 		},
@@ -322,7 +323,7 @@ local function obsession_charm(unit)
 	end
 
 	obsession_debug('charm applied: ' .. obsession_unit_label(unit)
-		.. ' duration=' .. tostring(obsession_duration(unit)) .. ' | ' .. obsession_unit_state(unit))
+		.. ' duration=' .. tostring(duration) .. ' | ' .. obsession_unit_state(unit))
 
 	local guardian = obsession_guardian(unit)
 	if not guardian or tuning.InterruptBossAttacks then
@@ -331,8 +332,8 @@ local function obsession_charm(unit)
 
 	if guardian then
 		game.CheckCooldown('BoonEditObsessionCharm' .. tostring(unit.ObjectId),
-			obsession_duration(unit) + tuning.GuardianCharmCooldown, true)
-		obsession_flash(unit)
+			duration + tuning.GuardianCharmCooldown, true)
+		obsession_flash(unit, base)
 	end
 end
 
@@ -455,3 +456,17 @@ function obsession_take(victim, effectName)
 
 	game.ClearEffect({ Id = victim.ObjectId, Name = effectName })
 end
+
+
+function boon_edit_charm(unit, duration)
+	if not unit or not unit.ObjectId or unit.IsDead then return false end
+	if unit == (game.CurrentRun and game.CurrentRun.Hero) or is_allied_summon(unit) then return false end
+	if not (game.ActiveEnemies or {})[unit.ObjectId] then return false end
+	if not obsession_charmable(unit) or not obsession_charm_ready(unit, duration) then return false end
+
+	obsession_charm(unit, duration)
+	return true
+end
+
+
+game.BoonEditCharm = boon_edit_charm
