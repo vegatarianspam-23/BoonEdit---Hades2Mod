@@ -24,6 +24,7 @@ BOON_EDIT_GROUPS = {
 	{ 'Boons', 'Hera' },
 	{ 'Boons', 'Hermes' },
 	{ 'Boons', 'Hestia' },
+	{ 'Boons', 'Circe' },
 	{ 'Boons', 'Medea' },
 	{ 'Boons', 'Poseidon' },
 	{ 'Boons', 'Selene' },
@@ -1135,6 +1136,8 @@ import 'boons/arc_flash.lua'
 import 'boons/thunder_rush.lua'
 
 import 'boons/thermal_dynamics.lua'
+
+import 'boons/circe_healing.lua'
 
 import 'boons/harm_for_the_afflicted.lua'
 import 'boons/enfeeblement_of_cowards.lua'

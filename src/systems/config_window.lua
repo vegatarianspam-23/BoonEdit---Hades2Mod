@@ -6,6 +6,7 @@ local CONFIG_SMALL_WORDS = { Of = 'of', For = 'for', The = 'the', And = 'and', T
 
 local CONFIG_LABELS = {
 	FestiveFog = 'Happy Haze',
+	CirceHealing = "Circe's healing boost",
 	PostHaste = 'Post Haste (replaces Hard Target)',
 	VolcanicCrown = 'Volcanic Crown (replaces Snuffed Candle)',
 	EcstaticObsession = 'Ecstatic Obsession & Nervous Wreck swap',

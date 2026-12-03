@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Circe's healing boost: all healing is improved by 50% this night (was 25%). It adds with Hearty Appetite's bonus, so holding both gives +100% healing.
+
+### Changed
+
+- Hearty Appetite: the large healing drop is now only granted on pickup, no longer every 5 encounters. The `HeartyAppetite.EncountersPerFood` tuning override is removed.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

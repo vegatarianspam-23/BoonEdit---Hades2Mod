@@ -55,9 +55,7 @@ if boon_edit_on('HeartyAppetite') then
 		Traits = {
 			MaxHealthDamageBoon = {
 				Description = 'You deal more damage with your {$Keywords.WeaponSet} the more {!Icons.HealthUpTotal} ' ..
-					'you have, and restore more {!Icons.Health} this night. Gain a healing reward now, and ' ..
-					'another every {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipEncountersPerFood} ' ..
-					'{$Keywords.EncounterPlural}{#Prev}.',
+					'you have, and restore more {!Icons.Health} this night. Gain a healing reward now.',
 			},
 		},
 		StatLines = {
@@ -959,7 +957,7 @@ if boon_edit_on('MoreDashBoons') then
 				math.floor(mod.tuning.MoreDashBoons.FlutterCharmChance * 100 + 0.5) ..
 				'% chance to inflict {$Keywords.Charm}.'),
 			SWuThunderBlinkBoon = blink('Thunder Blink',
-				'Foes caught in your dash trail are struck by chain-lightning.'),
+				'Your dash trail fires chain-lightning at nearby foes.'),
 			SWuCrystalBlinkBoon = blink('Crystal Blink',
 				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',

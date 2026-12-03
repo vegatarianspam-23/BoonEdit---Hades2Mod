@@ -75,10 +75,13 @@ mod.tuning.HeartyAppetite = {
 
 	Food = 'HealBigDrop',
 	FoodOnPickup = 1,
-	EncountersPerFood = 5,
 
 	Spread = 190,
 	Delay = 0.5,
+}
+
+mod.tuning.CirceHealing = {
+	HealingBonus = 1.5,
 }
 
 mod.tuning.SmolderingForge = {
@@ -1068,10 +1071,7 @@ mod.tuning.MoreDashBoons = {
 	FlutterCharmChance = 0.15,
 
 	ThunderSpark = 'BlinkTrailZeusSpark',
-	ThunderRadius = 70,
-	ThunderInterval = 0.1,
-	ThunderLinger = 0.5,
-	ThunderCap = 8,
+	ThunderSeekRange = 450,
 
 	CrystalProjectile = 'BlinkTrailDemeterProjectileTracking',
 	CrystalEffect = 'ChillEffect',

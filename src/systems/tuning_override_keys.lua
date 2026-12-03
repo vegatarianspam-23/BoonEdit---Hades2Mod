@@ -146,7 +146,8 @@ tuning_override_keys = {
 
 	{ 'HeartyAppetite.HealingBonus', 'Healing multiplier' },
 	{ 'HeartyAppetite.FoodOnPickup', 'Food on pickup' },
-	{ 'HeartyAppetite.EncountersPerFood', 'Encounters per food' },
+
+	{ 'CirceHealing.HealingBonus', 'Healing multiplier' },
 
 	{ 'EnfeeblementOfCowards.ProjectileSpeed', 'Foe projectile speed multiplier' },
 	{ 'HarmForTheAfflicted.Interval', 'Seconds between hits' },
@@ -196,4 +197,5 @@ tuning_override_keys = {
 
 	{ 'MoreDashBoons.MaxHeld', 'Most dash boons held' },
 	{ 'MoreDashBoons.FamilyTradeMaxHeld', 'Most held with Family Trade' },
+	{ 'MoreDashBoons.ThunderSeekRange', 'Thunder Blink reach to the nearest foe' },
 }

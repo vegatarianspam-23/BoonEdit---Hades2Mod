@@ -80,6 +80,10 @@
 - **Snuffed Candle** replaced with: **Volcanic Crown**: when your Omega Cast fires, release a ring of 5 fireballs from the center that hit for 100 / 125 / 150 / 175 damage each bounce.
 - **Fire Away** replaced with **Burning Meteor** (Legendary): Fireball effects from Hestia are 50% larger and stronger, and inflict Scorch equal to the damage they deal.
 
+## Circe
+
+- **Healing boost** — All healing is improved by 50% tonight (was 25%).
+
 ## Medea
 
 - **Enfeeblement of Cowards** — Foes' ranged shots are slowed by 60% (was 40%).
@@ -117,7 +121,7 @@
 - **Cryo Pounder** (Demeter × Hephaestus) — Reworked: Frozen foes with Glow take 50% extra damage.
 - **Ecstatic Obsession** replaced with **Nervous Wreck** (Aphrodite x Hera): same effect as before (as Aphrodite's legendary), but kept Ecstatic Obession's old requirements.
 - **Glorious Disaster** (Apollo × Zeus) — No longer needs the extra channeled Magick.
-- **Hearty Appetite** — Additionally grants a large healing drop on pickup, and again every 5 encounters, and all healing is improved by 50% tonight.
+- **Hearty Appetite** — Additionally grants a large healing drop on pickup, and all healing is improved by 50% tonight.
 - **Hostile Environment** (Demeter × Ares) — Reworked: your Blade Rifts and Demeter storms converge into one storm that hunts down the nearest foe, and each rift/storm projectile lasts 2x as long.
 - **Killer Current** (Zeus × Poseidon) — New Effect: Froth-afflicted foes have a 30% chance of being struck by lightning after taking damage (30 damage per bolt).
 - **Love Handles** replaced with **Smoldering Forge** (Aphrodite × Hephaestus) — striking a foe with Glow with Weapon has a 25% chance to create a Heartthrob.

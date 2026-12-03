@@ -35,6 +35,7 @@ Each entry can be switched on in the config, under `Experimental`.
 - **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed).
   - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor).
   - **Flutter Blink** — arrows repeat with Ripple Effect.
+  - **Bloody Blink** — blade rifts seek with Hostile Environment
   - **Sworn Blink** — compatible with MoreDuos Volcanic Rift.
 
 ## Keepsakes

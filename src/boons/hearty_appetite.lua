@@ -14,13 +14,6 @@ once('HeartyAppetite', function()
 	trait.AcquireFunctionName = _PLUGIN.guid .. '.HeartyAppetiteAcquire'
 	trait.AcquireFunctionArgs = nil
 
-	trait.CurrentRoom = 0
-	trait.RoomsPerUpgrade = {
-		Amount = { BaseValue = mod.tuning.HeartyAppetite.EncountersPerFood },
-	}
-
-	trait.BoonEditEncountersPerFood = mod.tuning.HeartyAppetite.EncountersPerFood
-
 	trait.StatLines = trait.StatLines or {}
 	table.insert(trait.StatLines, 'BoonEditHeartyAppetiteHealingStatDisplay')
 
@@ -31,12 +24,6 @@ once('HeartyAppetite', function()
 		Format = 'PercentDelta',
 	})
 
-	table.insert(trait.ExtractValues, {
-		Key = 'BoonEditEncountersPerFood',
-		ExtractAs = 'TooltipEncountersPerFood',
-		SkipAutoExtract = true,
-	})
-
 	trait.CustomStatLinesWithShrineUpgrade = {
 		ShrineUpgradeName = 'HealingReductionShrineUpgrade',
 		StatLines = {
@@ -45,11 +32,6 @@ once('HeartyAppetite', function()
 			'HealingReductionNotice',
 		},
 	}
-
-	modutil.mod.Path.Wrap("CheckChamberTraits", function(base, ...)
-		base(...)
-		hearty_appetite_check_food()
-	end)
 end)
 
 
@@ -90,16 +72,4 @@ end
 function mod.HeartyAppetiteAcquire(args, traitData, addArgs)
 	if not boon_edit_on('HeartyAppetite') then return end
 	game.thread(hearty_appetite_drop_food, mod.tuning.HeartyAppetite.FoodOnPickup)
-end
-
-
-function hearty_appetite_check_food()
-	if not boon_edit_on('HeartyAppetite') then return end
-	if not game.CurrentRun or not game.CurrentRun.Hero then return end
-
-	local trait = game.GetHeroTrait(HEARTY_APPETITE)
-	if not trait or not trait.RoomsPerUpgrade then return end
-	if trait.CurrentRoom ~= 0 then return end
-
-	game.thread(hearty_appetite_drop_food, 1)
 end

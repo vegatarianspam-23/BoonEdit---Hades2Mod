@@ -74,6 +74,10 @@ local config = {
       VolcanicCrown = true;
     };
 
+    Circe = {
+      CirceHealing = true;
+    };
+
     Medea = {
       EnfeeblementOfCowards = true;
       HarmForTheAfflicted = true;
