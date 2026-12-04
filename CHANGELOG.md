@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-03
+
 ### Changed
 
 - Premium Service now needs a Glow boon (Furnace Blast, or Anvil Ring/Smithy Rush with their BoonEdits changes on), plus Heavy Metal, Trusty Shield or Security System, plus Molten Touch, Uncanny Fortitude or Grand Caldera.
@@ -305,6 +307,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.1...1.5.2
 [1.5.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.3.0...1.4.0
