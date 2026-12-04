@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Cryo Pounder reworked: blasts and projectiles that inflict Glow (Furnace Blast, Anvil Ring, Smithy Rush) deal 50% extra damage to Frozen foes and create an icy shatter blast that deals 100 damage to nearby foes.
+
 ## [1.5.0] - 2026-12-03
 
 ### Added

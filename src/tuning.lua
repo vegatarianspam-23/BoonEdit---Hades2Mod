@@ -308,7 +308,11 @@ mod.tuning.ToughGain = {
 }
 
 mod.tuning.CryoPounder = {
-	FrozenGlowMultiplier = 1.5,
+	FrozenStrikeMultiplier = 1.5,
+
+	ShatterDamage = 100,
+
+	EndFreeze = false,
 }
 
 mod.tuning.MoltenTouch = {

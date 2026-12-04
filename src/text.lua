@@ -304,8 +304,9 @@ if boon_edit_on('CryoPounder') then
 	boon_text({
 		Traits = {
 			ClearRootBoon = {
-				Description = '{$Keywords.Root}-afflicted foes with {$Keywords.DelayedKnockback} take more ' ..
-					'damage from any source.',
+				Description = 'Your blasts that inflict {$Keywords.DelayedKnockback} deal more damage to ' ..
+					'{$Keywords.Root}-afflicted foes and make them shatter, damaging nearby foes' ..
+					(mod.tuning.CryoPounder.EndFreeze and ' and ending {$Keywords.Root}.' or '.'),
 			},
 		},
 	})

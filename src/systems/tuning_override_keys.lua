@@ -69,7 +69,9 @@ tuning_override_keys = {
 
 	{ 'MoltenTouch.GlowBonus', 'Glow bonus by rarity' },
 
-	{ 'CryoPounder.FrozenGlowMultiplier', 'Glow multiplier on frozen foes' },
+	{ 'CryoPounder.FrozenStrikeMultiplier', 'Damage multiplier for Glow blasts on Frozen foes' },
+	{ 'CryoPounder.ShatterDamage', 'Icy shatter damage' },
+	{ 'CryoPounder.EndFreeze', 'Glow blasts end Freeze (cooldown kept)' },
 
 	{ 'SeismicHammer.RechargeReduction', 'Seconds of cooldown removed' },
 	{ 'SeismicHammer.OmegaCastReducesCooldowns', 'Omega Cast also reduces cooldowns' },
