@@ -9,7 +9,9 @@ for _, name in ipairs(FURNACE_BLASTS) do FURNACE_LOOKUP[name] = true end
 
 local CAST_BLAST = 'HephCastBlast'
 
-local SHATTER_PROJECTILE = 'DemeterChillKill'
+local SHATTER_BASE = 'DemeterChillKill'
+
+CRYO_POUNDER_SHATTER = 'BoonEditCryoPounderShatter'
 
 
 once('CryoPounder', function()
@@ -17,6 +19,14 @@ once('CryoPounder', function()
 
 	local cryo = game.TraitData.ClearRootBoon
 	local tuning = mod.tuning.CryoPounder
+
+	if game.ProjectileData[SHATTER_BASE] and not game.ProjectileData[CRYO_POUNDER_SHATTER] then
+		game.ProjectileData[CRYO_POUNDER_SHATTER] = game.DeepCopyTable(game.ProjectileData[SHATTER_BASE])
+	end
+	if game.ProjectileData[CRYO_POUNDER_SHATTER] then
+		game.ProjectileData[CRYO_POUNDER_SHATTER].Name = CRYO_POUNDER_SHATTER
+	end
+	game.ScreenData.RunClear.DamageSourceMap[CRYO_POUNDER_SHATTER] = 'ClearRootBoon'
 
 	cryo.AddOutgoingDamageModifiers = nil
 	cryo.BoonEditStrikeMultiplier = tuning.FrozenStrikeMultiplier
@@ -83,7 +93,7 @@ function mod.CryoPounderShatter(victim, _functionArgs, triggerArgs)
 
 	local tuning = mod.tuning.CryoPounder
 
-	local baseDamage = game.GetBaseDataValue({ Type = 'Projectile', Name = SHATTER_PROJECTILE, Property = 'Damage' })
+	local baseDamage = game.GetBaseDataValue({ Type = 'Projectile', Name = SHATTER_BASE, Property = 'Damage' })
 	if type(baseDamage) ~= 'number' or baseDamage <= 0 then
 		baseDamage = 100
 	end
@@ -91,7 +101,7 @@ function mod.CryoPounderShatter(victim, _functionArgs, triggerArgs)
 	game.PlaySound({ Name = '/SFX/DemeterEnemyFreezeShatter', Id = victim.ObjectId })
 	game.CreateAnimation({ Name = 'DemeterBossIceShatter', DestinationId = victim.ObjectId })
 	game.CreateProjectileFromUnit({
-		Name = SHATTER_PROJECTILE,
+		Name = CRYO_POUNDER_SHATTER,
 		Id = game.CurrentRun.Hero.ObjectId,
 		DestinationId = victim.ObjectId,
 		FireFromTarget = true,

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Premium Service now needs a Glow boon (Furnace Blast, or Anvil Ring/Smithy Rush with their BoonEdits changes on), plus Heavy Metal, Trusty Shield or Security System, plus Molten Touch, Uncanny Fortitude or Grand Caldera.
+- Brave Face no longer accepts Uncanny Fortitude for its Hephaestus requirement (Heavy Metal, Trusty Shield or Security System).
+- Seismic Hammer now also accepts Smithy Rush while the Smithy Rush rework is off, and accepts Hydraulic Might, Geyser Spout or Ocean Swell for its Poseidon requirement.
+- King Tide's third requirement is now Hydraulic Might, Geyser Spout or Ocean Swell (was Geyser Spout, High Surf or Ocean Swell).
+- Beach Ball uses the base game's offer requirements again.
+
+### Fixed
+
+- Cryo Pounder's icy shatter now shows as Cryo Pounder in the damage meter instead of Winter Harvest.
+
 ## [1.5.1] - 2026-12-03
 
 ### Changed

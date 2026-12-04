@@ -745,6 +745,11 @@ function sjson_PlayerProjectiles(data)
 			table.insert(data.Projectiles, sjson.to_object(copy, { 'Name', 'InheritFrom' }))
 		end
 	end
+
+	if not existing[CRYO_POUNDER_SHATTER] then
+		table.insert(data.Projectiles, sjson.to_object(
+			{ Name = CRYO_POUNDER_SHATTER, InheritFrom = 'DemeterChillKill' }, { 'Name', 'InheritFrom' }))
+	end
 end
 
 function sjson_EnemyProjectiles(data)

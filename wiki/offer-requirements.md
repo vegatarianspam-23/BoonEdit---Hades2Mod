@@ -9,13 +9,9 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **Arterial Spray**
   - Vicious Strike, Vicious Flourish, Sword Ring, Stabbing Rush, Grisly Gain
   - Wave Strike, Wave Flourish, Breaker Rush
-- **Beach Ball**
-  - Blinding Rush, Breaker Rush
-  - Wave Strike, Wave Flourish, Breaker Rush
-  - Nova Strike, Nova Flourish, Blinding Rush
 - **Brave Face**
   - Extended Family, Bridal Glow, Uncommon Grace
-  - Trusty Shield, Heavy Metal, Security System, Uncanny Fortitude
+  - Heavy Metal, Trusty Shield, Security System
 - **Burning Meteor**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Glowing Coal, Controlled Burn, Volcanic Crown
@@ -66,7 +62,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **King Tide**
   - Wave Strike, Wave Flourish, Breaker Rush
   - Slippery Slope, Tidal Ring
-  - Geyser Spout, High Surf, Ocean Swell
+  - Hydraulic Might, Geyser Spout, Ocean Swell
 - **Local Climate**
   - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
 - **Midnight Oil** — any Hex.
@@ -75,9 +71,9 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
   - Glamour Gain, Passion Rush, Rapture Ring
 - **Post Haste** — Death Warrant, Defensive Posture, Phalanx Shot, Bottomless Drink, Happy Haze, Volcanic Strike, Volcanic Flourish, Flood Gain, Ionic Gain, Heinous Affront or Unseen Ire. With MoreDuos installed, also Land Mine, Tectonic Cycle and Solar Eclipse Alt.
 - **Premium Service**
-  - Volcanic Strike, Volcanic Flourish
+  - Furnace Blast, Anvil Ring, Smithy Rush
   - Heavy Metal, Trusty Shield, Security System
-  - Grand Caldera, Molten Touch, Furnace Blast
+  - Grand Caldera, Uncanny Fortitude, Molten Touch
 - **Profuse Bleeding** — Vicious Strike or Vicious Flourish.
 - **Rousing Reception** — Engagement Ring.
 - **Rude Awakening**
@@ -97,7 +93,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
   - **Distress Call** (Water) — Success Rate, Post Haste or Midnight Oil.
 - **Seismic Hammer**
   - Volcanic Strike, Volcanic Flourish
-  - Geyser Spout
+  - Hydraulic Might, Geyser Spout, Ocean Swell
 - **Slippery Slope** — Wave Strike, Wave Flourish or Breaker Rush.
 - **Smoldering Forge**
   - Flutter Strike, Flutter Flourish, Rapture Ring, Passion Rush, Glamour Gain

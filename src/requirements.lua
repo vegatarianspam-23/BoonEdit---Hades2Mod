@@ -68,6 +68,22 @@ BOON_EDIT_ROLES = {
 		},
 	},
 	{
+		Name = 'SWuHephaestusArmorTraits',
+		Base = { 'HeavyArmorBoon', 'ArmorBoon', 'EncounterStartDefenseBuffBoon' },
+	},
+	{
+		Name = 'SWuHephaestusSupportTraits',
+		Base = { 'MassiveDamageBoon', 'ManaToHealthBoon', 'AntiArmorBoon' },
+	},
+	{
+		Name = 'SWuPoseidonSupportTraits',
+		Base = { 'DoubleRewardBoon', 'RoomRewardBonusBoon', 'FocusDamageShaveBoon' },
+	},
+	{
+		Name = 'SWuPoseidonSupport2Traits',
+		Base = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'OmegaPoseidonProjectileBoon' },
+	},
+	{
 		Name = 'SWuHammerTraits',
 		Base = { 'HephaestusCastBoon' },
 		Add = { If('HephaestusSprintBoon', { 'SmithyRush' }) },
@@ -105,14 +121,9 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'SpawnCastDamageBoon', When = { 'RousingReception' }, Set = { OneOf = { 'HeraCastBoon' } } },
 	{ Trait = MIDNIGHT_OIL_TRAIT, When = { 'MidnightOil' }, Set = { OneOf = mod.tuning.MidnightOil.Hexes } },
 
-	{ Trait = 'PoseidonSplashSprintBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
-		{ 'ApolloSprintBoon', 'PoseidonSprintBoon' },
-		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', If('PoseidonSprintBoon', { 'BreakerRush' }) },
-		{ 'ApolloWeaponBoon', 'ApolloSpecialBoon', 'ApolloSprintBoon' },
-	} } },
 	{ Trait = 'ManaShieldBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'DamageShareRetaliateBoon', 'BoonDecayBoon', 'CommonGlobalDamageBoon' },
-		{ 'ArmorBoon', 'HeavyArmorBoon', 'EncounterStartDefenseBuffBoon', 'ManaToHealthBoon' },
+		Group('SWuHephaestusArmorTraits'),
 	} } },
 	{ Trait = 'ClearRootBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		Group('HephaestusCoreTraits'),
@@ -178,6 +189,11 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('SWuGlowTraits'),
 		Group('DemeterRootTraits'),
 	} } },
+	{ Trait = 'WeaponUpgradeBoon', When = { 'PremiumService' }, Set = { OneFromEachSet = {
+		Group('SWuGlowTraits'),
+		Group('SWuHephaestusArmorTraits'),
+		Group('SWuHephaestusSupportTraits'),
+	} } },
 	{ Trait = 'BlindChanceBoon', When = { 'DazzlingDisplay' }, Set = {
 		PriorityChance = 0.25,
 		OneOf = { 'ApolloWeaponBoon', 'ApolloSpecialBoon' },
@@ -195,8 +211,8 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('SWuFireballTraits'),
 	} } },
 	{ Trait = 'MassiveCastBoon', When = { 'SeismicHammer' }, Set = { OneFromEachSet = {
-		{ 'HephaestusWeaponBoon', 'HephaestusSpecialBoon' },
-		{ 'PoseidonExCastBoon' },
+		Group('HephaestusMassiveTraits'),
+		Group('SWuPoseidonSupport2Traits'),
 	} } },
 	{ Trait = 'SlowProjectileBoon', When = { 'PostHaste' }, Set = { OneOf = {
 		'TimedCritVulnerabilityBoon', 'RetaliateInvulnerabilityBoon', 'AthenaProjectileBoon', 'PowerDrinkBoon',
@@ -227,7 +243,7 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'AmplifyConeBoon', When = { 'BreakerRush' }, Set = { OneFromEachSet = {
 		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', 'PoseidonSprintBoon' },
 		{ 'PoseidonStatusBoon', 'PoseidonCastBoon' },
-		{ 'PoseidonExCastBoon', 'FocusDamageShaveBoon', 'OmegaPoseidonProjectileBoon' },
+		Group('SWuPoseidonSupport2Traits'),
 	} } },
 
 	{ Trait = 'RendBloodDropBoon', When = { 'ProfuseBleeding' }, Set = { OneOf = Group('AresRendTraits') } },
