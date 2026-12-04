@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-03
+
 ### Changed
 
 - Cryo Pounder reworked: blasts and projectiles that inflict Glow (Furnace Blast, Anvil Ring, Smithy Rush) deal 50% extra damage to Frozen foes and create an icy shatter blast that deals 100 damage to nearby foes.
@@ -290,6 +292,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.2.4...1.3.0
