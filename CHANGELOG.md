@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Cryo Pounder's icy shatter now shows as Cryo Pounder in the damage meter instead of Winter Harvest.
+- Fixed Double Time's extra cast not working with Glowing Coal, Tipsy Shot, Howling Soul or Lightning Lance
 
 ## [1.5.1] - 2026-12-03
 
