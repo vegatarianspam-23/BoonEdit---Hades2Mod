@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-04
+
 ### Added
 
 - `Systems.InfusionSupport` (off by default): enable to allow infusion boons to count towards various offer requirements
@@ -322,6 +324,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.2...1.5.3
 [1.5.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.1...1.5.2
 [1.5.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.4.0...1.5.0
