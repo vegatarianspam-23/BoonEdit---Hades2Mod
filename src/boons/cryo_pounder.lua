@@ -40,6 +40,7 @@ once('CryoPounder', function()
 			entry.Key = 'BoonEditStrikeMultiplier'
 		end
 	end
+	cryo.ExtractValues = with_keyword_extracts(cryo.ExtractValues, 'DelayedKnockback')
 end)
 
 

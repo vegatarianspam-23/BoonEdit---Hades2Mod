@@ -287,6 +287,30 @@ KEYWORD_EXTRACTS = {
 		{ ExtractAs = 'BlindDuration', SkipAutoExtract = true, External = true,
 			BaseType = 'EffectData', BaseName = 'BlindEffect', BaseProperty = 'Duration' },
 	},
+	Root = {
+		{ ExtractAs = 'ChillDuration', SkipAutoExtract = true, External = true,
+			BaseType = 'EffectData', BaseName = 'ChillEffect', BaseProperty = 'Duration' },
+		{ ExtractAs = 'ChillActiveDuration', SkipAutoExtract = true, External = true,
+			BaseType = 'EffectData', BaseName = 'ChillEffect', BaseProperty = 'ActiveDuration' },
+	},
+	SlowField = {
+		{ ExtractAs = 'Duration', SkipAutoExtract = true, External = true,
+			BaseType = 'ProjectileBase', BaseName = 'DemeterSprintStorm', BaseProperty = 'TotalFuse',
+			DecimalPlaces = 2 },
+		{ ExtractAs = 'ProjectileSlow', SkipAutoExtract = true, External = true,
+			BaseType = 'ProjectileBase', BaseName = 'DemeterSprintDefense',
+			BaseProperty = 'SpeedMultiplierOfEnemyProjectilesInside', Format = 'NegativePercentDelta' },
+		{ ExtractAs = 'ChillAmount', SkipAutoExtract = true, External = true,
+			BaseType = 'EffectData', BaseName = 'LegacyChillEffect',
+			BaseProperty = 'ElapsedTimeMultiplier', Format = 'NegativePercentDelta' },
+	},
+	Mark = {
+		{ ExtractAs = 'TooltipMarkDuration', SkipAutoExtract = true, External = true,
+			BaseType = 'EffectData', BaseName = 'ArtemisBoonHuntersMark', BaseProperty = 'Duration' },
+		{ ExtractAs = 'CritRate', SkipAutoExtract = true, External = true,
+			BaseType = 'EffectLuaData', BaseName = 'ArtemisBoonHuntersMark', BaseProperty = 'CritVulnerability',
+			Format = 'LuckModifiedPercent' },
+	},
 }
 
 

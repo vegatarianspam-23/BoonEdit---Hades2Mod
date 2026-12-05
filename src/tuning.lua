@@ -795,8 +795,8 @@ mod.tuning.FlawlessExecution = {
 
 mod.tuning.HermesLegendaries = {
 	Keepsake = 'TimedBuffKeepsake',
-	LegendaryChance = 0.025,
-	HermesDuosLegendaryChance = 0.05,
+	OfferChance = 0.025,
+	HermesDuosOfferChance = 0.05,
 	KeepsakeUnlocks = false,
 	KeepsakeOfferChance = 0.10,
 	GuaranteeElementCount = 8,

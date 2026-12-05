@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Systems.InfusionSupport` (off by default): enable to allow infusion boons to count towards various offer requirements
+
+### Changed
+
+- King Tide and Seismic Hammer now accept High Surf instead of Ocean Swell for their Poseidon requirement (Hydraulic Might, Geyser Spout or High Surf).
+- Hermes Legendaries are offered less often
+
+### Fixed
+
+- Fixed various broken keyword tooltips
+- Fixed MoreDashBoons support issue where Blink boons would be removed + reoffered in a run when restarting the game
+
 ## [1.5.2] - 2026-12-03
 
 ### Changed

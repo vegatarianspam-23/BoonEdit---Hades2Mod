@@ -43,6 +43,21 @@ local function Group(name) return { SWuGroup = name } end
 local function If(traitName, when) return { SWuTrait = traitName, When = when } end
 
 
+BOON_EDIT_INFUSIONS = {
+	Aphrodite = 'ElementalDodgeBoon',
+	Apollo = 'ElementalRallyBoon',
+	Ares = 'ElementalOlympianDamageBoon',
+	Demeter = 'ElementalDamageCapBoon',
+	Hephaestus = 'ElementalDamageBoon',
+	Hera = 'ElementalRarityUpgradeBoon',
+	Hestia = 'ElementalBaseDamageBoon',
+	Poseidon = 'ElementalHealthBoon',
+	Zeus = 'ElementalDamageFloorBoon',
+}
+
+local function Infusion(god) return If(BOON_EDIT_INFUSIONS[god], { 'InfusionSupport' }) end
+
+
 BOON_EDIT_ROLES = {
 	{
 		Name = 'SWuFireballTraits',
@@ -72,16 +87,54 @@ BOON_EDIT_ROLES = {
 		Base = { 'HeavyArmorBoon', 'ArmorBoon', 'EncounterStartDefenseBuffBoon' },
 	},
 	{
+		Name = 'SWuAphroditeSupportTraits',
+		Base = { 'HealthRewardBonusBoon', 'FocusRawDamageBoon', 'HighHealthOffenseBoon' },
+		Add = { Infusion('Aphrodite') },
+	},
+	{
+		Name = 'SWuApolloSupportTraits',
+		Base = { 'ApolloCastAreaBoon', 'PerfectDamageBonusBoon', 'DoubleStrikeChanceBoon', 'ApolloExCastBoon' },
+		Add = { Infusion('Apollo') },
+	},
+	{
+		Name = 'SWuAresSupportTraits',
+		Base = { 'AresStatusDoubleDamageBoon', 'MissingHealthCritBoon', 'LowHealthLifestealBoon' },
+		Add = { Infusion('Ares') },
+	},
+	{
+		Name = 'SWuDemeterSupportTraits',
+		Base = { 'ReserveManaHitShieldBoon', 'PlantHealthBoon', 'BoonGrowthBoon' },
+		Add = { Infusion('Demeter') },
+	},
+	{
 		Name = 'SWuHephaestusSupportTraits',
 		Base = { 'MassiveDamageBoon', 'ManaToHealthBoon', 'AntiArmorBoon' },
+		Add = { Infusion('Hephaestus') },
+	},
+	{
+		Name = 'SWuHeraSupportTraits',
+		Base = { 'BoonDecayBoon', 'CommonGlobalDamageBoon', 'DamageShareRetaliateBoon' },
+		Add = { Infusion('Hera') },
+	},
+	{
+		Name = 'SWuHestiaSupportTraits',
+		Base = { 'BurnExplodeBoon', 'BurnArmorBoon', 'AloneDamageBoon' },
+		Add = { Infusion('Hestia') },
 	},
 	{
 		Name = 'SWuPoseidonSupportTraits',
-		Base = { 'DoubleRewardBoon', 'RoomRewardBonusBoon', 'FocusDamageShaveBoon' },
+		Base = { 'DoubleRewardBoon', 'RoomRewardBonusBoon' },
+		Add = { Infusion('Poseidon') },
 	},
 	{
 		Name = 'SWuPoseidonSupport2Traits',
-		Base = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'OmegaPoseidonProjectileBoon' },
+		Base = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'FocusDamageShaveBoon' },
+		Add = { Infusion('Poseidon') },
+	},
+	{
+		Name = 'SWuZeusSupportTraits',
+		Base = { 'BoltRetaliateBoon', 'ZeusManaBoltBoon', 'CastAnywhereBoon', 'FocusLightningBoon' },
+		Add = { Infusion('Zeus') },
 	},
 	{
 		Name = 'SWuHammerTraits',
@@ -122,7 +175,7 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = MIDNIGHT_OIL_TRAIT, When = { 'MidnightOil' }, Set = { OneOf = mod.tuning.MidnightOil.Hexes } },
 
 	{ Trait = 'ManaShieldBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
-		{ 'DamageShareRetaliateBoon', 'BoonDecayBoon', 'CommonGlobalDamageBoon' },
+		Group('SWuHeraSupportTraits'),
 		Group('SWuHephaestusArmorTraits'),
 	} } },
 	{ Trait = 'ClearRootBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
@@ -155,11 +208,11 @@ BOON_EDIT_REQUIREMENTS = {
 	} } },
 	{ Trait = 'CoverRegenerationBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'ApolloCastBoon', 'ApolloSprintBoon', 'ApolloRetaliateBoon', 'BlindChanceBoon' },
-		{ 'BurnArmorBoon', 'BurnExplodeBoon', If('AloneDamageBoon', { 'VolcanicCrown' }) },
+		{ 'BurnArmorBoon', 'BurnExplodeBoon', If('AloneDamageBoon', { 'VolcanicCrown' }), Infusion('Hestia') },
 	} } },
 	{ Trait = 'AllElementalBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'HeraWeaponBoon', 'HeraSpecialBoon', 'HeraCastBoon', 'HeraSprintBoon' },
-		{ 'BoonDecayBoon', 'CommonGlobalDamageBoon', 'DamageShareRetaliateBoon' },
+		Group('SWuHeraSupportTraits'),
 		{ 'DamageSharePotencyBoon', 'LinkedDeathDamageBoon', 'SpawnCastDamageBoon' },
 	} } },
 	{ Trait = 'CharmCrowdBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
@@ -174,7 +227,7 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'DoubleBloodDropBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'AresWeaponBoon', 'AresSpecialBoon' },
 		Group('AresBloodDropTraits'),
-		{ 'LowHealthLifestealBoon', 'AresStatusDoubleDamageBoon', 'MissingHealthCritBoon' },
+		Group('SWuAresSupportTraits'),
 	} } },
 
 	{ Trait = 'BloodManaBurstBoon', When = { 'CarnalPleasure' }, Set = { OneFromEachSet = {
@@ -231,13 +284,13 @@ BOON_EDIT_REQUIREMENTS = {
 		} } },
 	{ Trait = FLAWLESS_EXECUTION_DUO_TRAIT, When = function() return boon_edit_hermes_duo_on('FlawlessExecution') end,
 		Set = { OneFromEachSet = {
-			{ 'ApolloCastAreaBoon', 'PerfectDamageBonusBoon', 'DoubleStrikeChanceBoon', 'ApolloExCastBoon' },
+			Group('SWuApolloSupportTraits'),
 			{ 'HermesWeaponBoon', 'HermesSpecialBoon', 'HermesCastDiscountBoon', 'SorcerySpeedBoon' },
 		} } },
 	{ Trait = 'BurnSprintBoon', When = { 'BurningMeteor' }, Set = { OneFromEachSet = {
 		{ 'HestiaWeaponBoon', 'HestiaSpecialBoon', 'HestiaCastBoon' },
 		Group('SWuFireballTraits'),
-		{ 'BurnExplodeBoon', 'BurnArmorBoon', If('AloneDamageBoon', { '!VolcanicCrown' }) },
+		{ 'BurnExplodeBoon', 'BurnArmorBoon', If('AloneDamageBoon', { '!VolcanicCrown' }), Infusion('Hestia') },
 	} } },
 
 	{ Trait = 'AmplifyConeBoon', When = { 'BreakerRush' }, Set = { OneFromEachSet = {

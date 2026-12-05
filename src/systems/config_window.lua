@@ -14,6 +14,7 @@ local CONFIG_LABELS = {
 	SmolderingForge = 'Smoldering Forge (replaces Love Handles)',
 	BurningMeteor = 'Burning Meteor (replaces Fire Away)',
 	OfferRequirements = 'Offer requirement changes',
+	InfusionSupport = "Infusions count toward each god's support boon requirements",
 	ScytheSlows = "Chronos' thrown scythes can be slowed",
 	SprintFollowsMoveSpeed = 'Sprint speed follows move speed',
 	SharedWealthOnTrade = 'Offer Shared Wealth when an Olympian only has trades left',

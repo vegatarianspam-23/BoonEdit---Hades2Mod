@@ -178,8 +178,8 @@ tuning_override_keys = {
 	{ 'DoubleTime.DashRechargeMultiplier', 'Dash recharge multiplier' },
 	{ 'DoubleTime.DashCooldownMultiplier', 'Dash cooldown multiplier' },
 
-	{ 'HermesLegendaries.LegendaryChance', 'Offer chance per Hermes Legendary' },
-	{ 'HermesLegendaries.HermesDuosLegendaryChance', 'Same, with Hermes Duos on' },
+	{ 'HermesLegendaries.OfferChance', 'Chance per Hermes offer for each Hermes Legendary' },
+	{ 'HermesLegendaries.HermesDuosOfferChance', 'Same, with Hermes Duos on' },
 	{ 'HermesLegendaries.KeepsakeOfferChance', 'Offered-first chance with Metallic Droplet' },
 	{ 'HermesLegendaries.GuaranteeElementCount', 'Boons of an Element that guarantee its Legendary' },
 

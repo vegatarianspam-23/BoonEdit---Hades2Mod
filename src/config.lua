@@ -146,6 +146,7 @@ local config = {
   };
 
   Systems = {
+    InfusionSupport = false;
     OfferRequirements = true;
     ScytheSlows = true;
     SharedWealthOnTrade = true;

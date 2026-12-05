@@ -2,6 +2,8 @@
 
 Boons whose offer requirements differ from the base game. Where a boon has several groups (sub-bullets), it needs one boon from each.
 
+With the `InfusionSupport` setting on (off by default), each god's Infusion also counts wherever that god's support boons are listed: Wispy Wiles (Aphrodite), Self Healing (Apollo), Rallying Cry (Ares), Frosty Veneer (Demeter), Martial Art (Hephaestus), Proper Upbringing (Hera), Slow Cooker (Hestia), Water Fitness (Poseidon) and Air Quality (Zeus).
+
 - **All Together**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush
   - Bridal Glow, Uncommon Grace, Extended Family
@@ -62,7 +64,7 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **King Tide**
   - Wave Strike, Wave Flourish, Breaker Rush
   - Slippery Slope, Tidal Ring
-  - Hydraulic Might, Geyser Spout, Ocean Swell
+  - Hydraulic Might, Geyser Spout, High Surf
 - **Local Climate**
   - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
 - **Midnight Oil** — any Hex.
@@ -86,14 +88,14 @@ Boons whose offer requirements differ from the base game. Where a boon has sever
 - **Scalding Vapor**
   - Tidal Ring, Slippery Slope
   - Glowing Coal, Controlled Burn, Volcanic Crown
-- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god. Each one you can be offered has a 2.5% chance per boon roll. Metallic Droplet gives each unlocked one a 10% chance to be offered first; reaching 8 boons of an Element guarantees its Legendary on Hermes' next offer, once per run.
+- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god.
   - **Double Time** (Earth) — Nimble Limbs, Racing Thoughts, Winner's Circle or Stutter Step.
   - **Flawless Execution** (Air) — Nitro Boost, Hasty Retreat or Mean Streak.
   - **Paid Dues** (Fire) — Travel Deal or Quick Buck.
   - **Distress Call** (Water) — Success Rate, Post Haste or Midnight Oil.
 - **Seismic Hammer**
   - Volcanic Strike, Volcanic Flourish
-  - Hydraulic Might, Geyser Spout, Ocean Swell
+  - Hydraulic Might, Geyser Spout, High Surf
 - **Slippery Slope** — Wave Strike, Wave Flourish or Breaker Rush.
 - **Smoldering Forge**
   - Flutter Strike, Flutter Flourish, Rapture Ring, Passion Rush, Glamour Gain

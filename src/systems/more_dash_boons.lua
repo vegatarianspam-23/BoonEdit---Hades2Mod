@@ -78,6 +78,7 @@ local MORE_DASH_OVERRIDES = {
 			FunctionName = _PLUGIN.guid .. '.SWuCrystalBlink',
 			Args = { EffectName = tuning.CrystalEffect },
 		}
+		trait.ExtractValues = with_keyword_extracts(trait.ExtractValues, 'Root')
 	end,
 
 	SWuSwornBlinkBoon = function(trait, tuning)
@@ -99,6 +100,7 @@ local MORE_DASH_OVERRIDES = {
 	SWuBlindingBlinkBoon = function(trait)
 		local action = trait.OnEnemyDamagedAction
 		if action then action.FunctionName = _PLUGIN.guid .. '.SWuBlindingBlink' end
+		trait.ExtractValues = with_keyword_extracts(trait.ExtractValues, 'Mark')
 	end,
 
 	SWuVolcanicBlinkBoon = function(trait, tuning)
@@ -141,6 +143,22 @@ local function more_dash_define(copy)
 	end
 	return true
 end
+
+
+function more_dash_define_missing()
+	if not boon_edit_mod_present(MORE_DASH_GUID) then return end
+	for _, copy in ipairs(MORE_DASH_COPIES) do
+		if not game.TraitData[copy.Name] then more_dash_define(copy) end
+	end
+end
+
+
+once('MoreDashBoonsDefineBeforeLoad', function()
+	modutil.mod.Path.Wrap('DoPatches', function(base, ...)
+		more_dash_define_missing()
+		return base(...)
+	end)
+end)
 
 
 local function more_dash_list(list, traitName, wanted)
