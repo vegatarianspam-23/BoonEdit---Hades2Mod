@@ -115,6 +115,7 @@ local config = {
       GloriousDisaster = true;
       HeartyAppetite = true;
       HostileEnvironment = true;
+      HotSpring = true;
       KillerCurrent = true;
       NaturalSelection = true;
       RippleEffect = true;

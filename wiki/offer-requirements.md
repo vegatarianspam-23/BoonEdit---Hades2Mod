@@ -85,6 +85,9 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Vicious Strike, Vicious Flourish
   - Grisly Gain, Visceral Impact, Meat Grinder, Profuse Bleeding
   - Blood Spree, Grievous Blow, Mutual Destruction
+- **Hot Spring**
+  - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
+  - Heat Rush, Volcanic Crown
 - **Scalding Vapor**
   - Tidal Ring, Slippery Slope
   - Glowing Coal, Controlled Burn, Volcanic Crown

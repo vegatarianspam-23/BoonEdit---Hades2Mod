@@ -842,6 +842,11 @@ mod.tuning.VolcanicCrown = {
 	Fireballs = 5,
 	Bounces = 2,
 
+	BoundsGuard = true,
+	RippleEffect = true,
+	ThrowDistance = 450,
+	BoundsSlack = 200,
+
 	FireDamage = 6,
 	FireDuration = 5,
 
@@ -906,6 +911,18 @@ mod.tuning.BurningDesire = {
 
 mod.tuning.ScaldingVapor = {
 	MaxClouds = 5,
+}
+
+mod.tuning.HotSpring = {
+	DamageMultiplier = 1.0,
+	MaxClouds = 20,
+	MergeRadius = 150,
+	WaitForRoom = true,
+	PollInterval = 0.25,
+	FirePuddles = {
+		'HestiaSprintPuddle', 'SWuVolcanicCrownFire', 'SWuVolcanicRiftFire',
+		'BlinkTrailProjectileFireHestia', 'SWuFlameBlinkFire',
+	},
 }
 
 mod.tuning.MeanStreak = {
@@ -1069,11 +1086,31 @@ mod.tuning.MetallicDroplet = {
 	ResidualFraction = 0.5,
 }
 
+mod.tuning.FlamePoolVfx = {
+	Enabled = true,
+	Projectiles = { mod.tuning.VolcanicCrown.FireProjectile, 'SWuFlameBlinkFire' },
+
+	Graphic = 'HestiaFlamePoolRandom',
+	Glow = 'HestiaFlamePoolGlow',
+	Dissipate = 'HestiaFlamePoolOut',
+}
+
 mod.tuning.MoreDashBoons = {
 	MaxHeld = 1,
 	FamilyTradeMaxHeld = 2,
 
-	Fireballs = { 'BlinkTrailProjectileHestia', 'BlinkTrailProjectileFireHestia' },
+	Fireballs = { 'BlinkTrailProjectileHestia', 'BlinkTrailProjectileFireHestia', 'SWuFlameBlinkBall', 'SWuFlameBlinkFire' },
+
+	FlameBlinkBall = 'SWuFlameBlinkBall',
+	FlameBlinkBallBase = 'BlinkTrailProjectileHestia',
+	FlameBlinkBallSource = 'DevotionHestia',
+	FlameBlinkBallGraphic = 'BlinkTrailLavaSplashProjectileHead',
+
+	FlameBlinkFire = 'SWuFlameBlinkFire',
+	FlameBlinkFireBase = 'BlinkTrailProjectileFireHestia',
+	FlameBlinkFireSource = 'DevotionHestiaFire',
+	FlameBlinkFireDuration = 3.6,
+	FlameBlinkFireRadius = 170,
 
 	FlutterProjectile = 'BlinkTrailProjectileAphrodite',
 	FlutterCharmChance = 0.15,

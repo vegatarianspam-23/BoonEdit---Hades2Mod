@@ -122,12 +122,84 @@ function volcanic_crown_ring(x, y)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero then return end
 
-	local count = mod.tuning.VolcanicCrown.Fireballs
+	local corona = volcanic_crown_corona()
 	local facing = game.GetAngle({ Id = hero.ObjectId }) or 0
 
-	for i = 1, count do
-		volcanic_crown_throw(x, y, facing + (i - 1) * 360 / count, 0)
+	local repeats = volcanic_crown_ripples()
+
+	if corona and type(corona.Rounds) == 'table' then
+		volcanic_crown_rounds(x, y, facing, corona, repeats)
+		return
 	end
+
+	local throws = {}
+	local count = corona and corona.InnerFireballs or mod.tuning.VolcanicCrown.Fireballs
+	for i = 1, count do
+		table.insert(throws, { Angle = facing + (i - 1) * 360 / count })
+	end
+
+	local outer = corona and corona.OuterFireballs
+	if type(outer) == 'number' and outer >= 1 then
+		local offset = 180 / outer
+		for i = 1, outer do
+			table.insert(throws, { Angle = facing + offset + (i - 1) * 360 / outer, Reach = corona.Reach, Size = corona.Size })
+		end
+	end
+
+	volcanic_crown_volley(x, y, throws, repeats)
+end
+
+
+local function volcanic_crown_fire_volley(x, y, throws)
+	for _, throw in ipairs(throws) do
+		volcanic_crown_throw(x, y, throw.Angle, 0, throw.Reach, throw.Size)
+	end
+end
+
+
+function volcanic_crown_ripples()
+	if not mod.tuning.VolcanicCrown.RippleEffect then return 0 end
+	if not boon_edit_on('RippleEffect') or not game.HeroHasTrait('MoneyDamageBoon') then return 0 end
+	return ripple_effect_rolls()
+end
+
+
+function volcanic_crown_volley(x, y, throws, repeats)
+	volcanic_crown_fire_volley(x, y, throws)
+	if type(repeats) ~= 'number' or repeats <= 0 then return end
+
+	game.thread(function()
+		local interval = game.GetTotalHeroTraitValue('DoubleOlympianProjectileInterval')
+		for _ = 1, repeats do
+			game.waitUnmodified(interval)
+			if not hero_live() then return end
+			volcanic_crown_fire_volley(x, y, throws)
+		end
+	end)
+end
+
+
+function volcanic_crown_rounds(x, y, facing, corona, repeats)
+	local count = corona.RoundFireballs
+	if type(count) ~= 'number' or count < 1 then return end
+
+	local delay = type(corona.RoundDelay) == 'number' and corona.RoundDelay or 0
+	local step = 360 / count
+
+	game.thread(function()
+		for round, reach in ipairs(corona.Rounds) do
+			if round > 1 and delay > 0 then game.wait(delay, game.RoomThreadName) end
+			if not hero_live() then return end
+
+			local offset = corona.RoundOffset and round % 2 == 0 and step / 2 or 0
+			local size = type(corona.RoundSizes) == 'table' and corona.RoundSizes[round] or nil
+			local throws = {}
+			for i = 1, count do
+				table.insert(throws, { Angle = facing + offset + (i - 1) * step, Reach = reach, Size = size })
+			end
+			volcanic_crown_volley(x, y, throws, repeats)
+		end
+	end)
 end
 
 
@@ -141,22 +213,106 @@ function mod.VolcanicCrownBounce(triggerArgs, _args)
 	if not flight then return end
 	flights[triggerArgs.ProjectileId] = nil
 
-	volcanic_crown_fire(triggerArgs.LocationX, triggerArgs.LocationY)
+	volcanic_crown_fire(triggerArgs.LocationX, triggerArgs.LocationY, flight.Size)
 
-	if flight.Bounces >= mod.tuning.VolcanicCrown.Bounces then return end
+	if flight.Reach then return end
+
+	local corona = volcanic_crown_corona()
+	local bounces = mod.tuning.VolcanicCrown.Bounces + (corona and corona.BonusBounces or 0)
+	if flight.Bounces >= bounces then return end
 
 	volcanic_crown_throw(triggerArgs.LocationX, triggerArgs.LocationY, flight.Angle, flight.Bounces + 1)
 end
 
 
-function volcanic_crown_throw(x, y, angle, bounces)
+function volcanic_crown_corona()
+	local corona = game.SWuSolarCorona
+	if type(corona) ~= 'function' then return nil end
+
+	local ok, mods = pcall(corona)
+	if ok and type(mods) == 'table' then return mods end
+	return nil
+end
+
+
+local function volcanic_crown_base(property)
+	local value = game.GetBaseDataValue({ Type = 'Projectile', Name = FIREBALL, Property = property })
+	if type(value) == 'number' and value > 0 then return value end
+	return nil
+end
+
+
+local function volcanic_crown_clear(x, y, angle, distance)
+	local offset = game.CalcOffset(math.rad(angle), distance)
+	local toX, toY = x + offset.X, y + offset.Y
+	local fromId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
+	local toId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = toX, LocationY = toY })
+	local groundId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = toX, LocationY = toY, ForceToValidLocation = true })
+
+	local clear = game.HasLineOfSight({ Id = fromId, DestinationId = toId, StopsUnits = false, StopsProjectiles = true })
+	if clear then
+		local slack = mod.tuning.VolcanicCrown.BoundsSlack
+		local drift = game.GetDistance({ Id = toId, DestinationId = groundId })
+		clear = type(drift) ~= 'number' or drift <= slack
+	end
+	game.Destroy({ Ids = { fromId, toId, groundId } })
+	return clear
+end
+
+
+local function volcanic_crown_aim(x, y, angle, corona, reach)
+	local tuning = mod.tuning.VolcanicCrown
+	if not tuning.BoundsGuard and not (corona and corona.WallBounce) then return angle end
+
+	local base = corona and type(corona.BaseDistance) == 'number' and corona.BaseDistance or tuning.ThrowDistance
+	local distance = type(base) == 'number' and base * reach or 0
+	if distance <= 0 then return angle end
+
+	if volcanic_crown_clear(x, y, angle, distance) then return angle end
+
+	local back = (angle + 180) % 360
+	if volcanic_crown_clear(x, y, back, distance) then return back end
+	return nil
+end
+
+
+local function volcanic_crown_dress(args, x, y, corona, far, size)
+	local reach = far or 1
+	if type(reach) ~= 'number' or reach <= 0 then reach = 1 end
+
+	args.ThingProperties = { Graphic = corona.Graphic }
+	if type(size) == 'number' and size > 0 then
+		args.ScaleMultiplier = (args.ScaleMultiplier or 1) * size
+	end
+	if not far then return end
+
+	local speed = volcanic_crown_base('Speed')
+	local gravity = volcanic_crown_base('Gravity')
+	local boost = type(corona.Speed) == 'number' and corona.Speed > 0 and corona.Speed or 1
+	if corona.ScaleSpeed and type(corona.Reach) == 'number' and corona.Reach > 0 then
+		boost = boost * reach / corona.Reach
+	end
+	if not speed or not gravity then return end
+
+	args.DataProperties = { Speed = speed * boost, Gravity = gravity * boost * boost / reach }
+
+	if reach == 1 or type(corona.BaseDistance) ~= 'number' or corona.BaseDistance <= 0 then return end
+
+	local offset = game.CalcOffset(math.rad(args.Angle), corona.BaseDistance * reach)
+	local landingId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x + offset.X, LocationY = y + offset.Y })
+	args.DestinationId = landingId
+	game.thread(game.DestroyOnDelay, { landingId }, 5)
+end
+
+
+function volcanic_crown_throw(x, y, angle, bounces, far, size)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or not hero_live() then return end
 
 	local origin = game.GetLocation({ Id = hero.ObjectId })
 	if not origin then return end
 
-	local id = game.CreateProjectileFromUnit({
+	local args = {
 		Name = FIREBALL,
 		Id = hero.ObjectId,
 		Angle = angle,
@@ -164,18 +320,31 @@ function volcanic_crown_throw(x, y, angle, bounces)
 		OffsetY = y - origin.Y,
 		DamageMultiplier = volcanic_crown_power(),
 		BlastRadiusModifier = cast_area_multiplier(),
-	})
+	}
+
+	local corona = volcanic_crown_corona()
+	local reach = type(far) == 'number' and far > 0 and far or 1
+	args.Angle = volcanic_crown_aim(x, y, angle, corona, reach)
+	if not args.Angle then return end
+
+	if corona then volcanic_crown_dress(args, x, y, corona, far, size) end
+	angle = args.Angle
+
+	local id = game.CreateProjectileFromUnit(args)
 	if not id then return end
 
 	local session = game.SessionMapState
 	session.BoonEditVolcanicCrown = session.BoonEditVolcanicCrown or {}
-	session.BoonEditVolcanicCrown[id] = { Angle = angle, Bounces = bounces }
+	session.BoonEditVolcanicCrown[id] = { Angle = angle, Bounces = bounces, Reach = far, Size = size }
 end
 
 
-function volcanic_crown_fire(x, y)
+function volcanic_crown_fire(x, y, size)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero then return end
+
+	local area = cast_area_multiplier()
+	if type(size) == 'number' and size > 0 then area = area * size end
 
 	local spotId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
 	game.CreateProjectileFromUnit({
@@ -183,7 +352,7 @@ function volcanic_crown_fire(x, y)
 		Id = hero.ObjectId,
 		DestinationId = spotId,
 		FireFromTarget = true,
-		BlastRadiusModifier = cast_area_multiplier(),
+		BlastRadiusModifier = area,
 	})
 	game.thread(game.DestroyOnDelay, { spotId }, 1)
 end

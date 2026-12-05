@@ -65,6 +65,19 @@ BOON_EDIT_ROLES = {
 		Add = { If('AloneDamageBoon', { 'VolcanicCrown' }) },
 	},
 	{
+		Name = 'SWuFirePuddleTraits',
+		Base = { 'HestiaSprintBoon', 'zerp-More_Dash_Boons-HestiaBlinkTrailBoon' },
+		Add = {
+			If('AloneDamageBoon', { 'VolcanicCrown' }),
+			If('SWuFlameBlinkBoon', function() return more_dash_on() and true or false end),
+		},
+	},
+	{
+		Name = 'SWuVolcanicCrownTraits',
+		Base = {},
+		Add = { If('AloneDamageBoon', { 'VolcanicCrown' }) },
+	},
+	{
 		Name = 'SWuGlowTraits',
 		Base = { 'MassiveKnockupBoon' },
 		Add = {
@@ -262,6 +275,10 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'SteamBoon', When = { 'ScaldingVapor' }, Set = { OneFromEachSet = {
 		Group('PoseidonKnockbackAmplifyTraits'),
 		Group('SWuFireballTraits'),
+	} } },
+	{ Trait = 'SteamBoon', When = { 'HotSpring' }, Set = { OneFromEachSet = {
+		Group('PoseidonCoreTraits'),
+		Group('SWuFirePuddleTraits'),
 	} } },
 	{ Trait = 'MassiveCastBoon', When = { 'SeismicHammer' }, Set = { OneFromEachSet = {
 		Group('HephaestusMassiveTraits'),

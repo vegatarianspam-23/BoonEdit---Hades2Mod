@@ -67,6 +67,11 @@ end
 
 
 local MORE_DASH_OVERRIDES = {
+	SWuFlameBlinkBoon = function(trait, tuning)
+		more_dash_rename(trait, tuning.FlameBlinkFireBase, tuning.FlameBlinkFire, {})
+		more_dash_rename(trait, tuning.FlameBlinkBallBase, tuning.FlameBlinkBall, {})
+	end,
+
 	SWuFlutterBlinkBoon = function(trait, tuning)
 		trait.OnEnemyDamagedAction = more_dash_flutter_action(tuning)
 	end,
@@ -446,7 +451,7 @@ end
 
 
 MORE_DASH_METER = {
-	SWuFlameBlinkBoon = { 'BlinkTrailProjectileHestia', 'BlinkTrailProjectileFireHestia' },
+	SWuFlameBlinkBoon = { 'BlinkTrailProjectileHestia', 'BlinkTrailProjectileFireHestia', 'SWuFlameBlinkBall', 'SWuFlameBlinkFire' },
 	SWuFlutterBlinkBoon = { 'BlinkTrailProjectileAphrodite' },
 	SWuThunderBlinkBoon = { 'BlinkTrailZeusSpark' },
 	SWuCrystalBlinkBoon = { 'BlinkTrailDemeterProjectile', 'BlinkTrailDemeterProjectileTracking' },
@@ -463,6 +468,8 @@ function more_dash_projectile_copies()
 	return {
 		{ Name = tuning.SwornRift, InheritFrom = tuning.SwornRiftBase },
 		{ Name = tuning.VolcanicBlast, InheritFrom = tuning.VolcanicBlastBase },
+		{ Name = tuning.FlameBlinkBall, InheritFrom = tuning.FlameBlinkBallBase, EnemyFile = true },
+		{ Name = tuning.FlameBlinkFire, InheritFrom = tuning.FlameBlinkFireBase, EnemyFile = true },
 	}
 end
 
@@ -644,6 +651,10 @@ once('MoreDashBoonsProjectiles', function()
 		if args.Name == tuning.SwornProjectile and more_dash_holds('SWuSwornBlinkBoon') then return nil end
 		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId and more_dash_live() then
 			more_dash_aim_spark(args, tuning)
+		end
+
+		if args.Name == tuning.FlameBlinkFireBase and more_dash_holds('SWuFlameBlinkBoon') then
+			args.Name = tuning.FlameBlinkFire
 		end
 
 		if args.Name == tuning.VolcanicMine and more_dash_holds('SWuVolcanicBlinkBoon') then

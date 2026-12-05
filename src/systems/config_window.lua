@@ -42,6 +42,7 @@ local CONFIG_DUO_GODS = {
 	GloriousDisaster = { 'Apollo', 'Zeus' },
 	HeartyAppetite = { 'Aphrodite', 'Demeter' },
 	HostileEnvironment = { 'Ares', 'Demeter' },
+	HotSpring = { 'Hestia', 'Poseidon' },
 	KillerCurrent = { 'Poseidon', 'Zeus' },
 	NaturalSelection = { 'Demeter', 'Poseidon' },
 	RippleEffect = { 'Hera', 'Poseidon' },

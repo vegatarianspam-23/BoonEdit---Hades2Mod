@@ -100,6 +100,10 @@ tuning_override_keys = {
 	{ 'VolcanicCrown.PomDamage', 'Damage per Pom level' },
 	{ 'VolcanicCrown.Fireballs', 'Fireballs' },
 	{ 'VolcanicCrown.Bounces', 'Bounces' },
+	{ 'VolcanicCrown.RippleEffect', 'With Ripple Effect, the whole ring (and every Solar Corona round) can repeat, one roll per Omega Cast' },
+	{ 'VolcanicCrown.BoundsGuard', 'Fireballs headed out of bounds turn back, or are skipped' },
+	{ 'VolcanicCrown.BoundsSlack', 'How far off solid ground a landing spot may be (gaps you can dash over count as in bounds)' },
+	{ 'VolcanicCrown.ThrowDistance', 'Normal fireball throw distance, used by the bounds check' },
 	{ 'VolcanicCrown.FireDamage', 'Fire damage per tick' },
 	{ 'VolcanicCrown.FireDuration', 'Fire seconds' },
 
@@ -109,6 +113,11 @@ tuning_override_keys = {
 	{ 'BurningDesire.ScorchCap', 'Most Scorch on a foe' },
 
 	{ 'ScaldingVapor.MaxClouds', 'Most clouds at once' },
+	{ 'HotSpring.DamageMultiplier', 'Steam damage multiplier' },
+	{ 'HotSpring.MaxClouds', 'Most Steam clouds at once' },
+	{ 'HotSpring.MergeRadius', 'Range a new puddle refreshes nearby Steam' },
+	{ 'HotSpring.WaitForRoom', 'Puddles past the cloud cap release Steam once a cloud ends' },
+	{ 'HotSpring.PollInterval', 'Seconds between checks for puddles waiting on the cap' },
 
 	{ 'GeyserSpout.Knockback', 'Knockback force' },
 

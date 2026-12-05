@@ -886,6 +886,25 @@ if boon_edit_on('Preparation') then
 end
 
 
+if boon_edit_on('HotSpring') then
+	boon_text({
+		Traits = {
+			SteamBoon = {
+				DisplayName = 'Hot Spring',
+				Description = 'Your fire puddles from {#BoldFormatGraft}Hestia {#Prev}release {$Keywords.Steam}.',
+			},
+		},
+		StatLines = {
+			BoonEditHotSpringStatDisplay = {
+				Name = 'Steam Damage:',
+				Index = 1,
+				Suffix = ' {#Prev}{#ItalicFormat}(every {$TooltipData.ExtractData.Fuse} Sec.)',
+			},
+		},
+	})
+end
+
+
 if boon_edit_on('ScaldingVapor') then
 	boon_text({
 		Traits = {

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Hot Spring (Hestia × Poseidon, `Duos.HotSpring`, on by default): replaces Scalding Vapor while on. Your fire puddles from Hestia (Heat Rush, Volcanic Crown) release Steam as soon as they appear.
+
+### Changed
+
+- Volcanic Crown works with Ripple Effect: one roll per Omega Cast, and the whole ring repeats that many times (`VolcanicCrown.RippleEffect`, on by default)
+- Volcanic Crown fire puddles now use Heat Rush's flame pool visuals instead of lava (`FlamePoolVfx.Enabled` in tuning.lua)
+
 ## [1.5.3] - 2026-12-04
 
 ### Added

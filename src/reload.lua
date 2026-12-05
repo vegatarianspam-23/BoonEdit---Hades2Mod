@@ -68,6 +68,7 @@ end
 
 BOON_EDIT_OVERRIDDEN_BY = {
 	AllTogether = 'NuptialVow',
+	ScaldingVapor = 'HotSpring',
 }
 
 local boonEditConfigured = {}
@@ -765,8 +766,8 @@ function sjson_PlayerProjectiles(data)
 	end
 
 	for _, copy in ipairs(more_dash_projectile_copies()) do
-		if not existing[copy.Name] then
-			table.insert(data.Projectiles, sjson.to_object(copy, { 'Name', 'InheritFrom' }))
+		if not existing[copy.Name] and not copy.EnemyFile then
+			table.insert(data.Projectiles, sjson.to_object({ Name = copy.Name, InheritFrom = copy.InheritFrom }, { 'Name', 'InheritFrom' }))
 		end
 	end
 
@@ -811,6 +812,69 @@ function sjson_EnemyProjectiles(data)
 			copy.AffectsFriends = false
 			copy.AffectsSelf = false
 			table.insert(data.Projectiles, sjson.to_object(copy, order))
+		end
+	end
+
+	sjson_FlameBlinkFire(data)
+	sjson_FlamePoolVfx(data)
+end
+
+function sjson_FlameBlinkFire(data)
+	local tuning = mod.tuning.MoreDashBoons
+	local source, ballSource = nil, nil
+	for _, projectile in ipairs(data.Projectiles) do
+		if projectile.Name == tuning.FlameBlinkFire then return end
+		if projectile.Name == tuning.FlameBlinkFireSource then source = projectile end
+		if projectile.Name == tuning.FlameBlinkBallSource then ballSource = projectile end
+	end
+	if not source or not ballSource then return end
+
+	local ball = game.DeepCopyTable(ballSource)
+	ball.Name = tuning.FlameBlinkBall
+	ball.Damage = 0
+	ball.SpawnOnDetonate = sjson.null
+	ball.Range = 300
+	ball.Speed = 400
+	ball.SpawnCap = 4
+	ball.FizzleOldSpawnsOnDetonate = true
+	ball.Thing.Graphic = tuning.FlameBlinkBallGraphic
+	table.insert(data.Projectiles, ball)
+
+	local fire = game.DeepCopyTable(source)
+	fire.Name = tuning.FlameBlinkFire
+	fire.TotalFuse = tuning.FlameBlinkFireDuration
+	fire.DamagePerConsecutiveHit = 1
+	fire.ConsecutiveHitWindow = 0.5
+	fire.DamageRadius = tuning.FlameBlinkFireRadius
+	fire.Effects = {
+		{ Name = 'LavaVignette', Duration = 0.5, Active = true, CanAffectInvulnerable = false },
+		{ Name = 'LavaSlow', Type = 'SPEED', Duration = 0.5, Modifier = 0.5, Active = true, CanAffectInvulnerable = false, FrontFx = 'null' },
+	}
+	table.insert(data.Projectiles, fire)
+end
+
+function sjson_FlamePoolVfx(data)
+	local vfx = mod.tuning.FlamePoolVfx
+	if not data or not data.Projectiles or not vfx.Enabled then return end
+
+	local byName = {}
+	for _, projectile in ipairs(data.Projectiles) do
+		byName[projectile.Name] = projectile
+	end
+
+	local lava = byName.DevotionHestiaFire
+	if not lava or not lava.Thing then return end
+
+	for _, name in ipairs(vfx.Projectiles) do
+		local projectile = byName[name]
+		if projectile then
+			local thing = {}
+			for key, value in pairs(projectile.Thing or lava.Thing) do thing[key] = value end
+			thing.Graphic = vfx.Graphic
+			thing.AttachedAnim = vfx.Glow
+			thing.Color = sjson.to_object({ Red = 1, Green = 1, Blue = 1, Opacity = 1 }, { 'Red', 'Green', 'Blue', 'Opacity' })
+			projectile.Thing = sjson.to_object(thing, { 'Graphic', 'AttachedAnim', 'Color' })
+			projectile.DissipateFx = vfx.Dissipate
 		end
 	end
 end
@@ -1147,6 +1211,7 @@ import 'boons/stutter_step.lua'
 import 'boons/burning_meteor.lua'
 import 'boons/cardio_gain.lua'
 import 'boons/scalding_vapor.lua'
+import 'boons/hot_spring.lua'
 import 'boons/volcanic_crown.lua'
 
 import 'boons/breaker_rush.lua'
