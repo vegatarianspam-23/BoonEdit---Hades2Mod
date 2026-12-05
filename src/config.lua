@@ -146,6 +146,7 @@ local config = {
   };
 
   Systems = {
+    HermesLegendaryFrequency = false;
     InfusionSupport = false;
     OfferRequirements = true;
     ScytheSlows = true;

@@ -88,7 +88,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Scalding Vapor**
   - Tidal Ring, Slippery Slope
   - Glowing Coal, Controlled Burn, Volcanic Crown
-- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god.
+- **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god. 
   - **Double Time** (Earth) — Nimble Limbs, Racing Thoughts, Winner's Circle or Stutter Step.
   - **Flawless Execution** (Air) — Nitro Boost, Hasty Retreat or Mean Streak.
   - **Paid Dues** (Fire) — Travel Deal or Quick Buck.

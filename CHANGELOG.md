@@ -10,11 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `Systems.InfusionSupport` (off by default): enable to allow infusion boons to count towards various offer requirements
+- `Systems.HermesLegendaryFrequency` (off by default): enable to offer Hermes Legendaries more often
 
 ### Changed
 
 - King Tide and Seismic Hammer now accept High Surf instead of Ocean Swell for their Poseidon requirement (Hydraulic Might, Geyser Spout or High Surf).
-- Hermes Legendaries are offered less often
+- Hermes Legendaries are back to the base game's 1% offer chance per choice
 
 ### Fixed
 

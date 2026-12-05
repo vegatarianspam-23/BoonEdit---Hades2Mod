@@ -18,14 +18,14 @@ HERMES_LEGENDARY_EXTRA_ELEMENTS = {
 HERMES_VANILLA_LEGENDARY_CHANCE = HERMES_VANILLA_LEGENDARY_CHANCE or game.HeroData.HermesData.RarityChances.Legendary
 
 
-function hermes_legendary_chance_sync()
-	game.HeroData.HermesData.RarityChances.Legendary = HERMES_VANILLA_LEGENDARY_CHANCE
-end
-
-
-function hermes_legendary_offer_chance()
+function hermes_legendary_chance_sync(count)
 	local tuning = mod.tuning.HermesLegendaries
-	return boon_edit_hermes_duos_on() and tuning.HermesDuosOfferChance or tuning.OfferChance
+	local chance = boon_edit_hermes_duos_on() and tuning.HermesDuosLegendaryChance or tuning.LegendaryChance
+	if config.enabled == false or not boon_edit_on('HermesLegendaryFrequency') then
+		game.HeroData.HermesData.RarityChances.Legendary = HERMES_VANILLA_LEGENDARY_CHANCE
+		return
+	end
+	game.HeroData.HermesData.RarityChances.Legendary = chance * math.max(count or 1, 1)
 end
 
 
@@ -121,20 +121,31 @@ function hermes_legendary_unlocked(traitName)
 end
 
 
+function hermes_legendary_offerable_count()
+	local count = 0
+	for _, traitName in ipairs(hermes_legendary_names()) do
+		local data = game.TraitData[traitName]
+		if not game.HeroHasTrait(traitName) and game.IsTraitEligible(data) and game.HasTraitRequirements(traitName) then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+
 function hermes_legendary_priority(linked)
 	if not linked or not game.CurrentRun then return linked end
 
-	local keepsake = hermes_legendary_keepsake() and mod.tuning.HermesLegendaries.KeepsakeOfferChance or 0
-	local chance = hermes_legendary_offer_chance()
+	local keepsake = hermes_legendary_keepsake()
 	local guaranteed = {}
 	for index = #linked, 1, -1 do
-		local entry = linked[index]
-		if hermes_legendary_element(entry.TraitName) then
-			if hermes_legendary_due(entry.TraitName) then
+		local traitName = linked[index].TraitName
+		if hermes_legendary_element(traitName) then
+			if hermes_legendary_due(traitName) then
 				table.remove(linked, index)
-				table.insert(guaranteed, entry.TraitName)
-			else
-				entry.PriorityChance = 1 - (1 - keepsake) * (1 - chance)
+				table.insert(guaranteed, traitName)
+			elseif not keepsake then
+				table.remove(linked, index)
 			end
 		end
 	end
@@ -161,13 +172,11 @@ end
 
 
 once('HermesLegendaries', function()
-	modutil.mod.Path.Wrap('SetTraitsOnLoot', function(base, lootData, args, ...)
-		if lootData and lootData.Name == 'HermesUpgrade' and game.CurrentRun and #hermes_legendary_names() > 0 then
-			args = game.ShallowCopyTable(args or {})
-			args.BlockRarities = game.ShallowCopyTable(args.BlockRarities or {})
-			args.BlockRarities.Legendary = true
+	modutil.mod.Path.Wrap('SetTraitsOnLoot', function(base, lootData, ...)
+		if lootData and lootData.Name == 'HermesUpgrade' and game.CurrentRun then
+			hermes_legendary_chance_sync(hermes_legendary_offerable_count())
 		end
-		local result = base(lootData, args, ...)
+		local result = base(lootData, ...)
 		hermes_legendary_rarities(lootData)
 		return result
 	end)

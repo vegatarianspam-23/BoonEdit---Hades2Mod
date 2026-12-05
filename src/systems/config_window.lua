@@ -14,6 +14,7 @@ local CONFIG_LABELS = {
 	SmolderingForge = 'Smoldering Forge (replaces Love Handles)',
 	BurningMeteor = 'Burning Meteor (replaces Fire Away)',
 	OfferRequirements = 'Offer requirement changes',
+	HermesLegendaryFrequency = 'Hermes Legendaries offered more often (2.5% each per choice)',
 	InfusionSupport = "Infusions count toward each god's support boon requirements",
 	ScytheSlows = "Chronos' thrown scythes can be slowed",
 	SprintFollowsMoveSpeed = 'Sprint speed follows move speed',
