@@ -121,7 +121,7 @@ tuning_override_keys = {
 
 	{ 'GeyserSpout.Knockback', 'Knockback force' },
 	{ 'GeyserSpout.InstantDetonation', 'Omega Casts detonate as soon as they land' },
-	{ 'GeyserSpout.DetonationFuse', 'Seconds from landing to detonation' },
+	{ 'GeyserSpout.DetonationFuse', 'Seconds from arming to detonation' },
 
 	{ 'BreakerRush.WaveDamage', 'Wave damage by rarity' },
 	{ 'BreakerRush.PomDamage', 'Damage per Pom level' },

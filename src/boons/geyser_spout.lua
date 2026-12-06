@@ -2,16 +2,12 @@
 ---@diagnostic disable: lowercase-global
 
 
-once('GeyserSpoutInstantDetonation', function()
-	if not boon_edit_on('GeyserSpout') or not mod.tuning.GeyserSpout.InstantDetonation then return end
-
-	local geyser = game.TraitData.PoseidonExCastBoon
-	local onArm = geyser and geyser.OnProjectileArmFunction
-	if not onArm then return end
-
-	onArm.FunctionArgs = onArm.FunctionArgs or {}
-	onArm.FunctionArgs.BoonEditPreview = onArm.FunctionName
-	onArm.FunctionName = _PLUGIN.guid .. '.GeyserSpoutCastArmed'
+once('GeyserSpoutDetonatesOnArm', function()
+	modutil.mod.Path.Wrap("ProjectileExCastPreview", function(base, triggerArgs, functionArgs)
+		local result = base(triggerArgs, functionArgs)
+		geyser_spout_detonate(triggerArgs and triggerArgs.ProjectileId)
+		return result
+	end)
 end)
 
 
@@ -25,15 +21,20 @@ end
 game.BoonEditDetonationFuse = geyser_spout_detonation_fuse
 
 
-function mod.GeyserSpoutCastArmed(triggerArgs, functionArgs)
-	local preview = functionArgs and functionArgs.BoonEditPreview
-	if preview and preview ~= _PLUGIN.guid .. '.GeyserSpoutCastArmed' then
-		game.CallFunctionName(preview, triggerArgs, functionArgs)
-	end
+local geyserSpoutDetonating = {}
 
+function geyser_spout_detonate(projectileId)
 	local fuse = geyser_spout_detonation_fuse()
-	if not fuse or not triggerArgs or not triggerArgs.ProjectileId then return end
-	game.SetProjectileProperty({ ProjectileId = triggerArgs.ProjectileId, Property = 'Fuse', Value = fuse })
+	if not fuse or not projectileId or geyserSpoutDetonating[projectileId] then return end
+	geyserSpoutDetonating[projectileId] = true
+
+	game.thread(function()
+		game.wait(fuse, game.RoomThreadName)
+		if game.ProjectileExists({ Id = projectileId }) then
+			game.ArmAndDetonateProjectiles({ Ids = { projectileId }, ForceDetonate = true })
+		end
+		geyserSpoutDetonating[projectileId] = nil
+	end)
 end
 
 
