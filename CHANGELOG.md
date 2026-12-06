@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-05
+
 ### Fixed
 
 - Geyser Spout: fixed a crash (MetaUpgradeLogic.lua:312, "table index is nil") with instant detonation, when the Omega Cast blew up before the game finished registering it.
@@ -340,6 +342,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.6.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.0...1.6.2
 [1.6.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.3...1.6.0
 [1.5.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.2...1.5.3
 [1.5.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.1...1.5.2
