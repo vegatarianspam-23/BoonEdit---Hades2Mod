@@ -14,7 +14,7 @@ once('HostileEnvironmentHunters', function()
 	duo.HuntingDurationMultiplier = mod.tuning.HostileEnvironment.DurationMultiplier
 	duo.ExtractValues = with_keyword_extracts({
 		{ Key = 'HuntingDurationMultiplier', ExtractAs = 'TooltipHuntingDuration', Format = 'PercentDelta' },
-	}, 'SlowField')
+	}, 'SlowField', 'BladeRift')
 
 	modutil.mod.Path.Wrap('CreateProjectileFromUnit', function(base, args)
 		if not hostile_environment_hunts(args) then return base(args) end

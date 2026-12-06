@@ -294,6 +294,10 @@ KEYWORD_EXTRACTS = {
 		{ ExtractAs = 'ChillActiveDuration', SkipAutoExtract = true, External = true,
 			BaseType = 'EffectData', BaseName = 'ChillEffect', BaseProperty = 'ActiveDuration' },
 	},
+	BladeRift = {
+		{ ExtractAs = 'BladeRiftDuration', SkipAutoExtract = true, External = true,
+			BaseType = 'ProjectileBase', BaseName = 'AresProjectile', BaseProperty = 'TotalFuse' },
+	},
 	SlowField = {
 		{ ExtractAs = 'Duration', SkipAutoExtract = true, External = true,
 			BaseType = 'ProjectileBase', BaseName = 'DemeterSprintStorm', BaseProperty = 'TotalFuse',

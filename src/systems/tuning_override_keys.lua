@@ -100,7 +100,7 @@ tuning_override_keys = {
 	{ 'VolcanicCrown.PomDamage', 'Damage per Pom level' },
 	{ 'VolcanicCrown.Fireballs', 'Fireballs' },
 	{ 'VolcanicCrown.Bounces', 'Bounces' },
-	{ 'VolcanicCrown.RippleEffect', 'With Ripple Effect, the whole ring (and every Solar Corona round) can repeat, one roll per Omega Cast' },
+	{ 'VolcanicCrown.RippleEffect', 'With Ripple Effect, the whole ring (and every Volcanic Eruption round) can repeat, one roll per Omega Cast' },
 	{ 'VolcanicCrown.BoundsGuard', 'Fireballs headed out of bounds turn back, or are skipped' },
 	{ 'VolcanicCrown.BoundsSlack', 'How far off solid ground a landing spot may be (gaps you can dash over count as in bounds)' },
 	{ 'VolcanicCrown.ThrowDistance', 'Normal fireball throw distance, used by the bounds check' },

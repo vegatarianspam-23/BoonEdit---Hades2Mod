@@ -215,7 +215,7 @@ if boon_edit_on('HostileEnvironment') then
 	boon_text({
 		Traits = {
 			SelfCastBoon = {
-				Description = 'Your Blade Rift and {$Keywords.SlowField} effects converge into one storm that hunts down foes.',
+				Description = 'The {$Keywords.BladeRift} and {$Keywords.SlowField} effects from your {$Keywords.CastEX} converge into one storm that hunts down foes.',
 			},
 		},
 		StatLines = {
