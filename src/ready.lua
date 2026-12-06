@@ -47,6 +47,11 @@ modutil.mod.Path.Wrap("SetupMap", function(base, ...)
 	return base(...)
 end)
 
+modutil.mod.Path.Wrap("WeaponCastFired", function(base, owner, weaponData, args, triggerArgs)
+	if not triggerArgs or not triggerArgs.ProjectileId then return end
+	return base(owner, weaponData, args, triggerArgs)
+end)
+
 modutil.mod.Path.Wrap("StartNewRun", function(base, currentRun, args)
 	boon_patches_reconcile(args and args.ActiveBounty or false)
 	return base(currentRun, args)

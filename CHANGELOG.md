@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Geyser Spout: fixed a crash (MetaUpgradeLogic.lua:312, "table index is nil") with instant detonation, when the Omega Cast blew up before the game finished registering it.
+
 ## [1.6.0] - 2026-12-05
 
 ### Added

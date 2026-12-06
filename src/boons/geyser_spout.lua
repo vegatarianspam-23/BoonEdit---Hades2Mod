@@ -30,6 +30,13 @@ function geyser_spout_detonate(projectileId)
 
 	game.thread(function()
 		game.wait(fuse, game.RoomThreadName)
+		local waited = 0
+		local fired = game.SessionMapState.CastAttachedProjectiles
+		while waited < 0.5 and not (fired and fired[projectileId]) do
+			game.wait(0.05, game.RoomThreadName)
+			waited = waited + 0.05
+			fired = game.SessionMapState.CastAttachedProjectiles
+		end
 		if game.ProjectileExists({ Id = projectileId }) then
 			game.ArmAndDetonateProjectiles({ Ids = { projectileId }, ForceDetonate = true })
 		end
