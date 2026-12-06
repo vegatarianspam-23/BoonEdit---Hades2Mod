@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Geyser Spout: your Omega Cast detonates as soon as it lands (`GeyserSpout.InstantDetonation`, on by default).
 - Hot Spring (Hestia × Poseidon, `Duos.HotSpring`, on by default): replaces Scalding Vapor while on. Your fire puddles from Hestia (Heat Rush, Volcanic Crown) release Steam as soon as they appear.
 
 ### Changed

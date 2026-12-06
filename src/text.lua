@@ -240,6 +240,16 @@ if boon_edit_on('SunWorshiper') then
 	})
 end
 
+if boon_edit_on('GeyserSpout') and mod.tuning.GeyserSpout.InstantDetonation then
+	boon_text({
+		Traits = {
+			PoseidonExCastBoon = {
+				Description = 'Your {$Keywords.CastEX} detonates as soon as it lands, gaining {$Keywords.BaseDamage} and knocking foes away.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('LocalClimate') then
 	boon_text({
 		Traits = {

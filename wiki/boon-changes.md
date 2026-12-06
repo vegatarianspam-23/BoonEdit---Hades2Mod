@@ -93,7 +93,7 @@
 
 - **Breaker Rush** — New Effect: Your dash creates a pulsing puddle that creates a wave when coming in contact with foes, knocking them back and dealing **20 / 25 / 30 / 35** damage. Counts as a splash boon.
 - **High Surf** — Gains splash boon bonuses. Does not count as a splash boon requirement.
-- **Geyser Spout** — Gains splash boon bonuses. Does not count as a splash boon requirement.
+- **Geyser Spout** — Your Omega Cast detonates as soon as it lands. Gains splash boon bonuses. Does not count as a splash boon requirement.
 - **Tidal Ring** — Gains splash boon bonuses. Does not count as a splash boon requirement.
 
 ## Selene

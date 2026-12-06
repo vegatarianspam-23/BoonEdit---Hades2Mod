@@ -120,6 +120,8 @@ tuning_override_keys = {
 	{ 'HotSpring.PollInterval', 'Seconds between checks for puddles waiting on the cap' },
 
 	{ 'GeyserSpout.Knockback', 'Knockback force' },
+	{ 'GeyserSpout.InstantDetonation', 'Omega Casts detonate as soon as they land' },
+	{ 'GeyserSpout.DetonationFuse', 'Seconds from landing to detonation' },
 
 	{ 'BreakerRush.WaveDamage', 'Wave damage by rarity' },
 	{ 'BreakerRush.PomDamage', 'Damage per Pom level' },

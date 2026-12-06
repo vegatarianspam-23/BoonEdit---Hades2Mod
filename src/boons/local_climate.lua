@@ -177,6 +177,8 @@ function local_climate_keeps_cast()
 	return boon_edit_on('LocalClimate') and game.HeroHasTrait('CastAttachBoon')
 end
 
+game.BoonEditFlaresOnArm = local_climate_keeps_cast
+
 function cast_defense_follows_caster()
 	if not local_climate_keeps_cast() then return end
 

@@ -2,6 +2,41 @@
 ---@diagnostic disable: lowercase-global
 
 
+once('GeyserSpoutInstantDetonation', function()
+	if not boon_edit_on('GeyserSpout') or not mod.tuning.GeyserSpout.InstantDetonation then return end
+
+	local geyser = game.TraitData.PoseidonExCastBoon
+	local onArm = geyser and geyser.OnProjectileArmFunction
+	if not onArm then return end
+
+	onArm.FunctionArgs = onArm.FunctionArgs or {}
+	onArm.FunctionArgs.BoonEditPreview = onArm.FunctionName
+	onArm.FunctionName = _PLUGIN.guid .. '.GeyserSpoutCastArmed'
+end)
+
+
+function geyser_spout_detonation_fuse()
+	local tuning = mod.tuning.GeyserSpout
+	if not boon_edit_on('GeyserSpout') or not tuning.InstantDetonation then return nil end
+	if not game.HeroHasTrait('PoseidonExCastBoon') then return nil end
+	return tuning.DetonationFuse or 0.05
+end
+
+game.BoonEditDetonationFuse = geyser_spout_detonation_fuse
+
+
+function mod.GeyserSpoutCastArmed(triggerArgs, functionArgs)
+	local preview = functionArgs and functionArgs.BoonEditPreview
+	if preview and preview ~= _PLUGIN.guid .. '.GeyserSpoutCastArmed' then
+		game.CallFunctionName(preview, triggerArgs, functionArgs)
+	end
+
+	local fuse = geyser_spout_detonation_fuse()
+	if not fuse or not triggerArgs or not triggerArgs.ProjectileId then return end
+	game.SetProjectileProperty({ ProjectileId = triggerArgs.ProjectileId, Property = 'Fuse', Value = fuse })
+end
+
+
 once('GeyserSpoutSplash', function()
 	modutil.mod.Path.Wrap("CheckArmedApolloCast", function(base, triggerArgs, functionArgs)
 		if not geyser_spout_handles(functionArgs) then return base(triggerArgs, functionArgs) end

@@ -133,17 +133,9 @@ function volcanic_crown_ring(x, y)
 	end
 
 	local throws = {}
-	local count = eruption and eruption.InnerFireballs or mod.tuning.VolcanicCrown.Fireballs
+	local count = mod.tuning.VolcanicCrown.Fireballs
 	for i = 1, count do
 		table.insert(throws, { Angle = facing + (i - 1) * 360 / count })
-	end
-
-	local outer = eruption and eruption.OuterFireballs
-	if type(outer) == 'number' and outer >= 1 then
-		local offset = 180 / outer
-		for i = 1, outer do
-			table.insert(throws, { Angle = facing + offset + (i - 1) * 360 / outer, Reach = eruption.Reach, Size = eruption.Size })
-		end
 	end
 
 	volcanic_crown_volley(x, y, throws, repeats)
@@ -217,9 +209,7 @@ function mod.VolcanicCrownBounce(triggerArgs, _args)
 
 	if flight.Reach then return end
 
-	local eruption = volcanic_crown_eruption()
-	local bounces = mod.tuning.VolcanicCrown.Bounces + (eruption and eruption.BonusBounces or 0)
-	if flight.Bounces >= bounces then return end
+	if flight.Bounces >= mod.tuning.VolcanicCrown.Bounces then return end
 
 	volcanic_crown_throw(triggerArgs.LocationX, triggerArgs.LocationY, flight.Angle, flight.Bounces + 1)
 end

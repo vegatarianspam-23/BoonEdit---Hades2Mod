@@ -880,6 +880,8 @@ mod.tuning.PoseidonSplash = {
 mod.tuning.GeyserSpout = {
 	ImpulseProjectile = 'PoseidonCastImpulse',
 	Knockback = 1100,
+	InstantDetonation = true,
+	DetonationFuse = 0.05,
 }
 
 mod.tuning.BreakerRush = {
