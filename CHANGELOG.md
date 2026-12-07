@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Fig Leaf (experimental, `Experimental.Keepsakes.FigLeaf`, off by default): a room it clears leaves a Grape Juice behind that acts like like a normal fountain (`FigLeaf.HealFraction`).
+
+### Changed
+
+- Ecstatic Obsession: Charm chance lowered to 20% (was 25%).
+
+### Fixed
+
+- Geyser Spout: the geyser ball under your Omega Cast now scales with the instant cast
+- Hot Spring: Steam clouds now proc Froth, just like Scalding Vapor's rework.
+- Seismic Hammer: blasts from base Smithy Rush also erupt your Cast (`SeismicHammer.ArmingBlasts`).
+
+
 ## [1.6.2] - 2026-12-05
 
 ### Fixed

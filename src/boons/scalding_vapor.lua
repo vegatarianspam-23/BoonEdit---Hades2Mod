@@ -4,17 +4,22 @@
 local FROTH = 'AmplifyKnockbackEffect'
 
 
+function froth_allow_steam()
+	local froth = game.EffectData[FROTH]
+	local kept = {}
+	for _, name in ipairs(froth.ProjectileNameBlacklist or {}) do
+		if name ~= 'SteamBlast' then
+			table.insert(kept, name)
+		end
+	end
+	froth.ProjectileNameBlacklist = kept
+	froth.ProjectileNameBlacklistLookup = game.ToLookup(kept)
+end
+
+
 once('ScaldingVapor', function()
 	if boon_edit_on('ScaldingVapor') then
-		local froth = game.EffectData[FROTH]
-		local kept = {}
-		for _, name in ipairs(froth.ProjectileNameBlacklist or {}) do
-			if name ~= 'SteamBlast' then
-				table.insert(kept, name)
-			end
-		end
-		froth.ProjectileNameBlacklist = kept
-		froth.ProjectileNameBlacklistLookup = game.ToLookup(kept)
+		froth_allow_steam()
 
 		local fireballs = fireball_projectiles()
 		local steam = game.TraitData.SteamBoon

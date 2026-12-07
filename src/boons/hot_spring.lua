@@ -14,6 +14,8 @@ once('HotSpring', function()
 
 	if not boon_edit_on('HotSpring') then return end
 
+	froth_allow_steam()
+
 	local spring = game.TraitData[SPRING]
 	spring.OnEnemyDamagedAction = nil
 	spring.BoonEditSteamMultiplier = mod.tuning.HotSpring.DamageMultiplier

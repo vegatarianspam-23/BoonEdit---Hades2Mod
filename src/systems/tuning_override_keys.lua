@@ -75,6 +75,7 @@ tuning_override_keys = {
 
 	{ 'SeismicHammer.RechargeReduction', 'Seconds of cooldown removed' },
 	{ 'SeismicHammer.OmegaCastReducesCooldowns', 'Omega Cast also reduces cooldowns' },
+	{ 'SeismicHammer.ArmingBlasts', 'Hephaestus blasts that erupt your Cast' },
 
 	{ 'ChainReaction.SkipChance', 'Chance a blast skips its recharge' },
 	{ 'ChainReaction.HephaestusOnly', 'Only Hephaestus cooldowns' },
@@ -122,6 +123,8 @@ tuning_override_keys = {
 	{ 'GeyserSpout.Knockback', 'Knockback force' },
 	{ 'GeyserSpout.InstantDetonation', 'Omega Casts detonate as soon as they land' },
 	{ 'GeyserSpout.DetonationFuse', 'Seconds from arming to detonation' },
+	{ 'GeyserSpout.BallAnimationSpeed', 'Geyser ball grows this many times faster (1 = vanilla)' },
+	{ 'GeyserSpout.AnimationLength', 'Seconds the vanilla geyser animation lasts at normal speed' },
 
 	{ 'BreakerRush.WaveDamage', 'Wave damage by rarity' },
 	{ 'BreakerRush.PomDamage', 'Damage per Pom level' },
@@ -198,6 +201,9 @@ tuning_override_keys = {
 
 	{ 'AromaticPhial.Blessings', 'Blessings' },
 	{ 'AromaticPhial.HeroicBlessings', 'Blessings at Heroic' },
+
+	{ 'FigLeaf.HealFraction', 'Health restored by each fountain' },
+	{ 'FigLeaf.Spread', 'Distance of extra fountains from you' },
 
 	{ 'WhiteAntler.MaxHealth', 'Max Health' },
 

@@ -171,6 +171,7 @@ local config = {
     Keepsakes = {
       ConcaveStone = false;
       EvilEye = false;
+      FigLeaf = false;
       MetallicDroplet = false;
       OlympianKeepsakes = false;
       WhiteAntler = false;

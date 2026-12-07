@@ -44,7 +44,7 @@ once('SeismicHammer', function()
 	end)
 
 	hammer.OnProjectileCreationFunction = {
-		ValidProjectiles = { 'MassiveSlamBlast' },
+		ValidProjectiles = mod.tuning.SeismicHammer.ArmingBlasts,
 		Name = _PLUGIN.guid .. '.SeismicHammerCastArm',
 		Args = {
 			BlastMultiplier = { BaseValue = 1.15, SourceIsMultiplier = true },

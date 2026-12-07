@@ -5,7 +5,7 @@
 - **Glamour Gain** — New Effect: Every 1 second, you inflict Weak on nearby foes. Gain mana for each one.
 - **Passion Rush** — Attack also fires along your sprint trail.
 - **Secret Crush** — Also applies to your special.
-- **Nervous Wreck** replaced with **Ecstatic Obsession** (Legendary): when you inflict Weak, you have a 30% chance to inflict Charm for 5 seconds instead. 5-second cooldown between Charming the same foe again, and Charmed foes cannot damage Melinoe.
+- **Nervous Wreck** replaced with **Ecstatic Obsession** (Legendary): when you inflict Weak, you have a 20% chance to inflict Charm for 5 seconds instead. 5-second cooldown between Charming the same foe again, and Charmed foes cannot damage Melinoe.
 
 ## Apollo
 

@@ -41,6 +41,7 @@ Each entry can be switched on in the config, under `Experimental`.
 ## Keepsakes
 - **Concave Stone** (Echo) — New Effect: Chance to copy your next Boon or Hammer reward instead.
 - **Evil Eye** (Nemesis) — Damage bonus now applied to the last foe that hit you.
+- **Fig Leaf** (Dionysus) — A room it clears leaves a Grape Juice fountain behind. It heals like a normal fountain and works with Aromatic Phial and Wishing Well.
 - **Metallic Droplet** (Hermes) — Now keeps half its move/strike/cast speed boost once the timer runs out while held.
 - **White Antler** (Artemis) — Keeps its effects as long as its held. Max health increased to 30.
 - **Olympian Keepsakes** — New Heroic rarity, can transform boons of any rarity into Legendary (or Heroic, if Legendary is already offered / held) instead.

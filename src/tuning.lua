@@ -97,7 +97,7 @@ mod.tuning.CuttingEdge = {
 }
 
 mod.tuning.EcstaticObsession = {
-	CharmChance = 0.25,
+	CharmChance = 0.20,
 	CharmDuration = 5,
 	InterruptCooldown = 5,
 
@@ -224,6 +224,7 @@ mod.tuning.LocalClimate = {
 
 mod.tuning.SeismicHammer = {
 	RechargeReduction = 2,
+	ArmingBlasts = { 'MassiveSlamBlast', 'HephSprintBlast', 'SWuVolcanicBlinkBlast' },
 	OmegaCastReducesCooldowns = true,
 
 	ReducedCooldowns = {
@@ -882,6 +883,8 @@ mod.tuning.GeyserSpout = {
 	Knockback = 1100,
 	InstantDetonation = true,
 	DetonationFuse = 0.05,
+	BallAnimationSpeed = 5,
+	AnimationLength = 2.5,
 }
 
 mod.tuning.BreakerRush = {
@@ -1082,6 +1085,20 @@ mod.tuning.ArachneDresses = {
 mod.tuning.AromaticPhial = {
 	Blessings = 1,
 	HeroicBlessings = 2,
+}
+
+mod.tuning.FigLeaf = {
+	HealFraction = 0.20,
+	SpawnDelay = 2.5,
+	LeftoverDelay = 1.0,
+	MinRange = 200,
+	MaxRange = 700,
+	Spread = 300,
+	FinalPreBossRooms = { 'I_PreBoss01', 'I_PreBoss02', 'Q_PreBoss01' },
+	Drink = 'PowerDrinkDrop',
+	Packages = { 'Dionysus' },
+	SpawnSound = '/SFX/Menu Sounds/KeepsakeDionysusCup',
+	SpawnVfx = 'BoonDropFrontFlare',
 }
 
 mod.tuning.MetallicDroplet = {

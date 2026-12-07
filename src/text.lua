@@ -527,6 +527,16 @@ if boon_edit_on('ConcaveStone') then
 	})
 end
 
+if boon_edit_on('FigLeaf') then
+	boon_text({
+		Traits = {
+			SkipEncounterKeepsake = {
+				Description = 'A single {$Keywords.EncounterAlt} in {#AltUpgradeFormat}{$TooltipData.ReportedUses} {#Prev}{$Keywords.BiomePlural} may be blissfully free from foes the rest of this night, and leaves a {$Keywords.Fountain} behind. Uses left before the final Guardian become extra {$Keywords.FountainPlural}.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('WhiteAntler') then
 	boon_text({
 		Traits = {
