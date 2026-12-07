@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-06
+
 ### Added
 
 - Fig Leaf (experimental, `Experimental.Keepsakes.FigLeaf`, off by default): a room it clears leaves a Grape Juice behind that acts like like a normal fountain (`FigLeaf.HealFraction`).
@@ -357,6 +359,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.6.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.2...1.6.3
 [1.6.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.0...1.6.2
 [1.6.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.3...1.6.0
 [1.5.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.2...1.5.3
