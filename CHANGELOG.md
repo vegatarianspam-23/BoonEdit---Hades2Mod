@@ -10,8 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Prominence Flare: the flare now inflicts Daze on every foe it hits (`ProminenceFlare.Chance`), and it counts as a Daze boon for offers (Back Burner, Rude Awakening, Warm Breeze, and MoreDuos' Daze duos).
-- MoreDashBoons support is split in two. `Experimental.Mods.MoreDashBoons` now only covers compatibility. All other changes moved to the new `Experimental.Mods.MoreDashTweaks`, off by default.
-- updated offer requirements to count more MoreDashBoons traits 
+
+- updated offer requirements to count more MoreDashBoons traits when compatiblity is enabled
+- MoreDashBoons support is split in two. `Experimental.Mods.MoreDashBoons` now only covers raw compatibility. Optional changes moved to the `Experimental.Mods.MoreDashTweaks`, off by default.
 
 ## [1.6.3] - 2026-12-06
 
