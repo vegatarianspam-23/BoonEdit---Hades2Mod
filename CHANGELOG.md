@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-08
+
 ### Changed
 
 - Prominence Flare: the flare now inflicts Daze on every foe it hits (`ProminenceFlare.Chance`), and it counts as a Daze boon for offers (Back Burner, Rude Awakening, Warm Breeze, and MoreDuos' Daze duos).
@@ -370,6 +372,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.7.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.3...1.7.0
 [1.6.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.2...1.6.3
 [1.6.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.0...1.6.2
 [1.6.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.5.3...1.6.0
