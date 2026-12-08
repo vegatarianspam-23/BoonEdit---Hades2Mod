@@ -14,6 +14,7 @@ local config = {
       EasyShot = true;
       ExtraDose = true;
       PerfectImage = true;
+      ProminenceFlare = true;
     };
 
     Ares = {
@@ -190,6 +191,7 @@ local config = {
     Mods = {
       WrathOfOlympus = false;
       MoreDashBoons = false;
+      MoreDashTweaks = false;
       HermesDuos = false;
     };
   };

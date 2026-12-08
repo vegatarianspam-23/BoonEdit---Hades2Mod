@@ -93,6 +93,17 @@ if boon_edit_on('DazzlingDisplay') then
 	})
 end
 
+if boon_edit_on('ProminenceFlare') then
+	boon_text({
+		Traits = {
+			ApolloExCastBoon = {
+				Description = 'After your {$Keywords.CastEX} expires, rapidly deal damage and inflict {$Keywords.Blind} ' ..
+					'in the area for {#BoldFormat}{$TooltipData.ExtractData.BeamDuration} Sec.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('ExtraDose') then
 	boon_text({
 		Traits = {
@@ -987,8 +998,9 @@ if boon_edit_on('HiddenKnives') then
 end
 
 if boon_edit_on('MoreDashBoons') then
-	local function blink(name, description)
-		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = description }
+	local tweaks = boon_edit_on('MoreDashTweaks')
+	local function blink(name, tweaked, original)
+		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = tweaks and tweaked or original or tweaked }
 	end
 	boon_text({
 		Traits = {
@@ -997,22 +1009,30 @@ if boon_edit_on('MoreDashBoons') then
 			SWuFlutterBlinkBoon = blink('Flutter Blink',
 				'Fires large arrows along targets made by your dash trail, each with a ' ..
 				math.floor(mod.tuning.MoreDashBoons.FlutterCharmChance * 100 + 0.5) ..
-				'% chance to inflict {$Keywords.Charm}.'),
+				'% chance to inflict {$Keywords.Charm}.',
+				'Fires large arrows along targets made by your dash trail.'),
 			SWuThunderBlinkBoon = blink('Thunder Blink',
-				'Your dash trail fires chain-lightning at nearby foes.'),
+				'Your dash trail fires chain-lightning at nearby foes.',
+				'Creates chain lightning from your dash trail.'),
 			SWuCrystalBlinkBoon = blink('Crystal Blink',
-				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.'),
+				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.',
+				'Creates crystal beams along your dash trail.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',
-				'Creates a rift in the shape of your dash trail, which erupts after a short delay.'),
+				'Creates a rift in the shape of your dash trail, which erupts after a short delay.',
+				'Creates a rift in the shape of your dash trail.'),
 			SWuBloodyBlinkBoon = blink('Bloody Blink',
 				'Creates multiple {$Keywords.BladeRift} from your dash trail which spill {!Icons.BloodDropIcon} on hit.'),
 			SWuWaveBlinkBoon = blink('Wave Blink',
-				'Your {$Keywords.Dash} and {$Keywords.Sprint} send waves ahead of you.'),
+				'Your {$Keywords.Dash} and {$Keywords.Sprint} send waves ahead of you.',
+				'Creates outward waves from your dash trail.'),
 			SWuBlindingBlinkBoon = blink('Blinding Blink',
 				'Completely blinds foes caught in your dash trail for ' ..
-				'{#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.{#Prev}, leaving them with {$Keywords.Mark} for as long.'),
+				'{#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.{#Prev}, leaving them with {$Keywords.Mark} for as long.',
+				'Completely blinds foes caught in your dash trail for ' ..
+				'{#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.{#Prev}'),
 			SWuVolcanicBlinkBoon = blink('Volcanic Blink',
-				'Drops mines behind your dash trail, which go off in a large blast.'),
+				'Drops mines behind your dash trail, which go off in a large blast.',
+				'Drops mines behind your dash trail.'),
 		},
 	})
 end

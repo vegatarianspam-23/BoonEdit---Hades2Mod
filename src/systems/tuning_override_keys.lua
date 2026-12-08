@@ -24,6 +24,8 @@ tuning_override_keys = {
 	{ 'DazzlingDisplay.PomPotencyBonus', 'Miss chance per Pom level' },
 	{ 'DazzlingDisplay.PotencyRarityMultipliers', 'Miss chance scaling by rarity' },
 
+	{ 'ProminenceFlare.Chance', 'Daze chance per flare hit' },
+
 	{ 'EasyShot.DamageMultiplier', 'Damage multiplier' },
 	{ 'EasyShot.CritChance', 'Critical chance' },
 

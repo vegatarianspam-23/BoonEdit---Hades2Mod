@@ -32,10 +32,12 @@ Each entry can be switched on in the config, under `Experimental`.
   - **Flawless Execution** and **Distress Call** both removed as Hermes legendaries.
   - **Paid Dues** also counts Water boons, and **Double Time** also counts Air boons, for their requirement and the 8-boon guarantee.
 
-- **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed).
-  - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor).
-  - **Flutter Blink** — arrows repeat with Ripple Effect.
-  - **Bloody Blink** — blade rifts seek with Hostile Environment
+- **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed) — compatibility only.
+  - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor) and its lava pools count as fire puddles (Hot Spring).
+  - **Thunder Blink** — counts as a chain-lightning boon (Master Conductor, Electric Overload, Storm Front).
+  - **Volcanic Blink** — counts as a Hephaestus blast boon for offer requirements (Seismic Hammer, Chain Reaction, Land Mine).
+  - **Flutter Blink** and **Wave Blink** — repeat with Ripple Effect.
+  - **Bloody Blink** — blade rifts seek with Hostile Environment.
   - **Sworn Blink** — compatible with MoreDuos Volcanic Rift.
 
 ## Keepsakes

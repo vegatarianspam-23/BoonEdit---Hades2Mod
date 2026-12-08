@@ -339,6 +339,11 @@ mod.tuning.DazzlingDisplay = {
 	},
 }
 
+mod.tuning.ProminenceFlare = {
+	Chance = 1.0,
+	Projectile = 'ApolloCastRapid',
+}
+
 mod.tuning.ChainReaction = {
 	SkipChance = 0.25,
 

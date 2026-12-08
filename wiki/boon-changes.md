@@ -12,6 +12,7 @@
 - **Easy Shot** — Piercing arrow damage increased to 100 / 120 / 140 / 160, and has a 20% chance to crit.
 - **Dazzling Display** — Nova Flourish also applies Daze. Daze rate bumped up to 100%, and rarity scaling improves Daze potency by +3% / +6% / +9% / +12%.
 - **Extra Dose** — Also applies to your special.
+- **Prominence Flare** — The flare also inflicts Daze on every foe it hits.
 - **Perfect Image** — Only breaks when you lose health (no longer counts when damage is done to armor)
 
 ## Ares

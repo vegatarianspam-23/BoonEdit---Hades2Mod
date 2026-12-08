@@ -1169,6 +1169,7 @@ import 'boons/sun_worshiper.lua'
 import 'boons/dazzling_display.lua'
 import 'boons/extra_dose.lua'
 import 'boons/perfect_image.lua'
+import 'boons/prominence_flare.lua'
 
 import 'boons/local_climate.lua'
 import 'boons/tranquil_gain.lua'

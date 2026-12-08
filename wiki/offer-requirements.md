@@ -11,6 +11,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Arterial Spray**
   - Vicious Strike, Vicious Flourish, Sword Ring, Stabbing Rush, Grisly Gain
   - Wave Strike, Wave Flourish, Breaker Rush
+- **Back Burner** — Solar Ring, Blinding Rush, Light Smite, Dazzling Display or Prominence Flare.
 - **Brave Face**
   - Extended Family, Bridal Glow, Uncommon Grace
   - Heavy Metal, Trusty Shield, Security System
@@ -67,6 +68,9 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Hydraulic Might, Geyser Spout, High Surf
 - **Local Climate**
   - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot added
+- **Master Conductor**
+  - Static Shock
+  - Volcanic Strike, Volcanic Flourish, Anvil Ring, Smithy Rush, Tough Gain
 - **Midnight Oil** — any Hex.
 - **Nervous Wreck**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
@@ -80,7 +84,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Rousing Reception** — Engagement Ring.
 - **Rude Awakening**
   - Volcanic Strike, Volcanic Flourish
-  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display
+  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display, Prominence Flare
 - **Sanguinary Savor**
   - Vicious Strike, Vicious Flourish
   - Grisly Gain, Visceral Impact, Meat Grinder, Profuse Bleeding
@@ -114,5 +118,5 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Grisly Gain, Visceral Impact, Meat Grinder, Profuse Bleeding
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
 - **Warm Breeze**
-  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display
+  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display, Prominence Flare
   - Hot Pot, Flash Fry, Volcanic Crown

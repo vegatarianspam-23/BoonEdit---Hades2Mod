@@ -57,19 +57,26 @@ BOON_EDIT_INFUSIONS = {
 
 local function Infusion(god) return If(BOON_EDIT_INFUSIONS[god], { 'InfusionSupport' }) end
 
+local function MoreDash() return more_dash_on() and true or false end
+local function MoreDashTweaks() return more_dash_on() and more_dash_tweaks_on() end
+local function Blink(god) return 'zerp-More_Dash_Boons-' .. god .. 'BlinkTrailBoon' end
+
 
 BOON_EDIT_ROLES = {
 	{
 		Name = 'SWuFireballTraits',
-		Base = { 'CastProjectileBoon', 'FireballManaSpecialBoon' },
-		Add = { If('AloneDamageBoon', { 'VolcanicCrown' }) },
+		Base = { 'CastProjectileBoon', 'FireballManaSpecialBoon', Blink('Hestia') },
+		Add = {
+			If('AloneDamageBoon', { 'VolcanicCrown' }),
+			If('SWuFlameBlinkBoon', MoreDash),
+		},
 	},
 	{
 		Name = 'SWuFirePuddleTraits',
-		Base = { 'HestiaSprintBoon', 'zerp-More_Dash_Boons-HestiaBlinkTrailBoon' },
+		Base = { 'HestiaSprintBoon', Blink('Hestia') },
 		Add = {
 			If('AloneDamageBoon', { 'VolcanicCrown' }),
-			If('SWuFlameBlinkBoon', function() return more_dash_on() and true or false end),
+			If('SWuFlameBlinkBoon', MoreDash),
 		},
 	},
 	{
@@ -150,6 +157,34 @@ BOON_EDIT_ROLES = {
 		Add = { Infusion('Zeus') },
 	},
 	{
+		Name = 'ApolloBlindTraits',
+		Add = { If('ApolloExCastBoon', { 'ProminenceFlare' }) },
+	},
+	{
+		Name = 'SWuAresRiftTraits',
+		Base = { 'AresExCastBoon', Blink('Ares') },
+		Add = { If('SWuBloodyBlinkBoon', MoreDash) },
+	},
+	{
+		Name = 'SWuHeraRiftTraits',
+		Base = { 'OmegaHeraProjectileBoon', Blink('Hera') },
+		Add = { If('SWuSwornBlinkBoon', MoreDash) },
+	},
+	{
+		Name = 'SWuOceanSwellTraits',
+		Base = { 'OmegaPoseidonProjectileBoon', Blink('Poseidon') },
+		Add = { If('SWuWaveBlinkBoon', MoreDash) },
+	},
+	{
+		Name = 'SWuZeusChainTraits',
+		Base = { 'FocusLightningBoon', Blink('Zeus') },
+		Add = { If('SWuThunderBlinkBoon', MoreDash) },
+	},
+	{
+		Name = 'DemeterRootTraits',
+		Add = { If('SWuCrystalBlinkBoon', MoreDashTweaks) },
+	},
+	{
 		Name = 'SWuHammerTraits',
 		Base = { 'HephaestusCastBoon' },
 		Add = { If('HephaestusSprintBoon', { 'SmithyRush' }) },
@@ -175,7 +210,7 @@ BOON_EDIT_ROLES = {
 	},
 	{
 		Name = 'HephaestusMassiveTraits',
-		Add = { If('SWuVolcanicBlinkBoon', function() return more_dash_on() and true or false end) },
+		Add = { If('SWuVolcanicBlinkBoon', MoreDash) },
 		Remove = { If('HephaestusSprintBoon', { 'SmithyRush' }) },
 	},
 }
@@ -193,8 +228,13 @@ BOON_EDIT_REQUIREMENTS = {
 	} } },
 	{ Trait = 'ClearRootBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		Group('HephaestusCoreTraits'),
-		{ 'DemeterWeaponBoon', 'DemeterSpecialBoon', 'DemeterCastBoon' },
+		Group('DemeterRootTraits'),
 	} } },
+	{ Trait = 'ReboundingSparkBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
+		Group('SWuZeusChainTraits'),
+		Group('HephaestusCoreTraits'),
+	} } },
+	{ Trait = 'LightningDebuffGeneratorBoon', When = DUO_REQUIREMENTS, Set = { OneOf = Group('SWuZeusChainTraits') } },
 	{ Trait = 'FireballRendBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
 		{ 'AresWeaponBoon', 'AresSpecialBoon' },
 		Group('SWuFireballTraits'),
@@ -204,7 +244,7 @@ BOON_EDIT_REQUIREMENTS = {
 		{ 'CastNovaBoon', 'DemeterCastBoon', 'CastAttachBoon' },
 	} } },
 	{ Trait = 'SelfCastBoon', When = { 'HostileEnvironment' }, Set = { OneFromEachSet = {
-		{ 'AresExCastBoon' },
+		Group('SWuAresRiftTraits'),
 		{ 'CastNovaBoon', 'DemeterSprintBoon' },
 	} } },
 	{ Trait = 'AllCloseBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
@@ -220,7 +260,7 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('ApolloCoreTraits'),
 	} } },
 	{ Trait = 'CoverRegenerationBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
-		{ 'ApolloCastBoon', 'ApolloSprintBoon', 'ApolloRetaliateBoon', 'BlindChanceBoon' },
+		Group('ApolloBlindTraits'),
 		{ 'BurnArmorBoon', 'BurnExplodeBoon', If('AloneDamageBoon', { 'VolcanicCrown' }), Infusion('Hestia') },
 	} } },
 	{ Trait = 'AllElementalBoon', When = DUO_REQUIREMENTS, Set = { OneFromEachSet = {
@@ -311,7 +351,7 @@ BOON_EDIT_REQUIREMENTS = {
 	} } },
 
 	{ Trait = 'AmplifyConeBoon', When = { 'BreakerRush' }, Set = { OneFromEachSet = {
-		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', 'PoseidonSprintBoon' },
+		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', 'PoseidonSprintBoon', Blink('Poseidon'), If('SWuWaveBlinkBoon', MoreDash) },
 		{ 'PoseidonStatusBoon', 'PoseidonCastBoon' },
 		Group('SWuPoseidonSupport2Traits'),
 	} } },
@@ -334,7 +374,7 @@ end
 
 table.insert(BOON_EDIT_REQUIREMENTS, {
 	Trait = 'DoubleMassiveAttackBoon',
-	When = function() return more_dash_on() and true or false end,
+	When = MoreDash,
 	Patch = function(requirement) boon_edit_with(requirement, 'SWuVolcanicBlinkBoon', 'HephaestusSpecialBoon') end,
 })
 
