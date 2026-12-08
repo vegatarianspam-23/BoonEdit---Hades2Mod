@@ -191,7 +191,6 @@ local config = {
     Mods = {
       WrathOfOlympus = false;
       MoreDashBoons = false;
-      MoreDashTweaks = false;
       HermesDuos = false;
     };
   };

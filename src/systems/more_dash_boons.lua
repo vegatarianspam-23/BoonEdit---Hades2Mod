@@ -37,13 +37,16 @@ function more_dash_live()
 end
 
 
-function more_dash_tweaks_on()
-	return boon_edit_on('MoreDashTweaks') == true
+function more_dash_tweak_on(traitName)
+	local tweaks = mod.tuning.MoreDashBoons.Tweaks
+	local key = type(traitName) == 'string' and traitName:match('^SWu(.-)Boon$')
+	if key == nil or type(tweaks) ~= 'table' then return false end
+	return tweaks.All == true or tweaks[key] == true
 end
 
 
-function more_dash_tweaks()
-	return more_dash_live() and more_dash_tweaks_on()
+function more_dash_tweak(traitName)
+	return more_dash_live() and more_dash_tweak_on(traitName)
 end
 
 
@@ -53,7 +56,7 @@ end
 
 
 function more_dash_tweaked(traitName)
-	return more_dash_tweaks() and game.HeroHasTrait(traitName)
+	return more_dash_tweak(traitName) and game.HeroHasTrait(traitName)
 end
 
 
@@ -157,7 +160,7 @@ local function more_dash_define(copy)
 	end
 
 	local override = MORE_DASH_OVERRIDES[copy.Name]
-	if override and (MORE_DASH_SUPPORT[copy.Name] or more_dash_tweaks_on()) then override(trait, mod.tuning.MoreDashBoons) end
+	if override and (MORE_DASH_SUPPORT[copy.Name] or more_dash_tweak_on(copy.Name)) then override(trait, mod.tuning.MoreDashBoons) end
 	game.TraitData[copy.Name] = trait
 
 	local requirements = game.TraitRequirements and game.TraitRequirements[sourceName]
@@ -667,7 +670,7 @@ once('MoreDashBoonsProjectiles', function()
 
 		local tuning = mod.tuning.MoreDashBoons
 		if args.Name == tuning.SwornProjectile and more_dash_tweaked('SWuSwornBlinkBoon') then return nil end
-		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId and more_dash_tweaks() then
+		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId and more_dash_tweak('SWuThunderBlinkBoon') then
 			more_dash_aim_spark(args, tuning)
 		end
 
@@ -706,7 +709,7 @@ end
 
 
 function mod.SWuWaveBlink(args)
-	if not more_dash_tweaks() then
+	if not more_dash_tweak('SWuWaveBlinkBoon') then
 		return game.CallFunctionName(MORE_DASH_GUID .. '.StartPoseidonBlink', args)
 	end
 
@@ -718,7 +721,7 @@ function mod.SWuWaveBlink(args)
 	state.SWuWaveBlinkActive = true
 
 	local grace = game._worldTime + tuning.WaveGrace
-	while game.MapState == state and more_dash_tweaks() do
+	while game.MapState == state and more_dash_tweak('SWuWaveBlinkBoon') do
 		game.wait(tuning.WaveInterval, game.RoomThreadName)
 		local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
 		if not sprinting and game._worldTime > grace then break end
@@ -730,7 +733,7 @@ end
 
 function mod.SWuSwornBlink(args)
 	local zerp = MORE_DASH_GUID .. '.StartHeraBlink'
-	if not more_dash_tweaks() then
+	if not more_dash_tweak('SWuSwornBlinkBoon') then
 		return game.CallFunctionName(zerp, args)
 	end
 	game.thread(game.CallFunctionName, zerp, args)
@@ -767,7 +770,7 @@ end
 
 function mod.SWuBlindingBlink(enemy, functionArgs, triggerArgs)
 	local mdb = MORE_DASH_GUID .. '.CheckSuperBlindApply'
-	if not more_dash_tweaks() then
+	if not more_dash_tweak('SWuBlindingBlinkBoon') then
 		return game.CallFunctionName(mdb, enemy, functionArgs, triggerArgs)
 	end
 	if not enemy or not enemy.ObjectId or enemy.IsDead then return end
@@ -793,7 +796,7 @@ end
 
 function more_dash_flutter_held()
 	local hero = game.CurrentRun and game.CurrentRun.Hero
-	if not hero or not more_dash_tweaks() then return end
+	if not hero or not more_dash_tweak('SWuFlutterBlinkBoon') then return end
 	local names ={ SWuFlutterBlinkBoon = true, [MORE_DASH_GUID .. '-AphroditeBlinkTrailBoon'] = true }
 	for _, trait in ipairs(hero.Traits or {}) do
 		if names[trait.Name] and not trait.OnEnemyDamagedAction then
@@ -804,7 +807,7 @@ end
 
 
 function mod.SWuFlutterBlink(enemy)
-	if not more_dash_tweaks() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	if not more_dash_tweak('SWuFlutterBlinkBoon') or not enemy or not enemy.ObjectId or enemy.IsDead then return end
 	if is_allied_summon(enemy) then return end
 	if not rolls(mod.tuning.MoreDashBoons.FlutterCharmChance) then return end
 	game.thread(obsession_try_charm, enemy)
@@ -812,6 +815,6 @@ end
 
 
 function mod.SWuCrystalBlink(enemy, functionArgs, triggerArgs)
-	if not more_dash_tweaks() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	if not more_dash_tweak('SWuCrystalBlinkBoon') or not enemy or not enemy.ObjectId or enemy.IsDead then return end
 	return game.ApplyRoot(enemy, functionArgs, triggerArgs)
 end

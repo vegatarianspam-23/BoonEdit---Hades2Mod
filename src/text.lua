@@ -998,8 +998,8 @@ if boon_edit_on('HiddenKnives') then
 end
 
 if boon_edit_on('MoreDashBoons') then
-	local tweaks = boon_edit_on('MoreDashTweaks')
 	local function blink(name, tweaked, original)
+		local tweaks = more_dash_tweak_on('SWu' .. name:gsub(' ', '') .. 'Boon')
 		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = tweaks and tweaked or original or tweaked }
 	end
 	boon_text({

@@ -95,15 +95,17 @@ local function hostile_environment_cluster()
 end
 
 local function hostile_environment_ensure(location)
-	local cluster = hostile_environment_cluster()
+	local solo = mod.tuning.HostileEnvironment.Independent == true
+	local cluster = not solo and hostile_environment_cluster()
 	if cluster then return cluster, false end
 	cluster = {
 		AnchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = location.X, LocationY = location.Y }),
 		Members = {},
 		Room = hostile_environment_room(),
 		Heartbeat = game._worldTime or 0,
+		Solo = solo,
 	}
-	mod.HuntingCluster = cluster
+	if not solo then mod.HuntingCluster = cluster end
 	return cluster, true
 end
 
@@ -255,17 +257,29 @@ function hostile_environment_is_foe(enemy)
 	return not game.IsUntargetable({ Id = enemy.ObjectId })
 end
 
+local function hostile_environment_in_range(enemy)
+	local range = mod.tuning.HostileEnvironment.HuntRange
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if type(range) ~= 'number' or range <= 0 or not hero or not hero.ObjectId then return true end
+	return game.GetDistance({ Id = hero.ObjectId, DestinationId = enemy.ObjectId }) <= range
+end
+
 function hostile_environment_target(anchorId)
 	local closestId, closestDistance = nil, nil
+	local outOfRange = false
 	for _, enemy in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
 		if hostile_environment_is_foe(enemy) then
-			local distance = game.GetDistance({ Id = anchorId, DestinationId = enemy.ObjectId })
-			if not closestDistance or distance < closestDistance then
-				closestId, closestDistance = enemy.ObjectId, distance
+			if hostile_environment_in_range(enemy) then
+				local distance = game.GetDistance({ Id = anchorId, DestinationId = enemy.ObjectId })
+				if not closestDistance or distance < closestDistance then
+					closestId, closestDistance = enemy.ObjectId, distance
+				end
+			else
+				outOfRange = true
 			end
 		end
 	end
-	return closestId, closestDistance
+	return closestId, closestDistance, outOfRange
 end
 
 
@@ -274,9 +288,9 @@ function hostile_environment_hunt(cluster)
 	local speed = tuning.SeekSpeed
 	local anchorId = cluster.AnchorId
 
-	while game.IdExists({ Id = anchorId }) and mod.HuntingCluster == cluster do
+	while game.IdExists({ Id = anchorId }) and (cluster.Solo or mod.HuntingCluster == cluster) do
 		cluster.Heartbeat = game._worldTime or 0
-		local targetId, distance = hostile_environment_target(anchorId)
+		local targetId, distance, outOfRange = hostile_environment_target(anchorId)
 		local hunting = targetId ~= nil
 		if not hostile_environment_tend(cluster, hunting) then break end
 
@@ -286,7 +300,7 @@ function hostile_environment_hunt(cluster)
 			else
 				game.Move({ Id = anchorId, DestinationId = targetId, Speed = speed })
 			end
-		elseif tuning.HoldWhenNoFoes then
+		elseif tuning.HoldWhenNoFoes or outOfRange then
 			game.Stop({ Id = anchorId })
 		end
 		game.wait(HUNT_INTERVAL, game.RoomThreadName)

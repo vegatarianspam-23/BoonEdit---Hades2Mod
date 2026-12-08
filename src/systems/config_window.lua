@@ -22,7 +22,6 @@ local CONFIG_LABELS = {
 	UnlimitedMultihits = 'Remove per-hit limits on Poseidon splashes, Supporting Fire and Hestia Magick on hit',
 	WrathOfOlympus = 'Wrath of Olympus support',
 	MoreDashBoons = 'More Dash Boons support',
-	MoreDashTweaks = 'More Dash Boons tweaks (needs More Dash Boons support)',
 	AnkhSwapSecondaries = 'Ankh Scepter: Attack draws foes in, Special launches shades',
 	PharaohEtchings = 'Pharaoh Etchings: longer field instead of Omega Special shades',
 	HermesDuos = 'HermesDuos support',

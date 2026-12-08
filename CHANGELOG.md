@@ -10,9 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Prominence Flare: the flare now inflicts Daze on every foe it hits (`ProminenceFlare.Chance`), and it counts as a Daze boon for offers (Back Burner, Rude Awakening, Warm Breeze, and MoreDuos' Daze duos).
+- Sanguinary Savor: offer requirements now use the shared pools: one Plasma boon, one Wounds boon (Vicious Strike/Flourish) and one Ares support boon.
 
 - updated offer requirements to count more MoreDashBoons traits when compatiblity is enabled
-- MoreDashBoons support is split in two. `Experimental.Mods.MoreDashBoons` now only covers raw compatibility. Optional changes moved to the `Experimental.Mods.MoreDashTweaks`, off by default.
+
+### Fixed
+- Hostile Environment: storms and rifts only hunt foes within 1400 range of you (about a screen away, `HostileEnvironment.HuntRange`), so they no longer wander off-screen in big areas like the Fields of Mourning.
+- MoreDashBoons support is split in two. `Experimental.Mods.MoreDashBoons` now only covers raw compatibility. Optional changes are separate switches under `MoreDashBoons.Tweaks` in the tuning file (one per dash boon), all off by default.
 
 ## [1.6.3] - 2026-12-06
 

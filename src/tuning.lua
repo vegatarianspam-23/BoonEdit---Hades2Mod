@@ -199,6 +199,8 @@ mod.tuning.HostileEnvironment = {
 	MovingStorms = { 'DemeterMiniStorm', 'SWuStormFrontMiniStorm' },
 	OrbitingStorms = { 'DemeterOmegaStorm' },
 	SeekSpeed = 350,
+	HuntRange = 1400,
+	Independent = false,
 	ConvergeRadius = 40,
 	HoldWhenNoFoes = false,
 	DurationMultiplier = 2,
@@ -1169,4 +1171,15 @@ mod.tuning.MoreDashBoons = {
 	VolcanicBlast = 'SWuVolcanicBlinkBlast',
 	VolcanicBlastBase = 'HephSprintBlast',
 	VolcanicStun = { EffectName = 'OnHitStun', Duration = 0.2 },
+
+	Tweaks = {
+		All = false,
+		FlutterBlink = false,
+		ThunderBlink = false,
+		CrystalBlink = false,
+		SwornBlink = false,
+		WaveBlink = false,
+		BlindingBlink = false,
+		VolcanicBlink = false,
+	},
 }

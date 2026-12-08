@@ -55,6 +55,8 @@ tuning_override_keys = {
 
 	{ 'HostileEnvironment.DurationMultiplier', 'Rift and storm duration multiplier' },
 	{ 'HostileEnvironment.SeekSpeed', 'Hunting storm speed' },
+	{ 'HostileEnvironment.HuntRange', 'Only hunts foes this close to you (0 = any distance)' },
+	{ 'HostileEnvironment.Independent', 'Each rift/storm hunts its own nearest foe instead of merging into one' },
 	{ 'HostileEnvironment.HoldWhenNoFoes', 'Storm waits when no foes are left' },
 
 	{ 'FestiveFog.ShelterPerBonus', 'Fog damage reduction (1 = same as bonus)' },
@@ -223,4 +225,11 @@ tuning_override_keys = {
 	{ 'MoreDashBoons.MaxHeld', 'Most dash boons held' },
 	{ 'MoreDashBoons.FamilyTradeMaxHeld', 'Most held with Family Trade' },
 	{ 'MoreDashBoons.ThunderSeekRange', 'Thunder Blink reach to the nearest foe' },
+	{ 'MoreDashBoons.Tweaks.FlutterBlink', 'Flutter Blink arrows can Charm' },
+	{ 'MoreDashBoons.Tweaks.ThunderBlink', 'Thunder Blink aims at the nearest foe' },
+	{ 'MoreDashBoons.Tweaks.CrystalBlink', 'Crystal Blink beams inflict Root' },
+	{ 'MoreDashBoons.Tweaks.SwornBlink', 'Sworn Blink leaves erupting rifts along your trail' },
+	{ 'MoreDashBoons.Tweaks.WaveBlink', 'Wave Blink sends waves ahead while you dash and sprint' },
+	{ 'MoreDashBoons.Tweaks.BlindingBlink', 'Blinding Blink also inflicts Mark' },
+	{ 'MoreDashBoons.Tweaks.VolcanicBlink', 'Volcanic Blink mines go off in a large stunning blast' },
 }
