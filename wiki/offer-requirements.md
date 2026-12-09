@@ -35,7 +35,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Sword Ring, Stabbing Rush, Cut Above
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
 - **Dazzling Display** — Nova Strike or Nova Flourish.
-- **Dying Wish** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush or Rousing Reception.
+- **Dying Wish** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Fine Line or Rousing Reception.
 - **Ecstatic Obsession**
   - Flutter Strike, Flutter Flourish
   - Glamour Gain, Passion Rush, Rapture Ring
@@ -48,13 +48,13 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Prominence Flare
   - Heaven Strike, Heaven Flourish, Storm Ring, Thunder Rush, Ionic Gain
 - **Grand Caldera** — Volcanic Strike or Volcanic Flourish.
-- **Hereditary Bane** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush or Rousing Reception.
+- **Hereditary Bane** — Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Fine Line or Rousing Reception.
 - **Hostile Environment**
   - Meat Grinder
   - Arctic Gale, Frigid Rush
   - Exclusions with Lightning Lance, Glowing Coal, Howling Soul, Tipsy Shot removed
 - **Incandescent Aura**
-  - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Rousing Reception
+  - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Fine Line, Rousing Reception
   - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
 - **Island Getaway**
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain

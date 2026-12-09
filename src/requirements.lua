@@ -206,7 +206,10 @@ BOON_EDIT_ROLES = {
 	},
 	{
 		Name = 'HeraLinkTraits',
-		Add = { If('SpawnCastDamageBoon', { 'RousingReception' }) },
+		Add = {
+			If('OmegaHeraProjectileBoon', { 'FineLine' }),
+			If('SpawnCastDamageBoon', { 'RousingReception' }),
+		},
 	},
 	{
 		Name = 'HephaestusMassiveTraits',
@@ -431,7 +434,10 @@ BOON_EDIT_EXCLUSIVE = {
 
 BOON_EDIT_INFECTION = {
 	DelayedKnockbackEffect = Group('SWuGlowTraits'),
-	DamageShareEffect = { If('SpawnCastDamageBoon', { 'RousingReception' }) },
+	DamageShareEffect = {
+		If('OmegaHeraProjectileBoon', { 'FineLine' }),
+		If('SpawnCastDamageBoon', { 'RousingReception' }),
+	},
 }
 
 

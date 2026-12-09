@@ -368,6 +368,10 @@ mod.tuning.BraveFace = {
 	ManaPerDamage = 5,
 }
 
+mod.tuning.FineLine = {
+	Projectile = 'ProjectileHeraOmega',
+}
+
 mod.tuning.RousingReception = {
 	HitchOnly = true,
 	UseCastStrikes = true,

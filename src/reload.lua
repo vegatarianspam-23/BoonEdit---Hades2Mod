@@ -1166,6 +1166,7 @@ import 'boons/festive_fog.lua'
 import 'boons/phalanx_shot.lua'
 
 import 'boons/sun_worshiper.lua'
+import 'boons/fine_line.lua'
 import 'boons/dazzling_display.lua'
 import 'boons/extra_dose.lua'
 import 'boons/perfect_image.lua'

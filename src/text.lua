@@ -104,6 +104,17 @@ if boon_edit_on('ProminenceFlare') then
 	})
 end
 
+if boon_edit_on('FineLine') then
+	boon_text({
+		Traits = {
+			OmegaHeraProjectileBoon = {
+				Description = 'Your {$Keywords.Omega} create a fissure that deals damage and inflicts {$Keywords.Link} ' ..
+					'in a long line, but use {#ManaFormat}+{$TooltipData.ExtractData.ManaCostAddition}{!Icons.Mana}{#Prev}.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('ExtraDose') then
 	boon_text({
 		Traits = {

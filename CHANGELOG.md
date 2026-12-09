@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Fine Line: the rift now inflicts Hitch on every foe it hits, and it counts as a Hitch boon for offers (Dying Wish, Hereditary Bane, Incandescent Aura).
+
 ## [1.7.0] - 2026-12-08
 
 ### Changed

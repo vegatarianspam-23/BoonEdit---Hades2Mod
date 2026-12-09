@@ -57,6 +57,7 @@ local config = {
     };
 
     Hera = {
+      FineLine = true;
       RousingReception = true;
     };
 
