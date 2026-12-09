@@ -237,7 +237,9 @@ if boon_edit_on('HostileEnvironment') then
 	boon_text({
 		Traits = {
 			SelfCastBoon = {
-				Description = 'The {$Keywords.BladeRift} and {$Keywords.SlowField} effects from your {$Keywords.CastEX} converge into one storm that hunts down foes.',
+				Description = mod.tuning.HostileEnvironment.Converge
+					and 'The {$Keywords.BladeRift} and {$Keywords.SlowField} effects from your {$Keywords.CastEX} converge into one storm that hunts down foes.'
+					or 'The {$Keywords.BladeRift} and {$Keywords.SlowField} effects from your {$Keywords.CastEX} each hunt down the nearest foe.',
 			},
 		},
 		StatLines = {

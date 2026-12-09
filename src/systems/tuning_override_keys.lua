@@ -56,7 +56,7 @@ tuning_override_keys = {
 	{ 'HostileEnvironment.DurationMultiplier', 'Rift and storm duration multiplier' },
 	{ 'HostileEnvironment.SeekSpeed', 'Hunting storm speed' },
 	{ 'HostileEnvironment.HuntRange', 'Only hunts foes this close to you (0 = any distance)' },
-	{ 'HostileEnvironment.Independent', 'Each rift/storm hunts its own nearest foe instead of merging into one' },
+	{ 'HostileEnvironment.Converge', 'Rifts/storms merge into one storm instead of each hunting its own foe' },
 	{ 'HostileEnvironment.HoldWhenNoFoes', 'Storm waits when no foes are left' },
 
 	{ 'FestiveFog.ShelterPerBonus', 'Fog damage reduction (1 = same as bonus)' },

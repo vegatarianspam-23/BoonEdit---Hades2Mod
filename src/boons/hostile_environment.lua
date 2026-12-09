@@ -95,7 +95,7 @@ local function hostile_environment_cluster()
 end
 
 local function hostile_environment_ensure(location)
-	local solo = mod.tuning.HostileEnvironment.Independent == true
+	local solo = mod.tuning.HostileEnvironment.Converge ~= true
 	local cluster = not solo and hostile_environment_cluster()
 	if cluster then return cluster, false end
 	cluster = {
