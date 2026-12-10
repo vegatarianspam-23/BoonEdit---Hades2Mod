@@ -118,7 +118,7 @@ function mod.SeismicHammerCastArm(triggerArgs, args)
 		for _, id in pairs(casts or {}) do
 			if not mod.SeismicHammerDetonated[id] then
 				mod.SeismicHammerDetonated[id] = true
-				seismic_hammer_blast()
+				seismic_hammer_blast(seismic_hammer_own_cooldown(id))
 			end
 		end
 	end
@@ -137,18 +137,24 @@ function mod.SeismicHammerDetonation(triggerArgs)
 	end
 
 	if not triggerArgs.Armed or not triggerArgs.Detonated then return end
-	if seismic_hammer_blasts_reduce() then seismic_hammer_blast() end
+	if seismic_hammer_blasts_reduce() then seismic_hammer_blast(seismic_hammer_own_cooldown(triggerArgs.ProjectileId)) end
 end
 
 
-function seismic_hammer_blast()
+function seismic_hammer_own_cooldown(projectileId)
+	local casts = game.SessionMapState and game.SessionMapState.SWuLandMineCasts
+	if projectileId and casts and casts[projectileId] then return 'SWuLandMine' end
+end
+
+
+function seismic_hammer_blast(skip)
 	local cooldowns = game.SessionState.GlobalCooldowns
 	if not cooldowns then return end
 
 	local reduction = mod.tuning.SeismicHammer.RechargeReduction
 	for name, entry in pairs(mod.SeismicHammerCooldowns or {}) do
 		local started = cooldowns[name]
-		if type(started) == 'number' then
+		if name ~= skip and type(started) == 'number' then
 			local shift = math.min(reduction, entry.Time - entry.Shift)
 			if shift > 0 then
 				cooldowns[name] = started - shift
