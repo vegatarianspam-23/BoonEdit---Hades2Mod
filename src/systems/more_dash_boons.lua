@@ -1311,48 +1311,80 @@ function mod.SWuCrystalTrail(args)
 	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
 	game.MapState.BlinkDropTrail[initialId] = blinkIds
 
-	local anchorId = initialId
-	local function beam(fromId)
-		local angle = game.GetAngleBetween({ DestinationId = fromId, Id = anchorId })
-		local range = game.GetDistance({ Id = anchorId, DestinationId = fromId })
-		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = anchorId })
-		game.thread(zerp.DemeterProjectileWithDelay, {
+	local linkKey = MORE_DASH_GUID .. 'SWuCrystalLink'
+	local turrets = MORE_DASH_GUID .. 'DemeterTurretMap'
+	local function unlink()
+		local link = game.MapState[linkKey]
+		if not link then return end
+		game.MapState[linkKey] = nil
+		game.ExpireProjectiles({ ProjectileIds = { link.Id } })
+		game.Destroy({ Id = link.Unit })
+	end
+	local function link(atId)
+		unlink()
+		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = atId, DataProperties = { CollideWithUnits = false } })
+		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
+		local projId = game.CreateProjectileFromUnit({
 			Name = args.ProjectileName,
 			Id = hero.ObjectId,
-			Angle = (180 + angle) % 360,
+			DestinationId = unitId,
+			DamageMultiplier = args.DamageMultiplier,
+		})
+		game.MapState[turrets] = game.MapState[turrets] or {}
+		game.MapState[turrets][projId] = unitId
+		game.MapState[linkKey] = { Id = projId, Unit = unitId, Owner = initialId, At = atId, Time = game._worldTime }
+	end
+	local function linked()
+		local link = game.MapState[linkKey]
+		return link and link.Owner == initialId and link
+	end
+
+	local alive, placed, beams = {}, {}, {}
+	local function despawn(id, delay)
+		game.wait(delay)
+		alive[id] = nil
+		if beams[id] then game.ExpireProjectiles({ ProjectileIds = beams[id] }) end
+		beams[id] = nil
+		local current = game.MapState[linkKey]
+		if current and current.At == id then unlink() end
+		game.Destroy({ Id = id })
+	end
+	local function fire(fromId, toId, angle, range)
+		game.wait(0.4)
+		if not alive[fromId] or not alive[toId] then return end
+		local tagId = more_dash_spot(fromId)
+		local projId = game.CreateProjectileFromUnit({
+			Name = args.ProjectileName,
+			Id = hero.ObjectId,
+			Angle = angle,
 			DamageMultiplier = args.DamageMultiplier,
 			FireFromId = fromId,
 			DataProperties = { Range = range, MaxAdjustRate = 0, AttachToOwner = false },
-		}, 0.4, anchorId)
-		game.thread(game.DestroyOnDelay, { anchorId }, 3.4)
-		anchorId = fromId
+		})
+		game.MapState[turrets] = game.MapState[turrets] or {}
+		game.MapState[turrets][projId] = tagId
+		for _, id in ipairs({ fromId, toId }) do
+			beams[id] = beams[id] or {}
+			table.insert(beams[id], projId)
+		end
 	end
 
-	local turrets = MORE_DASH_GUID .. 'DemeterTurretMap'
-	local tetherId, tetherCount = nil, 0
-	local function tether(atId)
-		tetherCount = tetherCount + 1
-		local mine = tetherCount
+	local anchorId
+	local function place(atId)
+		alive[atId], placed[atId] = true, true
 		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = atId })
-		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = atId, DataProperties = { CollideWithUnits = false } })
-		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
-		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
-		game.thread(function()
-			game.wait(0.4)
-			if mine ~= tetherCount or hero.IsDead then
-				game.Destroy({ Id = unitId })
-				return
-			end
-			if tetherId then game.ExpireProjectiles({ ProjectileIds = { tetherId } }) end
-			tetherId = game.CreateProjectileFromUnit({
-				Name = args.ProjectileName,
-				Id = hero.ObjectId,
-				DestinationId = unitId,
-				DamageMultiplier = args.DamageMultiplier,
-			})
-			game.MapState[turrets] = game.MapState[turrets] or {}
-			game.MapState[turrets][tetherId] = unitId
-		end)
+		game.thread(despawn, atId, 3.4)
+		if anchorId and alive[anchorId] then
+			local angle = game.GetAngleBetween({ DestinationId = atId, Id = anchorId })
+			local range = game.GetDistance({ Id = anchorId, DestinationId = atId })
+			game.thread(fire, atId, anchorId, (180 + angle) % 360, range)
+		end
+		anchorId = atId
+	end
+
+	if crystal() then
+		place(initialId)
+		link(initialId)
 	end
 
 	local skippedLast = false
@@ -1368,27 +1400,32 @@ function mod.SWuCrystalTrail(args)
 			local targetId = more_dash_spot()
 			local prevId = blinkIds[#blinkIds]
 			table.insert(blinkIds, targetId)
-			if prevId ~= anchorId then
+			if not placed[prevId] then
 				game.thread(game.DestroyOnDelay, { prevId }, 3.4)
 			end
 			if crystal() then
-				beam(targetId)
-				tether(targetId)
+				place(targetId)
+				link(targetId)
 			end
 			skippedLast = false
 		else
 			skippedLast = true
 		end
+		local current = linked()
+		if current and alive[current.At] and game._worldTime - current.Time > 2.5 then link(current.At) end
 	end
 
-	game.wait(0.25, 'BlinkTrailPresentation')
 	local lastId = blinkIds[#blinkIds]
-	if more_dash_pay('SWuCrystalBlinkBoon') then
-		if anchorId ~= lastId then beam(lastId) end
-		tether(lastId)
+	if not placed[lastId] then game.thread(game.DestroyOnDelay, { lastId }, 3.4) end
+	if game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] then
+		local endId = more_dash_spot()
+		if more_dash_pay('SWuCrystalBlinkBoon') then
+			place(endId)
+		else
+			game.Destroy({ Id = endId })
+		end
+		if linked() then unlink() end
 	end
-	game.thread(game.DestroyOnDelay, { lastId }, 3.4)
-	if anchorId ~= lastId then game.thread(game.DestroyOnDelay, { anchorId }, 3.4) end
 
 	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[initialId] = nil end
 end
