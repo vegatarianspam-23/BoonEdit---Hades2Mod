@@ -1304,6 +1304,7 @@ function mod.SWuCrystalTrail(args)
 		return count % 2 == 1 and more_dash_pay('SWuCrystalBlinkBoon')
 	end
 
+	more_dash_clear_trails(function() end)
 	local initialId = more_dash_spot()
 	local blinkIds = { initialId }
 	local window, startTime = more_dash_window(), game._worldTime
@@ -1311,7 +1312,12 @@ function mod.SWuCrystalTrail(args)
 	game.MapState.BlinkDropTrail[initialId] = blinkIds
 
 	local skippedLast = false
-	while game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] and game._worldTime - startTime < window do
+	local function trailing()
+		if hero.IsDead then return false end
+		if game._worldTime - startTime < window then return true end
+		return game.SessionMapState and game.SessionMapState.SprintActive
+	end
+	while game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] and trailing() do
 		game.wait(0.2, 'BlinkTrailPresentation')
 		local distance = game.GetDistance({ Id = blinkIds[#blinkIds], DestinationId = hero.ObjectId })
 		if distance > 140 or distance > 40 and skippedLast then
@@ -1328,7 +1334,6 @@ function mod.SWuCrystalTrail(args)
 					DamageMultiplier = args.DamageMultiplier,
 					FireFromId = targetId,
 					DataProperties = { Range = distance, MaxAdjustRate = 0, AttachToOwner = false },
-					FizzleOldestProjectileCount = 6,
 				}, 0.4, turret)
 			end
 			game.thread(game.DestroyOnDelay, { turret }, 3.4)
@@ -1351,7 +1356,6 @@ function mod.SWuCrystalTrail(args)
 			Id = hero.ObjectId,
 			DestinationId = unitId,
 			DamageMultiplier = args.DamageMultiplier,
-			FizzleOldestProjectileCount = 6,
 		}, 0.4, lastId)
 	end
 
