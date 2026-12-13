@@ -30,9 +30,59 @@ function glamour_pulse_active()
 	return not game.IsEmpty(game.MapState.AggroedUnits)
 end
 
+glamour_carried = glamour_carried or 0
+
+function glamour_restore(amount)
+	glamour_carried = glamour_carried + amount
+	local whole = math.floor(glamour_carried)
+	if whole > 0 then
+		glamour_carried = glamour_carried - whole
+		game.ManaDelta(whole, { Silent = false, SWuManaDrip = true })
+	end
+end
+
+function glamour_weak_effect(effectName)
+	if effectName == 'WeakEffect' then return true end
+	local data = effectName and game.EffectData[effectName]
+	return data ~= nil and (data.EffectGroup == 'Weak' or data.DisplaySuffix == 'Weak')
+end
+
+function glamour_mana_regen()
+	local trait = game.GetHeroTrait('AphroditeManaBoon')
+	local args = trait and trait.SetupFunction and trait.SetupFunction.Args
+	local regen = args and args.ManaRegen
+	if type(regen) ~= 'number' then return nil end
+	return regen
+end
+
+once('GlamourGainAnyWeak', function()
+	if not boon_edit_on('GlamourGain') then return end
+
+	modutil.mod.Path.Wrap('EffectApply', function(base, victim, triggerArgs)
+		local result = base(victim, triggerArgs)
+		glamour_any_weak(triggerArgs and triggerArgs.Victim or victim, triggerArgs)
+		return result
+	end)
+end)
+
+function glamour_any_weak(victim, triggerArgs)
+	if not boon_edit_on('GlamourGain') then return end
+	local tuning = mod.tuning.GlamourGain
+	if not tuning or not tuning.AnyWeak then return end
+	if not triggerArgs or not glamour_weak_effect(triggerArgs.EffectName) then return end
+	if not victim or not victim.ObjectId or victim.IsDead then return end
+	if victim == (game.CurrentRun and game.CurrentRun.Hero) then return end
+	if is_allied_summon(victim) or boon_ignores(victim) then return end
+	if not hero_live() or not game.HeroHasTrait('AphroditeManaBoon') then return end
+
+	local regen = glamour_mana_regen()
+	if not regen then return end
+
+	glamour_restore(regen)
+end
+
 function mod.GlamourGainPulse(hero, args)
 	local interval = (args and args.Interval) or 1
-	local carried = 0
 
 	while game.CurrentRun and game.CurrentRun.CurrentRoom and hero_live()
 		and game.HeroHasTrait('AphroditeManaBoon') do
@@ -75,11 +125,8 @@ function mod.GlamourGainPulse(hero, args)
 					ScaleRadius = args.Range,
 				})
 
-				carried = carried + args.ManaRegen * struck
-				local whole = math.floor(carried)
-				if whole > 0 then
-					carried = carried - whole
-					game.ManaDelta(whole, { Silent = false, SWuManaDrip = true })
+				if not mod.tuning.GlamourGain.AnyWeak then
+					glamour_restore(args.ManaRegen * struck)
 				end
 			end
 		end

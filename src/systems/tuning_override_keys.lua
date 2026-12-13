@@ -10,6 +10,8 @@ tuning_override_keys = {
 	{ 'CarnalPleasure.MaxVisualSize', 'Most extra Heartthrob orb size (0.5 = 50%)' },
 	{ 'CarnalPleasure.PickupHeartthrobChance', 'Heartthrob chance on Plasma pickup' },
 
+	{ 'GlamourGain.AnyWeak', 'Restore Magick whenever you inflict Weak, not only from the pulse' },
+
 	{ 'EcstaticObsession.Alt', 'Use the old version: bonus damage per nearby ally instead of Critical chance' },
 	{ 'EcstaticObsession.CharmChance', 'Charm chance' },
 	{ 'EcstaticObsession.CharmDuration', 'Charm seconds' },

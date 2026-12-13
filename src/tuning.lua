@@ -62,6 +62,10 @@ mod.tuning.CarnalPleasure = {
 	PickupHeartthrobChance = 0,
 }
 
+mod.tuning.GlamourGain = {
+	AnyWeak = true,
+}
+
 mod.tuning.FestiveFog = {
 	ShelterPerBonus = 1,
 }

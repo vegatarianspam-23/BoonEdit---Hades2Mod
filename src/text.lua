@@ -5,7 +5,9 @@ if boon_edit_on('GlamourGain') then
 	boon_text({
 		Traits = {
 			AphroditeManaBoon = {
-				Description = 'Every {#BoldFormatGraft}1 Sec.{#Prev}, automatically inflict {$Keywords.Weak} on nearby foes and restore {!Icons.Mana} for {#ItalicFormat}each{#Prev}.',
+				Description = mod.tuning.GlamourGain.AnyWeak
+					and 'Whenever you inflict {$Keywords.Weak}, restore {!Icons.Mana} for {#ItalicFormat}each{#Prev} foe. Every {#BoldFormatGraft}1 Sec.{#Prev}, automatically inflict {$Keywords.Weak} on nearby foes.'
+					or 'Every {#BoldFormatGraft}1 Sec.{#Prev}, automatically inflict {$Keywords.Weak} on nearby foes and restore {!Icons.Mana} for {#ItalicFormat}each{#Prev}.',
 			},
 		},
 		StatLines = {
@@ -226,8 +228,7 @@ if boon_edit_on('SanguinarySavor') then
 	boon_text({
 		Traits = {
 			DoubleBloodDropBoon = {
-				Description = 'You inflict {$Keywords.Rend} with greater {$Keywords.BaseDamage}, and spilled ' ..
-					'{!Icons.BloodDropIcon} is drawn to you automatically. Whenever you inflict {$Keywords.Rend} ' ..
+				Description = 'Spilled {!Icons.BloodDropIcon} is drawn to you automatically. Whenever you inflict {$Keywords.Rend} ' ..
 					'or collect {!Icons.BloodDropIcon}, create a falling blade over a nearby foe.',
 			},
 		},
