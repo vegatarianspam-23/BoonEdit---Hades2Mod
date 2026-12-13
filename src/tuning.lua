@@ -1195,7 +1195,8 @@ mod.tuning.MoreDashBoons = {
 	VolcanicStun = { EffectName = 'OnHitStun', Duration = 0.2 },
 
 	DashMagickCost = {
-		PerDash = { FlutterBlink = 5, CrystalBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
+		PerDash = { FlutterBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
+		PerCrystal = { CrystalBlink = 5 },
 		PerBlind = { BlindingBlink = 5 },
 		PerRift = { SwornBlink = 10 },
 		SprintPerSecond = { WaveBlink = 10, ThunderBlink = 10, FlameBlink = 10 },

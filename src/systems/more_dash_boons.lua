@@ -160,7 +160,7 @@ MORE_DASH_COST_KIND = {
 	FlameBlink = 'SprintPerSecond',
 	FlutterBlink = 'PerDash',
 	ThunderBlink = 'SprintPerSecond',
-	CrystalBlink = 'PerDash',
+	CrystalBlink = 'PerCrystal',
 	BloodyBlink = 'PerDash',
 	VolcanicBlink = 'PerDash',
 	BlindingBlink = 'PerBlind',
@@ -173,6 +173,7 @@ local MORE_DASH_COST_STAT = {
 	PerDash = 'BoonEditDashMagickStatDisplay',
 	PerBlind = 'BoonEditDashMagickBlindStatDisplay',
 	PerRift = 'BoonEditDashMagickRiftStatDisplay',
+	PerCrystal = 'BoonEditDashMagickCrystalStatDisplay',
 	SprintPerSecond = 'BoonEditDashMagickSprintStatDisplay',
 }
 
@@ -1297,11 +1298,52 @@ function mod.SWuCrystalTrail(args)
 	end
 
 	local hero = game.CurrentRun.Hero
-	more_dash_ends({}, function(anchor)
-		local turret = more_dash_spot(anchor)
-		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = turret })
-		game.thread(game.DestroyOnDelay, { turret }, 3.4)
-		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = turret, DataProperties = { CollideWithUnits = false } })
+	local count = 0
+	local function crystal()
+		count = count + 1
+		return count % 2 == 1 and more_dash_pay('SWuCrystalBlinkBoon')
+	end
+
+	local initialId = more_dash_spot()
+	local blinkIds = { initialId }
+	local window, startTime = more_dash_window(), game._worldTime
+	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
+	game.MapState.BlinkDropTrail[initialId] = blinkIds
+
+	local skippedLast = false
+	while game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] and game._worldTime - startTime < window do
+		game.wait(0.2, 'BlinkTrailPresentation')
+		local distance = game.GetDistance({ Id = blinkIds[#blinkIds], DestinationId = hero.ObjectId })
+		if distance > 140 or distance > 40 and skippedLast then
+			local targetId = more_dash_spot()
+			local angle = game.GetAngleBetween({ DestinationId = targetId, Id = blinkIds[#blinkIds] })
+			table.insert(blinkIds, targetId)
+			local turret = blinkIds[#blinkIds - 1]
+			if crystal() then
+				game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = turret })
+				game.thread(zerp.DemeterProjectileWithDelay, {
+					Name = args.ProjectileName,
+					Id = hero.ObjectId,
+					Angle = (180 + angle) % 360,
+					DamageMultiplier = args.DamageMultiplier,
+					FireFromId = targetId,
+					DataProperties = { Range = distance, MaxAdjustRate = 0, AttachToOwner = false },
+					FizzleOldestProjectileCount = 6,
+				}, 0.4, turret)
+			end
+			game.thread(game.DestroyOnDelay, { turret }, 3.4)
+			skippedLast = false
+		else
+			skippedLast = true
+		end
+	end
+
+	game.wait(0.25, 'BlinkTrailPresentation')
+	local lastId = blinkIds[#blinkIds]
+	game.thread(game.DestroyOnDelay, { lastId }, 3.4)
+	if crystal() then
+		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = lastId })
+		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = lastId, DataProperties = { CollideWithUnits = false } })
 		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
 		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
 		game.thread(zerp.DemeterProjectileWithDelay, {
@@ -1310,8 +1352,10 @@ function mod.SWuCrystalTrail(args)
 			DestinationId = unitId,
 			DamageMultiplier = args.DamageMultiplier,
 			FizzleOldestProjectileCount = 6,
-		}, 0.4, turret)
-	end)
+		}, 0.4, lastId)
+	end
+
+	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[initialId] = nil end
 end
 
 

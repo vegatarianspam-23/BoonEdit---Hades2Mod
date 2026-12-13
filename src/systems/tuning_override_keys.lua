@@ -237,7 +237,7 @@ tuning_override_keys = {
 	{ 'MoreDashBoons.SavorSpeedCap', "Keep zerp's Sanguinary Savor +200% Plasma speed cap (off = vanilla +100%)" },
 	{ 'MoreDashBoons.ThunderSeekRange', 'Thunder Blink reach to the nearest foe' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.FlutterBlink', 'Flutter Blink: Magick per dash near foes' },
-	{ 'MoreDashBoons.DashMagickCost.PerDash.CrystalBlink', 'Crystal Blink: Magick per dash near foes' },
+	{ 'MoreDashBoons.DashMagickCost.PerCrystal.CrystalBlink', 'Crystal Blink: Magick per crystal near foes' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.BloodyBlink', 'Bloody Blink: Magick per dash near foes' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.VolcanicBlink', 'Volcanic Blink: Magick per dash near foes' },
 	{ 'MoreDashBoons.DashMagickCost.PerBlind.BlindingBlink', 'Blinding Blink: Magick per foe blinded' },

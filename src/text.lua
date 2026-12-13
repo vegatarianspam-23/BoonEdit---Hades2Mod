@@ -1045,7 +1045,7 @@ if boon_edit_on('MoreDashBoons') then
 				'Your dash and sprint trail fires chain-lightning at nearby foes.',
 				'Creates chain lightning from your dash trail.'),
 			SWuCrystalBlinkBoon = blink('Crystal Blink',
-				'Creates crystal beams where your dash starts and ends that inflict {$Keywords.Root}.',
+				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.',
 				'Creates crystal beams along your dash trail.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',
 				'Creates a rift in the shape of your dash trail, which erupts after a short delay.',
@@ -1077,6 +1077,11 @@ if boon_edit_on('MoreDashBoons') then
 			},
 			BoonEditDashMagickRiftStatDisplay = {
 				Name = 'Magick per Rift:',
+				Index = 2,
+				Suffix = '{!Icons.Mana}',
+			},
+			BoonEditDashMagickCrystalStatDisplay = {
+				Name = 'Magick per Crystal:',
 				Index = 2,
 				Suffix = '{!Icons.Mana}',
 			},
