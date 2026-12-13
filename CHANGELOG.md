@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-13
+
 ### Changed
 
 - Sanguinary Savor: added Profuse Bleeding's old effec - whenever you inflict Wounds or collect Plasma, a falling blade strikes a nearby foe (`SanguinarySavor.BladeMultiplier`). Offer requirements now need a falling blade boon.
@@ -388,6 +390,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.7.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.0...1.7.1
 [1.7.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.3...1.7.0
 [1.6.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.2...1.6.3
 [1.6.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.0...1.6.2
