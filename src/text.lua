@@ -1029,23 +1029,23 @@ end
 
 if boon_edit_on('MoreDashBoons') then
 	local function blink(name, tweaked, original)
-		local tweaks = more_dash_tweak_on('SWu' .. name:gsub(' ', '') .. 'Boon')
-		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = tweaks and tweaked or original or tweaked }
+		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = more_dash_rework_on() and tweaked or original or tweaked }
 	end
 	boon_text({
 		Traits = {
 			SWuFlameBlinkBoon = blink('Flame Blink',
+				'Spawns fireballs along your dash and sprint trail that leave behind lava pools.',
 				'Spawns fireballs from your dash trail that leave behind lava pools.'),
 			SWuFlutterBlinkBoon = blink('Flutter Blink',
-				'Fires large arrows along targets made by your dash trail, each with a ' ..
+				'Fires large arrows at targets where your dash starts and ends, each with a ' ..
 				math.floor(mod.tuning.MoreDashBoons.FlutterCharmChance * 100 + 0.5) ..
 				'% chance to inflict {$Keywords.Charm}.',
 				'Fires large arrows along targets made by your dash trail.'),
 			SWuThunderBlinkBoon = blink('Thunder Blink',
-				'Your dash trail fires chain-lightning at nearby foes.',
+				'Your dash and sprint trail fires chain-lightning at nearby foes.',
 				'Creates chain lightning from your dash trail.'),
 			SWuCrystalBlinkBoon = blink('Crystal Blink',
-				'Creates crystal beams along your dash trail that inflict {$Keywords.Root}.',
+				'Creates crystal beams where your dash starts and ends that inflict {$Keywords.Root}.',
 				'Creates crystal beams along your dash trail.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',
 				'Creates a rift in the shape of your dash trail, which erupts after a short delay.',
@@ -1061,7 +1061,7 @@ if boon_edit_on('MoreDashBoons') then
 				'Completely blinds foes caught in your dash trail for ' ..
 				'{#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.{#Prev}'),
 			SWuVolcanicBlinkBoon = blink('Volcanic Blink',
-				'Drops mines behind your dash trail, which go off in a large blast.',
+				'Drops mines where your dash starts and ends, which go off in a large blast.',
 				'Drops mines behind your dash trail.'),
 		},
 		StatLines = {

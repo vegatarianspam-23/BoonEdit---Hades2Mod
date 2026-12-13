@@ -1143,6 +1143,8 @@ mod.tuning.FlamePoolVfx = {
 }
 
 mod.tuning.MoreDashBoons = {
+	Rework = false,
+
 	MaxHeld = 1,
 	FamilyTradeMaxHeld = 2,
 
@@ -1176,7 +1178,6 @@ mod.tuning.MoreDashBoons = {
 	SwornFirstDelay = 0.75,
 	SwornInterval = 0.5,
 	SwornMinMove = 45,
-	SwornMaxRifts = 5,
 	SwornAnchorLife = 3,
 
 	WaveProjectile = 'PoseidonBlinkWave',
@@ -1194,26 +1195,14 @@ mod.tuning.MoreDashBoons = {
 	VolcanicStun = { EffectName = 'OnHitStun', Duration = 0.2 },
 
 	DashMagickCost = {
-		PerDash = { FlameBlink = 5, FlutterBlink = 5, ThunderBlink = 5, CrystalBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
+		PerDash = { FlutterBlink = 5, CrystalBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
 		PerBlind = { BlindingBlink = 5 },
 		PerRift = { SwornBlink = 10 },
-		SprintPerSecond = { WaveBlink = 10 },
+		SprintPerSecond = { WaveBlink = 10, ThunderBlink = 10, FlameBlink = 10 },
 		Interval = 0.25,
 	},
 
 	SavorSpeedCap = false,
-
-	Tweaks = {
-		All = false,
-		FlutterBlink = false,
-		ThunderBlink = false,
-		CrystalBlink = false,
-		SwornBlink = false,
-		WaveBlink = false,
-		BlindingBlink = false,
-		VolcanicBlink = false,
-		DashMagick = false,
-	},
 }
 
 mod.tuning.WrathOfOlympus = {

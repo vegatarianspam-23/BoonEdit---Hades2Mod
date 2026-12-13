@@ -58,7 +58,7 @@ BOON_EDIT_INFUSIONS = {
 local function Infusion(god) return If(BOON_EDIT_INFUSIONS[god], { 'InfusionSupport' }) end
 
 local function MoreDash() return more_dash_on() and true or false end
-local function MoreDashTweaks() return more_dash_on() and more_dash_tweak_on('SWuCrystalBlinkBoon') end
+local function MoreDashRework() return more_dash_on() and more_dash_rework_on() end
 local function Blink(god) return 'zerp-More_Dash_Boons-' .. god .. 'BlinkTrailBoon' end
 
 
@@ -191,7 +191,7 @@ BOON_EDIT_ROLES = {
 	},
 	{
 		Name = 'DemeterRootTraits',
-		Add = { If('SWuCrystalBlinkBoon', MoreDashTweaks) },
+		Add = { If('SWuCrystalBlinkBoon', MoreDashRework) },
 	},
 	{
 		Name = 'SWuHammerTraits',

@@ -37,16 +37,13 @@ function more_dash_live()
 end
 
 
-function more_dash_tweak_on(traitName)
-	local tweaks = mod.tuning.MoreDashBoons.Tweaks
-	local key = type(traitName) == 'string' and traitName:match('^SWu(.-)Boon$')
-	if key == nil or type(tweaks) ~= 'table' then return false end
-	return tweaks.All == true or tweaks[key] == true
+function more_dash_rework_on()
+	return mod.tuning.MoreDashBoons.Rework == true
 end
 
 
-function more_dash_tweak(traitName)
-	return more_dash_live() and more_dash_tweak_on(traitName)
+function more_dash_rework()
+	return more_dash_live() and more_dash_rework_on()
 end
 
 
@@ -55,20 +52,8 @@ function more_dash_holds(traitName)
 end
 
 
-function more_dash_tweaked(traitName)
-	return more_dash_tweak(traitName) and game.HeroHasTrait(traitName)
-end
-
-
-function more_dash_magick_on()
-	local tweaks = mod.tuning.MoreDashBoons.Tweaks
-	if type(tweaks) ~= 'table' then return false end
-	return tweaks.All == true or tweaks.DashMagick == true
-end
-
-
-function more_dash_magick()
-	return more_dash_live() and more_dash_magick_on()
+function more_dash_reworked(traitName)
+	return more_dash_rework() and game.HeroHasTrait(traitName)
 end
 
 
@@ -135,18 +120,12 @@ local MORE_DASH_OVERRIDES = {
 
 	SWuSwornBlinkBoon = function(trait, tuning)
 		local action = trait[MORE_DASH_ON_SPRINT]
-		if action then action.FunctionName = _PLUGIN.guid .. '.SWuSwornBlink' end
 		local damage = action and action.FunctionArgs and action.FunctionArgs.DamageMultiplier
 		if type(damage) ~= 'table' then return end
 		damage.BaseValue = (damage.BaseValue or 1) * tuning.SwornPower
 		for i, value in pairs(damage.AbsoluteStackValues or {}) do
 			damage.AbsoluteStackValues[i] = value * tuning.SwornPower
 		end
-	end,
-
-	SWuWaveBlinkBoon = function(trait)
-		local action = trait[MORE_DASH_ON_SPRINT]
-		if action then action.FunctionName = _PLUGIN.guid .. '.SWuWaveBlink' end
 	end,
 
 	SWuBlindingBlinkBoon = function(trait)
@@ -166,10 +145,21 @@ local MORE_DASH_OVERRIDES = {
 }
 
 
+MORE_DASH_ACTIONS = {
+	SWuFlameBlinkBoon = 'SWuFlameBlink',
+	SWuFlutterBlinkBoon = 'SWuFlutterTrail',
+	SWuThunderBlinkBoon = 'SWuThunderBlink',
+	SWuCrystalBlinkBoon = 'SWuCrystalTrail',
+	SWuSwornBlinkBoon = 'SWuSwornBlink',
+	SWuWaveBlinkBoon = 'SWuWaveBlink',
+	SWuVolcanicBlinkBoon = 'SWuVolcanicTrail',
+}
+
+
 MORE_DASH_COST_KIND = {
-	FlameBlink = 'PerDash',
+	FlameBlink = 'SprintPerSecond',
 	FlutterBlink = 'PerDash',
-	ThunderBlink = 'PerDash',
+	ThunderBlink = 'SprintPerSecond',
 	CrystalBlink = 'PerDash',
 	BloodyBlink = 'PerDash',
 	VolcanicBlink = 'PerDash',
@@ -261,8 +251,13 @@ local function more_dash_define(copy)
 	end
 
 	local override = MORE_DASH_OVERRIDES[copy.Name]
-	if override and (MORE_DASH_SUPPORT[copy.Name] or more_dash_tweak_on(copy.Name)) then override(trait, mod.tuning.MoreDashBoons) end
-	if more_dash_magick_on() and (more_dash_reserves(trait) or more_dash_cost(copy.Name)) then more_dash_magick_cost(trait, copy.Name) end
+	local rework = more_dash_rework_on()
+	if override and (MORE_DASH_SUPPORT[copy.Name] or rework) then override(trait, mod.tuning.MoreDashBoons) end
+	local action = trait[MORE_DASH_ON_SPRINT]
+	if rework and MORE_DASH_ACTIONS[copy.Name] and type(action) == 'table' then
+		action.FunctionName = _PLUGIN.guid .. '.' .. MORE_DASH_ACTIONS[copy.Name]
+	end
+	if rework and (more_dash_reserves(trait) or more_dash_cost(copy.Name)) then more_dash_magick_cost(trait, copy.Name) end
 	game.TraitData[copy.Name] = trait
 
 	local requirements = game.TraitRequirements and game.TraitRequirements[sourceName]
@@ -594,6 +589,8 @@ function more_dash_magick_held()
 					trait.StatLines = more_dash_copy_field(data.StatLines)
 					trait.ExtractValues = more_dash_copy_field(data.ExtractValues)
 					trait.BoonEditDashMagick = data.BoonEditDashMagick
+					local action, base = trait[MORE_DASH_ON_SPRINT], data[MORE_DASH_ON_SPRINT]
+					if type(action) == 'table' and type(base) == 'table' then action.FunctionName = base.FunctionName end
 				end
 			end
 			local reserved = hero.ReserveManaSources and hero.ReserveManaSources[copy.Name]
@@ -627,20 +624,43 @@ end
 local function more_dash_in_fight()
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or hero.IsDead then return false end
-	return more_dash_magick() and more_dash_foes()
+	return more_dash_rework() and more_dash_foes()
 end
 
 
-local function more_dash_sprint_tick()
-	local cost = mod.tuning.MoreDashBoons.DashMagickCost
-	local _, _, amount = more_dash_cost('SWuWaveBlinkBoon')
-	return more_dash_mana_cost(amount) * cost.Interval
+local function more_dash_sprint_tick(traitName)
+	local _, _, amount = more_dash_cost(traitName)
+	return more_dash_mana_cost(amount) * mod.tuning.MoreDashBoons.DashMagickCost.Interval
 end
 
 
-function more_dash_sprint_broke()
+function more_dash_sprint_broke(traitName)
 	if not more_dash_in_fight() then return false end
-	return (game.CurrentRun.Hero.Mana or 0) < more_dash_sprint_tick()
+	return (game.CurrentRun.Hero.Mana or 0) < more_dash_sprint_tick(traitName)
+end
+
+
+function more_dash_sprint_meter(traitName)
+	return { Trait = traitName, Owed = 0, Last = game._worldTime }
+end
+
+
+function more_dash_sprint_pay(meter)
+	local now = game._worldTime
+	local elapsed = math.max(0, now - meter.Last)
+	meter.Last = now
+	local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
+	if not sprinting or not more_dash_in_fight() then return true end
+
+	local _, _, rate = more_dash_cost(meter.Trait)
+	meter.Owed = meter.Owed + more_dash_mana_cost(rate) * elapsed
+	local spend = math.floor(meter.Owed)
+	if spend <= 0 then return true end
+	local hero = game.CurrentRun.Hero
+	if (hero.Mana or 0) < spend then return false end
+	meter.Owed = meter.Owed - spend
+	game.ManaDelta(-spend)
+	return true
 end
 
 
@@ -656,39 +676,11 @@ function more_dash_pay(traitName)
 end
 
 
-function more_dash_sprint_drain()
-	local state = game.MapState
-	if not state then return end
-	state.SWuSprintDrainGrace = game._worldTime + mod.tuning.MoreDashBoons.WaveGrace
-	if state.SWuSprintDrain then return end
-	state.SWuSprintDrain = true
-
-	local cost = mod.tuning.MoreDashBoons.DashMagickCost
-	local owed = 0
-	while game.MapState == state and more_dash_magick() and game.HeroHasTrait('SWuWaveBlinkBoon') do
-		game.wait(cost.Interval, game.RoomThreadName)
-		local hero = game.CurrentRun and game.CurrentRun.Hero
-		if not hero or hero.IsDead then break end
-		local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
-		if not sprinting and game._worldTime > (state.SWuSprintDrainGrace or 0) then break end
-		if sprinting and more_dash_in_fight() then
-			owed = owed + more_dash_sprint_tick()
-			local spend = math.floor(owed)
-			if spend > 0 then
-				owed = owed - spend
-				if (hero.Mana or 0) >= spend then game.ManaDelta(-spend) end
-			end
-		end
-	end
-	state.SWuSprintDrain = nil
-end
-
-
 local function more_dash_pay_dash(traitName, fight)
 	if not fight then return true end
 	local kind = more_dash_cost(traitName)
 	if kind == 'PerDash' then return more_dash_pay(traitName) end
-	if kind == 'SprintPerSecond' then return not more_dash_sprint_broke() end
+	if kind == 'SprintPerSecond' then return not more_dash_sprint_broke(traitName) end
 	return true
 end
 
@@ -708,7 +700,6 @@ function more_dash_trails(base, ...)
 			end
 		end
 	end
-	if more_dash_magick() and game.HeroHasTrait('SWuWaveBlinkBoon') then game.thread(more_dash_sprint_drain) end
 	if #actions == 0 and skipped then return end
 	if not skipped and #actions < 2 then return base(...) end
 
@@ -887,7 +878,7 @@ end
 
 
 function mod.SWuVolcanicMineStun(enemy)
-	if not more_dash_tweaked('SWuVolcanicBlinkBoon') then return end
+	if not more_dash_reworked('SWuVolcanicBlinkBoon') then return end
 	if not enemy or not enemy.ObjectId or enemy.IsDead or boon_ignores(enemy) then return end
 
 	local hero = game.CurrentRun and game.CurrentRun.Hero
@@ -944,9 +935,8 @@ once('MoreDashBoonsProjectiles', function()
 		seen[args] = true
 
 		local tuning = mod.tuning.MoreDashBoons
-		if args.Name == tuning.SwornProjectile and more_dash_tweaked('SWuSwornBlinkBoon') then return nil end
-		if args.Name == tuning.SwornProjectile and more_dash_holds('SWuSwornBlinkBoon') and not more_dash_pay('SWuSwornBlinkBoon') then return nil end
-		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId and more_dash_tweak('SWuThunderBlinkBoon') then
+		if args.Name == tuning.SwornProjectile and more_dash_reworked('SWuSwornBlinkBoon') then return nil end
+		if args.Name == tuning.ThunderSpark and args.FireFromId and not args.DestinationId and more_dash_rework() then
 			more_dash_aim_spark(args, tuning)
 		end
 
@@ -954,7 +944,7 @@ once('MoreDashBoonsProjectiles', function()
 			args.Name = tuning.FlameBlinkFire
 		end
 
-		if args.Name == tuning.VolcanicMine and more_dash_tweaked('SWuVolcanicBlinkBoon') then
+		if args.Name == tuning.VolcanicMine and more_dash_reworked('SWuVolcanicBlinkBoon') then
 			return more_dash_mine_blast(args, tuning)
 		end
 		return base(args)
@@ -985,7 +975,7 @@ end
 
 
 function mod.SWuWaveBlink(args)
-	if not more_dash_tweak('SWuWaveBlinkBoon') then
+	if not more_dash_rework() then
 		return game.CallFunctionName(MORE_DASH_GUID .. '.StartPoseidonBlink', args)
 	end
 
@@ -997,11 +987,12 @@ function mod.SWuWaveBlink(args)
 	state.SWuWaveBlinkActive = true
 
 	local grace = game._worldTime + tuning.WaveGrace
-	while game.MapState == state and more_dash_tweak('SWuWaveBlinkBoon') do
+	local meter = more_dash_sprint_meter('SWuWaveBlinkBoon')
+	while game.MapState == state and more_dash_rework() do
 		game.wait(tuning.WaveInterval, game.RoomThreadName)
 		local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
 		if not sprinting and game._worldTime > grace then break end
-		if more_dash_sprint_broke() then break end
+		if not more_dash_sprint_pay(meter) then break end
 		more_dash_wave(args, tuning)
 	end
 	state.SWuWaveBlinkActive = nil
@@ -1010,7 +1001,7 @@ end
 
 function mod.SWuSwornBlink(args)
 	local zerp = MORE_DASH_GUID .. '.StartHeraBlink'
-	if not more_dash_tweak('SWuSwornBlinkBoon') then
+	if not more_dash_rework() then
 		return game.CallFunctionName(zerp, args)
 	end
 	game.thread(game.CallFunctionName, zerp, args)
@@ -1024,13 +1015,12 @@ function mod.SWuSwornBlink(args)
 	local tuning = mod.tuning.MoreDashBoons
 	local last = game.GetLocation({ Id = hero.ObjectId })
 	local delay = tuning.SwornFirstDelay
-	local fired = 0
 
-	while game.MapState == state and state.SWuSwornRun == run and fired < tuning.SwornMaxRifts do
+	while game.MapState == state and state.SWuSwornRun == run do
 		game.wait(delay, 'BlinkTrailPresentation')
 		delay = tuning.SwornInterval
 		if not (game.SessionMapState and game.SessionMapState.SprintActive) then break end
-		if not more_dash_tweaked('SWuSwornBlinkBoon') then break end
+		if not more_dash_reworked('SWuSwornBlinkBoon') then break end
 
 		local here = game.GetLocation({ Id = hero.ObjectId })
 		if type(here) == 'table' and here.X and type(last) == 'table' and last.X then
@@ -1038,11 +1028,305 @@ function mod.SWuSwornBlink(args)
 			if dx * dx + dy * dy > tuning.SwornMinMove * tuning.SwornMinMove then
 				if not more_dash_pay('SWuSwornBlinkBoon') then break end
 				more_dash_sworn(args, tuning, last, here)
-				fired = fired + 1
 			end
 		end
 		last = here
 	end
+end
+
+
+local function more_dash_zerp(...)
+	local zerp = game[MORE_DASH_GUID]
+	if type(zerp) ~= 'table' then return nil end
+	for _, name in ipairs({ ... }) do
+		if type(zerp[name]) ~= 'function' then return nil end
+	end
+	return zerp
+end
+
+
+local function more_dash_spot(at)
+	return game.SpawnObstacle({ Name = 'BlankObstacle', DestinationId = at or game.CurrentRun.Hero.ObjectId, Group = 'Standing' })
+end
+
+
+local function more_dash_blink_value(property)
+	local value = game.GetWeaponDataValue({ Id = game.CurrentRun.Hero.ObjectId, WeaponName = 'WeaponBlink', Property = property })
+	return type(value) == 'number' and value or 0
+end
+
+
+local function more_dash_window()
+	return more_dash_blink_value('ClipRegenInterval') + more_dash_blink_value('BlinkDuration') - 0.1
+end
+
+
+local function more_dash_clear_trails(fade)
+	if game.IsEmpty(game.MapState.BlinkDropTrail) then return end
+	for id in pairs(game.MapState.BlinkDropTrail) do
+		fade(id)
+	end
+	game.MapState.BlinkDropTrail = {}
+end
+
+
+local function more_dash_holding(startTime, window, meter)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or hero.IsDead then return false end
+	local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
+	if not sprinting and game._worldTime - startTime >= window then return false end
+	return more_dash_sprint_pay(meter)
+end
+
+
+local function more_dash_trail_out(ids, delay)
+	local last = table.remove(ids)
+	if last then game.thread(game.DestroyOnDelay, { last }, delay) end
+	if #ids == 0 then return end
+	local interval, skip = 0.16 / #ids, 1
+	if interval < 0.06 then
+		skip = math.ceil(0.06 / interval)
+		interval = interval * skip
+	end
+	while #ids > 0 do
+		for _ = 1, skip do
+			local id = table.remove(ids, 1)
+			if id then game.thread(game.DestroyOnDelay, { id }, delay) end
+		end
+		game.wait(interval, 'BlinkTrailPresentation')
+	end
+end
+
+
+local MORE_DASH_HOLD_TRAIL = 12
+
+
+function mod.SWuThunderBlink(args)
+	local zerp = more_dash_zerp('ProjectileWithDelay', 'AnimationWithDelay')
+	if not more_dash_rework() or not zerp then
+		return game.CallFunctionName(MORE_DASH_GUID .. '.StartZeusBlink', args)
+	end
+
+	local hero = game.CurrentRun.Hero
+	more_dash_clear_trails(function(id)
+		game.SetAnimation({ Name = 'ProjectileLightningBallEnd', DestinationId = id, DataProperties = { Duration = 0.2 } })
+		game.thread(game.DestroyOnDelay, { id }, 0.1)
+	end)
+
+	local initialId = more_dash_spot()
+	local prevProj = more_dash_spot()
+	local blinkIds = { initialId }
+	local window, startTime = more_dash_window(), game._worldTime
+	local meter = more_dash_sprint_meter('SWuThunderBlinkBoon')
+	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
+	game.MapState.BlinkDropTrail[initialId] = blinkIds
+
+	local dry, skippedLast = false, false
+	while game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] do
+		game.wait(0.16, 'BlinkTrailPresentation')
+		if not more_dash_holding(startTime, window, meter) then
+			dry = game.CurrentRun.Hero.IsDead == true or (game.SessionMapState and game.SessionMapState.SprintActive) == true
+			break
+		end
+		local distance = game.GetDistance({ Id = blinkIds[#blinkIds], DestinationId = hero.ObjectId })
+		if distance > 0 then
+			local targetId = more_dash_spot()
+			local targetProjId = more_dash_spot()
+			table.insert(blinkIds, targetId)
+			local segment = { Animation = 'BlinkGhostTrail_ZeusFx', DestinationId = blinkIds[#blinkIds], Id = blinkIds[#blinkIds - 1], Stretch = true, UseZLocation = false }
+			game.CreateAnimationsBetween(segment)
+			game.thread(zerp.AnimationWithDelay, game.ShallowCopyTable(segment), 0.7)
+			if distance > 100 or skippedLast then
+				game.SetAnimation({ Name = 'BlinkLightningBall', DestinationId = prevProj })
+				game.thread(zerp.ProjectileWithDelay, {
+					Name = args.ProjectileName,
+					Id = hero.ObjectId,
+					FireFromId = prevProj,
+					DamageMultiplier = args.DamageMultiplier,
+					FizzleOldestProjectileCount = 7,
+				}, 1)
+				skippedLast = false
+			else
+				skippedLast = true
+			end
+			game.thread(game.DestroyOnDelay, { prevProj }, 1.1)
+			prevProj = targetProjId
+			if #blinkIds > MORE_DASH_HOLD_TRAIL then
+				game.thread(game.DestroyOnDelay, { table.remove(blinkIds, 1) }, 1)
+			end
+		end
+	end
+
+	if dry then
+		game.Destroy({ Id = prevProj })
+	else
+		game.wait(0.13, 'BlinkTrailPresentation')
+		game.SetAnimation({ Name = 'BlinkLightningBall', DestinationId = prevProj })
+		game.thread(zerp.ProjectileWithDelay, {
+			Name = args.ProjectileName,
+			Id = hero.ObjectId,
+			FireFromId = prevProj,
+			DamageMultiplier = args.DamageMultiplier,
+			FizzleOldestProjectileCount = 7,
+		}, 1)
+		game.thread(game.DestroyOnDelay, { prevProj }, 1.1)
+	end
+	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[initialId] = nil end
+	more_dash_trail_out(blinkIds, 1)
+end
+
+
+function mod.SWuFlameBlink(args)
+	local zerp = more_dash_zerp('PoseidonProjectileWithDelay')
+	if not more_dash_rework() or not zerp then
+		return game.CallFunctionName(MORE_DASH_GUID .. '.StartHestiaBlink', args)
+	end
+
+	local hero = game.CurrentRun.Hero
+	more_dash_clear_trails(function(id)
+		game.SetAlpha({ Id = id, Fraction = 0, Duration = 0.15 })
+		game.thread(game.DestroyOnDelay, { id }, 0.15)
+	end)
+
+	local function fireball(at)
+		game.SetAnimation({ Name = 'HestiaBlinkBallIn', DestinationId = at })
+		game.thread(zerp.PoseidonProjectileWithDelay, {
+			Name = args.ProjectileName,
+			Id = hero.ObjectId,
+			Angle = math.random(360),
+			DamageMultiplier = args.DamageMultiplier,
+			FireFromId = at,
+		}, 0.4)
+	end
+
+	local initialId = more_dash_spot()
+	game.thread(game.DestroyOnDelay, { initialId }, 2)
+	local blinkIds = { initialId }
+	local window, startTime = more_dash_window(), game._worldTime
+	local meter = more_dash_sprint_meter('SWuFlameBlinkBoon')
+	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
+	game.MapState.BlinkDropTrail[initialId] = blinkIds
+
+	local dry, skippedLast = false, false
+	while game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[initialId] do
+		game.wait(0.25, 'BlinkTrailPresentation')
+		if not more_dash_holding(startTime, window, meter) then
+			dry = game.CurrentRun.Hero.IsDead == true or (game.SessionMapState and game.SessionMapState.SprintActive) == true
+			break
+		end
+		local distance = game.GetDistance({ Id = blinkIds[#blinkIds], DestinationId = hero.ObjectId })
+		if distance > 0 then
+			local targetId = more_dash_spot()
+			game.thread(game.DestroyOnDelay, { targetId }, 2)
+			table.insert(blinkIds, targetId)
+			game.CreateAnimationsBetween({
+				Animation = 'BlinkGhostTrail_HestiaFx', DestinationId = blinkIds[#blinkIds], Id = blinkIds[#blinkIds - 1],
+				Stretch = true, UseZLocation = false,
+			})
+			if distance > 140 or distance > 40 and skippedLast then
+				fireball(blinkIds[#blinkIds - 1])
+				skippedLast = false
+			else
+				skippedLast = true
+			end
+			if #blinkIds > MORE_DASH_HOLD_TRAIL then table.remove(blinkIds, 1) end
+		end
+	end
+
+	if not dry then
+		game.wait(0.25, 'BlinkTrailPresentation')
+		local finalId = more_dash_spot()
+		game.thread(game.DestroyOnDelay, { finalId }, 2)
+		fireball(finalId)
+	end
+	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[initialId] = nil end
+end
+
+
+local function more_dash_ends(ghosts, place)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or hero.IsDead then return end
+	more_dash_clear_trails(function(id)
+		game.thread(game.DestroyOnDelay, { id }, 0.1)
+	end)
+
+	local startId = more_dash_spot()
+	local trail = { startId }
+	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
+	game.MapState.BlinkDropTrail[startId] = trail
+	place(startId)
+
+	game.wait(more_dash_blink_value('BlinkDuration') + more_dash_blink_value('ChargeTime'), 'BlinkTrailPresentation')
+	local live = game.MapState.BlinkDropTrail and game.MapState.BlinkDropTrail[startId]
+	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[startId] = nil end
+	if not live or hero.IsDead then
+		game.thread(game.DestroyOnDelay, { startId }, 0.1)
+		return
+	end
+
+	local endId = more_dash_spot()
+	for _, name in ipairs(ghosts) do
+		game.CreateAnimationsBetween({ Animation = name, DestinationId = endId, Id = startId, Stretch = true, UseZLocation = false })
+	end
+	place(endId, startId)
+	game.thread(game.DestroyOnDelay, { startId, endId }, 1)
+end
+
+
+function mod.SWuFlutterTrail(args)
+	local zerp = more_dash_zerp('CreateAphroditeProjectile')
+	if not more_dash_rework() or not zerp then
+		return game.CallFunctionName(MORE_DASH_GUID .. '.StartAphroditeBlink', args)
+	end
+
+	more_dash_ends({ 'BlinkGhostTrail_AphroditeFx', 'BlinkGhostTrail_AphroditeFxC', 'BlinkGhostTrail_AphroditeFxC_Back' }, function(anchor, from)
+		if from and game.GetDistance({ Id = from, DestinationId = anchor }) <= 100 then return end
+		local target = more_dash_spot(anchor)
+		local origin = more_dash_spot(anchor)
+		game.SetAnimation({ Name = 'BlinkTrailAphroditeTarget', DestinationId = target })
+		game.thread(game.DestroyOnDelay, { target }, 1.35)
+		game.thread(zerp.CreateAphroditeProjectile, origin, args, target)
+	end)
+end
+
+
+function mod.SWuCrystalTrail(args)
+	local zerp = more_dash_zerp('DemeterProjectileWithDelay')
+	if not more_dash_rework() or not zerp then
+		return game.CallFunctionName(MORE_DASH_GUID .. '.StartDemeterBlink', args)
+	end
+
+	local hero = game.CurrentRun.Hero
+	more_dash_ends({}, function(anchor)
+		local turret = more_dash_spot(anchor)
+		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = turret })
+		game.thread(game.DestroyOnDelay, { turret }, 3.4)
+		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = turret, DataProperties = { CollideWithUnits = false } })
+		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
+		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
+		game.thread(zerp.DemeterProjectileWithDelay, {
+			Name = args.ProjectileName,
+			Id = hero.ObjectId,
+			DestinationId = unitId,
+			DamageMultiplier = args.DamageMultiplier,
+			FizzleOldestProjectileCount = 6,
+		}, 0.4, turret)
+	end)
+end
+
+
+function mod.SWuVolcanicTrail(args)
+	local zerp = more_dash_zerp('CreateMine')
+	if not more_dash_rework() or not zerp then
+		return game.CallFunctionName(MORE_DASH_GUID .. '.StartHephBlink', args)
+	end
+
+	local key = MORE_DASH_GUID .. 'HephMineUnitList'
+	more_dash_ends({ 'BlinkGhostTrail_HephFx', 'BlinkGhostTrailSpark_HephFx' }, function(anchor)
+		game.MapState[key] = game.MapState[key] or {}
+		if game.GetClosest({ Id = anchor, DestinationIds = game.MapState[key], Distance = 160, ScaleY = 0.5 }) ~= 0 then return end
+		game.thread(zerp.CreateMine, 0.2, more_dash_spot(anchor), args)
+	end)
 end
 
 
@@ -1072,7 +1356,7 @@ end
 
 function mod.SWuBlindingBlink(enemy, functionArgs, triggerArgs)
 	local mdb = MORE_DASH_GUID .. '.CheckSuperBlindApply'
-	if not more_dash_tweak('SWuBlindingBlinkBoon') then
+	if not more_dash_rework() then
 		return game.CallFunctionName(mdb, enemy, functionArgs, triggerArgs)
 	end
 	if not enemy or not enemy.ObjectId or enemy.IsDead then return end
@@ -1100,7 +1384,7 @@ end
 
 function more_dash_flutter_held()
 	local hero = game.CurrentRun and game.CurrentRun.Hero
-	if not hero or not more_dash_tweak('SWuFlutterBlinkBoon') then return end
+	if not hero or not more_dash_rework() then return end
 	local names ={ SWuFlutterBlinkBoon = true, [MORE_DASH_GUID .. '-AphroditeBlinkTrailBoon'] = true }
 	for _, trait in ipairs(hero.Traits or {}) do
 		if names[trait.Name] and not trait.OnEnemyDamagedAction then
@@ -1111,7 +1395,7 @@ end
 
 
 function mod.SWuFlutterBlink(enemy)
-	if not more_dash_tweak('SWuFlutterBlinkBoon') or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	if not more_dash_rework() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
 	if is_allied_summon(enemy) then return end
 	if not rolls(mod.tuning.MoreDashBoons.FlutterCharmChance) then return end
 	game.thread(obsession_try_charm, enemy)
@@ -1119,6 +1403,6 @@ end
 
 
 function mod.SWuCrystalBlink(enemy, functionArgs, triggerArgs)
-	if not more_dash_tweak('SWuCrystalBlinkBoon') or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	if not more_dash_rework() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
 	return game.ApplyRoot(enemy, functionArgs, triggerArgs)
 end
