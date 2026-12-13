@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+### Changed
+
+- Shocking Loss: now needs Heaven Strike or Heaven Flourish, Storm Ring or Thunder Rush, and a Zeus support boon.
+
 ## [1.7.1] - 2026-12-13
 
 ### Changed

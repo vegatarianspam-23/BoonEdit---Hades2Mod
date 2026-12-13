@@ -142,6 +142,10 @@ BOON_EDIT_ROLES = {
 		Add = { Infusion('Hestia') },
 	},
 	{
+		Name = 'SWuHestiaScorchTraits',
+		Base = { 'OmegaZeroBurnBoon', 'BurnArmorBoon', 'BurnStackBoon' },
+	},
+	{
 		Name = 'SWuPoseidonSupportTraits',
 		Base = { 'DoubleRewardBoon', 'RoomRewardBonusBoon' },
 		Add = { Infusion('Poseidon') },
@@ -174,6 +178,11 @@ BOON_EDIT_ROLES = {
 		Name = 'SWuOceanSwellTraits',
 		Base = { 'OmegaPoseidonProjectileBoon', Blink('Poseidon') },
 		Add = { If('SWuWaveBlinkBoon', MoreDash) },
+	},
+	{
+		Name = 'SWuZeusCastSprintTraits',
+		Base = { 'ZeusCastBoon', 'ZeusSprintBoon', Blink('Zeus') },
+		Add = { If('SWuThunderBlinkBoon', MoreDash) },
 	},
 	{
 		Name = 'SWuZeusChainTraits',
@@ -316,6 +325,11 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'ApolloSecondStageCastBoon', When = { 'GloriousDisaster' }, Set = { OneFromEachSet = {
 		{ 'ApolloExCastBoon' },
 		{ 'ZeusWeaponBoon', 'ZeusSpecialBoon', 'ZeusCastBoon', 'ZeusSprintBoon', 'ZeusManaBoon' },
+	} } },
+	{ Trait = 'SpawnKillBoon', When = { 'ShockingLoss' }, Set = { OneFromEachSet = {
+		Group('ZeusEchoTraits'),
+		Group('SWuZeusCastSprintTraits'),
+		Group('SWuZeusSupportTraits'),
 	} } },
 	{ Trait = 'EchoBurnBoon', When = { 'ThermalDynamics' }, Set = { OneFromEachSet = {
 		Group('ZeusCoreTraits'),
@@ -771,6 +785,27 @@ local function apply_hermes_legendaries(names)
 end
 
 
+local function wrath_requirement(sets)
+	local out = {}
+	for i, set in ipairs(sets) do
+		out[i] = type(set) == 'string' and Group(set) or set
+	end
+	return boon_edit_resolve({ OneFromEachSet = out })
+end
+
+
+local function apply_wrath_requirements(names)
+	if not boon_edit_wrath_requirements_on() then return end
+	for name, sets in pairs(mod.tuning.WrathOfOlympus.Offers or {}) do
+		local traitName = WRATH_OF_OLYMPUS_GUID .. '-' .. name
+		if type(sets) == 'table' and game.TraitData[traitName] then
+			remember(traitName, names)
+			game.TraitRequirements[traitName] = wrath_requirement(sets)
+		end
+	end
+end
+
+
 function boon_edit_sync_groups()
 	restore()
 	rebuild_roles()
@@ -798,4 +833,5 @@ function boon_edit_sync_groups()
 	apply_rules(names)
 	apply_broad_rules(names)
 	apply_hermes_legendaries(names)
+	apply_wrath_requirements(names)
 end

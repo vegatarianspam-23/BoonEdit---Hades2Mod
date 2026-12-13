@@ -3,6 +3,7 @@
 
 
 HERMES_DUOS_GUID = 'Wistiti-HermesDuos'
+WRATH_OF_OLYMPUS_GUID = 'Wistiti-WrathOfOlympus'
 
 BOON_EDIT_HERMES_DUO_REPLACEMENTS = {
 	DistressCall = {
@@ -25,6 +26,13 @@ BOON_EDIT_HERMES_DUO_REPLACEMENTS = {
 
 function boon_edit_hermes_duos_on()
 	return boon_edit_mod_on('HermesDuos', HERMES_DUOS_GUID)
+end
+
+
+function boon_edit_wrath_requirements_on()
+	local tuning = mod.tuning.WrathOfOlympus
+	return boon_edit_mod_on('WrathOfOlympus', WRATH_OF_OLYMPUS_GUID)
+		and type(tuning) == 'table' and tuning.Requirements == true
 end
 
 

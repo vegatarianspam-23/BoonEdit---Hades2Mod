@@ -1193,7 +1193,13 @@ mod.tuning.MoreDashBoons = {
 	VolcanicBlastBase = 'HephSprintBlast',
 	VolcanicStun = { EffectName = 'OnHitStun', Duration = 0.2 },
 
-	DashMagickCost = { PerDash = 5, SprintPerSecond = 10, Interval = 0.25 },
+	DashMagickCost = {
+		PerDash = { FlameBlink = 5, FlutterBlink = 5, ThunderBlink = 5, CrystalBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
+		PerBlind = { BlindingBlink = 5 },
+		PerRift = { SwornBlink = 10 },
+		SprintPerSecond = { WaveBlink = 10 },
+		Interval = 0.25,
+	},
 
 	SavorSpeedCap = false,
 
@@ -1207,5 +1213,59 @@ mod.tuning.MoreDashBoons = {
 		BlindingBlink = false,
 		VolcanicBlink = false,
 		DashMagick = false,
+	},
+}
+
+mod.tuning.WrathOfOlympus = {
+	Requirements = false,
+
+	Offers = {
+		AphroWrathBoon = {
+			{ 'AphroditeWeaponBoon', 'AphroditeSpecialBoon' },
+			{ 'ManaBurstBoon' },
+			'SWuAphroditeSupportTraits',
+		},
+		ApolloWrathBoon = {
+			{ 'ApolloCastBoon', 'ApolloManaBoon' },
+			{ 'ApolloWeaponBoon', 'ApolloSpecialBoon' },
+			'SWuApolloSupportTraits',
+		},
+		AresWrathBoon = {
+			'AresRendTraits',
+			'AresBloodDropTraits',
+			'SWuAresSupportTraits',
+		},
+		DemeterWrathBoon = {
+			'DemeterRootTraits',
+			{ 'DemeterSprintBoon', 'CastNovaBoon' },
+			{ 'SlowExAttackBoon', 'CastAttachBoon', 'RootDurationBoon' },
+		},
+		HephWrathBoon = {
+			'HephaestusMassiveTraits',
+			'SWuHephaestusArmorTraits',
+			'SWuHephaestusSupportTraits',
+		},
+		HeraWrathBoon = {
+			{ 'HeraWeaponBoon', 'HeraSpecialBoon', 'OmegaHeraProjectileBoon' },
+			{ 'DamageSharePotencyBoon', 'LinkedDeathDamageBoon', 'SpawnCastDamageBoon' },
+		},
+		HermesWrathBoon = {
+			{ 'SprintShieldBoon', 'SorcerySpeedBoon', 'SlowProjectileBoon', 'MoneyMultiplierBoon', 'RestockBoon' },
+		},
+		HestiaWrathBoon = {
+			'HestiaBurnTraits',
+			'SWuHestiaScorchTraits',
+			'SWuHestiaSupportTraits',
+		},
+		PoseidonWrathBoon = {
+			{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
+			'SWuOceanSwellTraits',
+			'PoseidonKnockbackAmplifyTraits',
+		},
+		ZeusWrathBoon = {
+			'ZeusEchoTraits',
+			{ 'EchoExpirationBoon', 'DoubleBoltBoon', 'LightningDebuffGeneratorBoon' },
+			'SWuZeusChainTraits',
+		},
 	},
 }

@@ -1070,11 +1070,20 @@ if boon_edit_on('MoreDashBoons') then
 				Index = 2,
 				Suffix = '{!Icons.Mana}',
 			},
-			BoonEditDashMagickSprintStatDisplay = {
-				Name = 'Magick per Dash near Foes:',
+			BoonEditDashMagickBlindStatDisplay = {
+				Name = 'Magick per Blind:',
 				Index = 2,
-				Suffix = '{!Icons.Mana} {#Prev}{#ItalicFormat}(+' .. mod.tuning.MoreDashBoons.DashMagickCost.SprintPerSecond ..
-					'{!Icons.Mana} per Sec. while Sprinting)',
+				Suffix = '{!Icons.Mana}',
+			},
+			BoonEditDashMagickRiftStatDisplay = {
+				Name = 'Magick per Rift:',
+				Index = 2,
+				Suffix = '{!Icons.Mana}',
+			},
+			BoonEditDashMagickSprintStatDisplay = {
+				Name = 'Magick per Sec. while Sprinting:',
+				Index = 2,
+				Suffix = '{!Icons.Mana}',
 			},
 		},
 	})

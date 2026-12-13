@@ -104,6 +104,10 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Seismic Hammer**
   - Volcanic Strike, Volcanic Flourish
   - Hydraulic Might, Geyser Spout, High Surf
+- **Shocking Loss**
+  - Heaven Strike, Heaven Flourish
+  - Storm Ring, Thunder Rush (Thunder Blink with MoreDashBoons)
+  - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Slippery Slope** — Wave Strike, Wave Flourish or Breaker Rush.
 - **Smoldering Forge**
   - Flutter Strike, Flutter Flourish, Rapture Ring, Passion Rush, Glamour Gain
@@ -121,3 +125,4 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Warm Breeze**
   - Solar Ring, Blinding Rush, Light Smite, Dazzling Display, Prominence Flare
   - Hot Pot, Flash Fry, Volcanic Crown
+  
