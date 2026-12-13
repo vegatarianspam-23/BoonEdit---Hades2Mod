@@ -1048,7 +1048,7 @@ if boon_edit_on('MoreDashBoons') then
 				'Creates crystal beams along your dash and sprint trail that inflict {$Keywords.Root}.',
 				'Creates crystal beams along your dash trail.'),
 			SWuSwornBlinkBoon = blink('Sworn Blink',
-				'Creates a rift in the shape of your dash trail, which erupts after a short delay.',
+				'Creates a rift in the shape of your dash trail, which erupts after a short delay and inflicts {$Keywords.Link}.',
 				'Creates a rift in the shape of your dash trail.'),
 			SWuBloodyBlinkBoon = blink('Bloody Blink',
 				'Creates multiple {$Keywords.BladeRift} from your dash trail which spill {!Icons.BloodDropIcon} on hit.'),

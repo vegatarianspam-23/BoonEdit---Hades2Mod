@@ -126,6 +126,14 @@ local MORE_DASH_OVERRIDES = {
 		for i, value in pairs(damage.AbsoluteStackValues or {}) do
 			damage.AbsoluteStackValues[i] = value * tuning.SwornPower
 		end
+		local projectiles = { tuning.SwornRift, tuning.SwornProjectile }
+		trait.OnEnemyDamagedAction = {
+			ValidProjectiles = projectiles,
+			ValidProjectilesLookup = game.ToLookup(projectiles),
+			FunctionName = _PLUGIN.guid .. '.SWuSwornHitch',
+			Args = {},
+		}
+		trait.ExtractValues = with_keyword_extracts(trait.ExtractValues, 'Link')
 	end,
 
 	SWuBlindingBlinkBoon = function(trait)
@@ -1329,10 +1337,11 @@ function mod.SWuCrystalTrail(args)
 			Id = hero.ObjectId,
 			DestinationId = unitId,
 			DamageMultiplier = args.DamageMultiplier,
+			DataProperties = { TotalFuse = 3.5 },
 		})
 		game.MapState[turrets] = game.MapState[turrets] or {}
 		game.MapState[turrets][projId] = unitId
-		game.MapState[linkKey] = { Id = projId, Unit = unitId, Owner = initialId, At = atId, Time = game._worldTime }
+		game.MapState[linkKey] = { Id = projId, Unit = unitId, Owner = initialId, At = atId }
 	end
 	local function linked()
 		local link = game.MapState[linkKey]
@@ -1411,8 +1420,6 @@ function mod.SWuCrystalTrail(args)
 		else
 			skippedLast = true
 		end
-		local current = linked()
-		if current and alive[current.At] and game._worldTime - current.Time > 2.5 then link(current.At) end
 	end
 
 	local lastId = blinkIds[#blinkIds]
@@ -1515,6 +1522,13 @@ function mod.SWuFlutterBlink(enemy)
 	if is_allied_summon(enemy) then return end
 	if not rolls(mod.tuning.MoreDashBoons.FlutterCharmChance) then return end
 	game.thread(obsession_try_charm, enemy)
+end
+
+
+---@diagnostic disable-next-line: unused-local
+function mod.SWuSwornHitch(victim, args, triggerArgs)
+	if not more_dash_rework() or not victim or not args.VictimWillBeAlive then return end
+	apply_hitch(victim)
 end
 
 

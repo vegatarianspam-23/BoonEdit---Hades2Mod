@@ -218,6 +218,7 @@ BOON_EDIT_ROLES = {
 		Add = {
 			If('OmegaHeraProjectileBoon', { 'FineLine' }),
 			If('SpawnCastDamageBoon', { 'RousingReception' }),
+			If('SWuSwornBlinkBoon', MoreDashRework),
 		},
 	},
 	{
