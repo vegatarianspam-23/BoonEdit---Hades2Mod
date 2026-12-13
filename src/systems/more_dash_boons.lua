@@ -1328,6 +1328,33 @@ function mod.SWuCrystalTrail(args)
 		anchorId = fromId
 	end
 
+	local turrets = MORE_DASH_GUID .. 'DemeterTurretMap'
+	local tetherId, tetherCount = nil, 0
+	local function tether(atId)
+		tetherCount = tetherCount + 1
+		local mine = tetherCount
+		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = atId })
+		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = atId, DataProperties = { CollideWithUnits = false } })
+		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
+		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
+		game.thread(function()
+			game.wait(0.4)
+			if mine ~= tetherCount or hero.IsDead then
+				game.Destroy({ Id = unitId })
+				return
+			end
+			if tetherId then game.ExpireProjectiles({ ProjectileIds = { tetherId } }) end
+			tetherId = game.CreateProjectileFromUnit({
+				Name = args.ProjectileName,
+				Id = hero.ObjectId,
+				DestinationId = unitId,
+				DamageMultiplier = args.DamageMultiplier,
+			})
+			game.MapState[turrets] = game.MapState[turrets] or {}
+			game.MapState[turrets][tetherId] = unitId
+		end)
+	end
+
 	local skippedLast = false
 	local function trailing()
 		if hero.IsDead then return false end
@@ -1344,7 +1371,10 @@ function mod.SWuCrystalTrail(args)
 			if prevId ~= anchorId then
 				game.thread(game.DestroyOnDelay, { prevId }, 3.4)
 			end
-			if crystal() then beam(targetId) end
+			if crystal() then
+				beam(targetId)
+				tether(targetId)
+			end
 			skippedLast = false
 		else
 			skippedLast = true
@@ -1355,16 +1385,7 @@ function mod.SWuCrystalTrail(args)
 	local lastId = blinkIds[#blinkIds]
 	if more_dash_pay('SWuCrystalBlinkBoon') then
 		if anchorId ~= lastId then beam(lastId) end
-		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = lastId })
-		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = lastId, DataProperties = { CollideWithUnits = false } })
-		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
-		game.SetUnitProperty({ DestinationId = unitId, Property = 'CollideWithUnits', Value = false })
-		game.thread(zerp.DemeterProjectileWithDelay, {
-			Name = args.ProjectileName,
-			Id = hero.ObjectId,
-			DestinationId = unitId,
-			DamageMultiplier = args.DamageMultiplier,
-		}, 0.4, lastId)
+		tether(lastId)
 	end
 	game.thread(game.DestroyOnDelay, { lastId }, 3.4)
 	if anchorId ~= lastId then game.thread(game.DestroyOnDelay, { anchorId }, 3.4) end
