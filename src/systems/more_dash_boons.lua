@@ -1311,6 +1311,23 @@ function mod.SWuCrystalTrail(args)
 	game.MapState.BlinkDropTrail = game.MapState.BlinkDropTrail or {}
 	game.MapState.BlinkDropTrail[initialId] = blinkIds
 
+	local anchorId = initialId
+	local function beam(fromId)
+		local angle = game.GetAngleBetween({ DestinationId = fromId, Id = anchorId })
+		local range = game.GetDistance({ Id = anchorId, DestinationId = fromId })
+		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = anchorId })
+		game.thread(zerp.DemeterProjectileWithDelay, {
+			Name = args.ProjectileName,
+			Id = hero.ObjectId,
+			Angle = (180 + angle) % 360,
+			DamageMultiplier = args.DamageMultiplier,
+			FireFromId = fromId,
+			DataProperties = { Range = range, MaxAdjustRate = 0, AttachToOwner = false },
+		}, 0.4, anchorId)
+		game.thread(game.DestroyOnDelay, { anchorId }, 3.4)
+		anchorId = fromId
+	end
+
 	local skippedLast = false
 	local function trailing()
 		if hero.IsDead then return false end
@@ -1322,21 +1339,12 @@ function mod.SWuCrystalTrail(args)
 		local distance = game.GetDistance({ Id = blinkIds[#blinkIds], DestinationId = hero.ObjectId })
 		if distance > 140 or distance > 40 and skippedLast then
 			local targetId = more_dash_spot()
-			local angle = game.GetAngleBetween({ DestinationId = targetId, Id = blinkIds[#blinkIds] })
+			local prevId = blinkIds[#blinkIds]
 			table.insert(blinkIds, targetId)
-			local turret = blinkIds[#blinkIds - 1]
-			if crystal() then
-				game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = turret })
-				game.thread(zerp.DemeterProjectileWithDelay, {
-					Name = args.ProjectileName,
-					Id = hero.ObjectId,
-					Angle = (180 + angle) % 360,
-					DamageMultiplier = args.DamageMultiplier,
-					FireFromId = targetId,
-					DataProperties = { Range = distance, MaxAdjustRate = 0, AttachToOwner = false },
-				}, 0.4, turret)
+			if prevId ~= anchorId then
+				game.thread(game.DestroyOnDelay, { prevId }, 3.4)
 			end
-			game.thread(game.DestroyOnDelay, { turret }, 3.4)
+			if crystal() then beam(targetId) end
 			skippedLast = false
 		else
 			skippedLast = true
@@ -1345,8 +1353,8 @@ function mod.SWuCrystalTrail(args)
 
 	game.wait(0.25, 'BlinkTrailPresentation')
 	local lastId = blinkIds[#blinkIds]
-	game.thread(game.DestroyOnDelay, { lastId }, 3.4)
 	if crystal() then
+		if anchorId ~= lastId then beam(lastId) end
 		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = lastId })
 		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = lastId, DataProperties = { CollideWithUnits = false } })
 		game.thread(game.DestroyOnDelay, { unitId }, 3.4)
@@ -1358,6 +1366,8 @@ function mod.SWuCrystalTrail(args)
 			DamageMultiplier = args.DamageMultiplier,
 		}, 0.4, lastId)
 	end
+	game.thread(game.DestroyOnDelay, { lastId }, 3.4)
+	if anchorId ~= lastId then game.thread(game.DestroyOnDelay, { anchorId }, 3.4) end
 
 	if game.MapState.BlinkDropTrail then game.MapState.BlinkDropTrail[initialId] = nil end
 end
