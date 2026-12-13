@@ -1353,7 +1353,7 @@ function mod.SWuCrystalTrail(args)
 
 	game.wait(0.25, 'BlinkTrailPresentation')
 	local lastId = blinkIds[#blinkIds]
-	if crystal() then
+	if more_dash_pay('SWuCrystalBlinkBoon') then
 		if anchorId ~= lastId then beam(lastId) end
 		game.SetAnimation({ Name = 'BlinkTrailDemeterTurret', DestinationId = lastId })
 		local unitId = game.SpawnUnit({ Name = 'DummyOlympusTarget', Group = 'Standing', DestinationId = lastId, DataProperties = { CollideWithUnits = false } })
