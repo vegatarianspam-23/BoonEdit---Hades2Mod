@@ -233,6 +233,7 @@ tuning_override_keys = {
 
 	{ 'MoreDashBoons.MaxHeld', 'Most dash boons held' },
 	{ 'MoreDashBoons.FamilyTradeMaxHeld', 'Most held with Family Trade' },
+	{ 'MoreDashBoons.SavorSpeedCap', "Keep zerp's Sanguinary Savor +200% Plasma speed cap (off = vanilla +100%)" },
 	{ 'MoreDashBoons.ThunderSeekRange', 'Thunder Blink reach to the nearest foe' },
 	{ 'MoreDashBoons.Tweaks.FlutterBlink', 'Flutter Blink arrows can Charm' },
 	{ 'MoreDashBoons.Tweaks.ThunderBlink', 'Thunder Blink aims at the nearest foe' },

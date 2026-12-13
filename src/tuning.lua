@@ -1195,6 +1195,8 @@ mod.tuning.MoreDashBoons = {
 
 	DashMagickCost = { PerDash = 5, SprintPerSecond = 10, Interval = 0.25 },
 
+	SavorSpeedCap = false,
+
 	Tweaks = {
 		All = false,
 		FlutterBlink = false,

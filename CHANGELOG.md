@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Ecstatic Obsession: instead of dealing more damage for each nearby ally, Charmed foes are now +30% likelier to take Critical damage from you. The old version is kept as an option: set `EcstaticObsession.Alt = true` in your tuning file.
 - Charmed foes can now be hit by your attacks, specials and casts, and take full damage from boon effects and curses instead of being skipped as allies. Turn off with `EcstaticObsession.CharmedHittable`.
 - Hermes Legendaries: with Hermes Duos support, dropped Elemental requirements for Paid Dues and Double Time (so that they will be offered less frequently).
+- Sanguinary Savor: with zerp-More_Dash_Boons installed, the Plasma speed cap stays at vanilla's +100% (zerp raises it to +200%), and its "Maximum Move & Strike Speed" line is hidden. Set `MoreDashBoons.SavorSpeedCap = true` to keep zerp's version.
+### Fixed
+- Sanguinary Savor: fixed a crash in the boon tray. Its Blade Damage stat line was removed.
+- Hearty Appetite: fixed a crash in the boon tray under the Vow of Scars. The Vow's healing notice line is no longer shown on it.
 
 
 ## [1.7.0] - 2026-12-08

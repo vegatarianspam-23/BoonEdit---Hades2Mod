@@ -343,6 +343,43 @@ local function more_dash_alias(wanted)
 end
 
 
+MORE_DASH_SAVOR = 'DoubleBloodDropBoon'
+MORE_DASH_SAVOR_STAT = 'AresIncreasesMoveStrikeSpeedDisplay'
+
+
+function more_dash_savor_cap_on()
+	return mod.tuning.MoreDashBoons.SavorSpeedCap == true
+end
+
+
+function more_dash_savor_stat()
+	local wanted = more_dash_savor_cap_on()
+	local savor = game.TraitData[MORE_DASH_SAVOR]
+	if savor then more_dash_list(savor.StatLines, MORE_DASH_SAVOR_STAT, wanted) end
+
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	for _, trait in ipairs(hero and hero.Traits or {}) do
+		if trait.Name == MORE_DASH_SAVOR then more_dash_list(trait.StatLines, MORE_DASH_SAVOR_STAT, wanted) end
+	end
+end
+
+
+once('MoreDashBoonsSavorSpeedCap', function()
+	modutil.mod.Path.Wrap('UpdateBloodDropSpeed', function(base, ...)
+		if not boon_edit_mod_present(MORE_DASH_GUID) or more_dash_savor_cap_on() then return base(...) end
+
+		local hasTrait = game.HeroHasTrait
+		game.HeroHasTrait = function(name, ...)
+			if name == MORE_DASH_SAVOR then return false end
+			return hasTrait(name, ...)
+		end
+		local ok, err = pcall(base, ...)
+		game.HeroHasTrait = hasTrait
+		if not ok then error(err, 0) end
+	end)
+end)
+
+
 function more_dash_sync()
 	if not boon_edit_mod_present(MORE_DASH_GUID) then return end
 
@@ -357,6 +394,7 @@ function more_dash_sync()
 		more_dash_strip(more_dash_source(copy), wanted and defined)
 	end
 	more_dash_alias(wanted)
+	more_dash_savor_stat()
 	more_dash_magick_held()
 	more_dash_flutter_held()
 	more_dash_glow_cleanup()
