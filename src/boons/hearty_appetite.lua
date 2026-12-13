@@ -29,7 +29,6 @@ once('HeartyAppetite', function()
 		StatLines = {
 			'HealthDamageStatDisplay',
 			'BoonEditHeartyAppetiteHealingStatDisplay',
-			'HealingReductionNotice',
 		},
 	}
 end)

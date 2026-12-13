@@ -232,9 +232,6 @@ if boon_edit_on('SanguinarySavor') then
 					'or collect {!Icons.BloodDropIcon}, create a falling blade over a nearby foe.',
 			},
 		},
-		StatLines = {
-			BoonEditSanguinaryBladeStatDisplay = { Name = 'Blade Damage:', Index = 2 },
-		},
 	})
 end
 
