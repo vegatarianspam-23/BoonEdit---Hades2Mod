@@ -210,6 +210,19 @@ function is_allied_summon(unit)
 	return game.Contains(game.MapState.SpellSummons or {}, unit)
 end
 
+
+function boon_edit_charmed(unit)
+	if not unit or unit.AlwaysTraitor or unit.BoonEditDistressAlly then return false end
+	if game.Contains(game.MapState.SpellSummons or {}, unit) then return false end
+	return unit.BoonEditCharmed == true or unit.BoonEditSoftCharmed == true
+end
+
+
+function is_spared_ally(unit)
+	return is_allied_summon(unit) and not boon_edit_charmed(unit)
+end
+
+
 function boon_ignores(unit)
 	return unit.SkipModifiers and not unit.TrainingTarget
 end
@@ -227,7 +240,7 @@ end
 
 function apply_hitch(unit)
 	if not unit or not unit.ObjectId then return end
-	if is_allied_summon(unit) then return end
+	if is_spared_ally(unit) then return end
 
 	game.ApplyDamageShare(unit, { EffectName = 'DamageShareEffect' }, {})
 end
@@ -1155,6 +1168,7 @@ import 'boons/secret_crush.lua'
 
 import 'boons/stabbing_rush.lua'
 import 'boons/profuse_bleeding.lua'
+import 'boons/sanguinary_savor.lua'
 import 'boons/meat_grinder.lua'
 import 'boons/sword_ring.lua'
 import 'boons/cutting_edge.lua'

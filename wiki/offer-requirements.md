@@ -72,6 +72,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Static Shock
   - Volcanic Strike, Volcanic Flourish, Anvil Ring, Smithy Rush, Tough Gain
 - **Midnight Oil** — any Hex.
+- **Molten Touch** — Furnace Blast, Anvil Ring or Smithy Rush.
 - **Nervous Wreck**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
   - Glamour Gain, Passion Rush, Rapture Ring
@@ -88,7 +89,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Sanguinary Savor**
   - Vicious Strike, Vicious Flourish
   - Grisly Gain, Visceral Impact, Meat Grinder, Profuse Bleeding
-  - Blood Spree, Grievous Blow, Mutual Destruction
+  - Sword Ring, Stabbing Rush, Cut Above
 - **Hot Spring**
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
   - Heat Rush, Volcanic Crown

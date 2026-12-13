@@ -65,7 +65,8 @@ function hermes_legendary_elements(traitName)
 	for _, element in ipairs(game.TraitData[traitName].Elements or {}) do
 		table.insert(elements, element)
 	end
-	local extra = boon_edit_hermes_duos_on() and HERMES_LEGENDARY_EXTRA_ELEMENTS[traitName] or {}
+	local widen = boon_edit_hermes_duos_on() and mod.tuning.HermesLegendaries.HermesDuosElements
+	local extra = widen and HERMES_LEGENDARY_EXTRA_ELEMENTS[traitName] or {}
 	for _, element in ipairs(extra) do
 		if not game.Contains(elements, element) then table.insert(elements, element) end
 	end

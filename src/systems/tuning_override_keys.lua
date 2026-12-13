@@ -10,11 +10,13 @@ tuning_override_keys = {
 	{ 'CarnalPleasure.MaxVisualSize', 'Most extra Heartthrob orb size (0.5 = 50%)' },
 	{ 'CarnalPleasure.PickupHeartthrobChance', 'Heartthrob chance on Plasma pickup' },
 
+	{ 'EcstaticObsession.Alt', 'Use the old version: bonus damage per nearby ally instead of Critical chance' },
 	{ 'EcstaticObsession.CharmChance', 'Charm chance' },
 	{ 'EcstaticObsession.CharmDuration', 'Charm seconds' },
 	{ 'EcstaticObsession.MaxCharmed', 'Most foes Charmed at once' },
-	{ 'EcstaticObsession.DamagePerFriendly', 'Bonus per Charmed foe' },
-	{ 'EcstaticObsession.MaxDamageBonus', 'Cap on that bonus' },
+	{ 'EcstaticObsession.CritBonus', 'Extra Critical chance against Charmed foes' },
+	{ 'EcstaticObsession.DamagePerFriendly', 'Alt: Bonus per nearby ally' },
+	{ 'EcstaticObsession.MaxDamageBonus', 'Alt: Cap on that bonus' },
 	{ 'EcstaticObsession.SpareBosses', 'Guardians are never Charmed' },
 
 	{ 'SmolderingForge.HeartthrobChance', 'Heartthrob chance' },
@@ -34,6 +36,9 @@ tuning_override_keys = {
 
 	{ 'ProfuseBleeding.SpillChance', 'Plasma chance on wounded foes' },
 	{ 'ProfuseBleeding.FreshRendMultiplier', 'Chance multiplier on fresh Rend' },
+
+	{ 'SanguinarySavor.BladeMultiplier', 'Falling blade damage multiplier' },
+	{ 'SanguinarySavor.BladeRange', 'Falling blade foe search range' },
 
 	{ 'BloodSpree.KillHealChance', 'Heal chance on kill' },
 
@@ -72,6 +77,7 @@ tuning_override_keys = {
 	{ 'ToughGain.HeinousAffront', 'Also counts Heinous Affront' },
 
 	{ 'MoltenTouch.GlowBonus', 'Glow bonus by rarity' },
+	{ 'MoltenTouch.GlowArmorStrip', 'Share of Armor removed when striking a foe with Glow (1 = all)' },
 
 	{ 'CryoPounder.FrozenStrikeMultiplier', 'Damage multiplier for Glow blasts on Frozen foes' },
 	{ 'CryoPounder.ShatterDamage', 'Icy shatter damage' },
@@ -200,6 +206,7 @@ tuning_override_keys = {
 	{ 'HermesLegendaries.HermesDuosLegendaryChance', 'Same, with Hermes Duos on' },
 	{ 'HermesLegendaries.KeepsakeOfferChance', 'Offered-first chance with Metallic Droplet' },
 	{ 'HermesLegendaries.GuaranteeElementCount', 'Boons of an Element that guarantee its Legendary' },
+	{ 'HermesLegendaries.HermesDuosElements', 'Hermes Duos: Water counts for Paid Dues, Air for Double Time' },
 
 	{ 'CherishedHeirloom.ExtraKeepsake', 'Choose a second keepsake on pickup' },
 
@@ -232,4 +239,7 @@ tuning_override_keys = {
 	{ 'MoreDashBoons.Tweaks.WaveBlink', 'Wave Blink sends waves ahead while you dash and sprint' },
 	{ 'MoreDashBoons.Tweaks.BlindingBlink', 'Blinding Blink also inflicts Mark' },
 	{ 'MoreDashBoons.Tweaks.VolcanicBlink', 'Volcanic Blink mines go off in a large stunning blast' },
+	{ 'MoreDashBoons.Tweaks.DashMagick', 'Dash boons cost Magick per dash near foes instead of priming it' },
+	{ 'MoreDashBoons.DashMagickCost.PerDash', 'Magick per dash near foes' },
+	{ 'MoreDashBoons.DashMagickCost.SprintPerSecond', 'Magick per second while Wave or Sworn Blink keeps firing through a Sprint' },
 }

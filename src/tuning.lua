@@ -97,12 +97,15 @@ mod.tuning.CuttingEdge = {
 }
 
 mod.tuning.EcstaticObsession = {
+	Alt = false,
+
 	CharmChance = 0.20,
 	CharmDuration = 5,
 	InterruptCooldown = 5,
 
 	CharmedDamageMultiplier = 5,
 	CharmedFriendlyFireMultiplier = 0,
+	CharmedHittable = true,
 
 	GuardianCharmDuration = 2.5,
 	GuardianCharmCooldown = 5,
@@ -115,8 +118,10 @@ mod.tuning.EcstaticObsession = {
 	BossCharmFlashSpeed = 0.8,
 	BossCharmFlashStrength = 0.6,
 
+	CritBonus = 0.20,
+
 	DamagePerFriendly = 0.10,
-	MaxDamageBonus = 0.50,
+	MaxDamageBonus = 1.00,
 
 	Debug = false,
 
@@ -134,6 +139,11 @@ mod.tuning.MeatGrinder = {
 mod.tuning.ProfuseBleeding = {
 	SpillChance = 0.10,
 	FreshRendMultiplier = 1,
+}
+
+mod.tuning.SanguinarySavor = {
+	BladeMultiplier = 1,
+	BladeRange = 1050,
 }
 
 mod.tuning.BloodSpree = {
@@ -320,6 +330,8 @@ mod.tuning.CryoPounder = {
 
 mod.tuning.MoltenTouch = {
 	GlowBonus = { Common = 0.15, Rare = 0.20, Epic = 0.25, Heroic = 0.30 },
+
+	GlowArmorStrip = 1.0,
 }
 
 mod.tuning.AnvilOfFates = {
@@ -812,6 +824,7 @@ mod.tuning.HermesLegendaries = {
 	KeepsakeUnlocks = false,
 	KeepsakeOfferChance = 0.10,
 	GuaranteeElementCount = 8,
+	HermesDuosElements = false,
 }
 
 mod.tuning.PaidDues = {
@@ -1176,6 +1189,8 @@ mod.tuning.MoreDashBoons = {
 	VolcanicBlastBase = 'HephSprintBlast',
 	VolcanicStun = { EffectName = 'OnHitStun', Duration = 0.2 },
 
+	DashMagickCost = { PerDash = 5, SprintPerSecond = 10, Interval = 0.25 },
+
 	Tweaks = {
 		All = false,
 		FlutterBlink = false,
@@ -1185,5 +1200,6 @@ mod.tuning.MoreDashBoons = {
 		WaveBlink = false,
 		BlindingBlink = false,
 		VolcanicBlink = false,
+		DashMagick = false,
 	},
 }

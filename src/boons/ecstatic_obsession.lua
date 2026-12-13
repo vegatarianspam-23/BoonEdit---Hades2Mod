@@ -39,6 +39,7 @@ once('EcstaticObsession', function()
 	obsession.BoonEditCharmDuration = mod.tuning.EcstaticObsession.CharmDuration
 	obsession.BoonEditDamagePerFriendly = mod.tuning.EcstaticObsession.DamagePerFriendly
 	obsession.BoonEditMaxDamageBonus = mod.tuning.EcstaticObsession.MaxDamageBonus
+	obsession.BoonEditCritBonus = mod.tuning.EcstaticObsession.CritBonus
 
 	obsession.StatLines = {
 		'BoonEditObsessionChanceStatDisplay',
@@ -54,6 +55,7 @@ once('EcstaticObsession', function()
 		{ Key = 'BoonEditDamagePerFriendly', ExtractAs = 'TooltipPerFriendly', Format = 'Percent' },
 		{ Key = 'BoonEditCharmDuration', ExtractAs = 'TooltipDuration' },
 		{ Key = 'BoonEditMaxDamageBonus', ExtractAs = 'TooltipMaxBonus', Format = 'Percent' },
+		{ Key = 'BoonEditCritBonus', ExtractAs = 'TooltipCritBonus', Format = 'LuckModifiedPercent', HideSigns = true },
 	}, 'Weak')
 
 	game.EffectData.WeakEffect.OnApplyFunctionName = _PLUGIN.guid .. '.EcstaticObsessionWeak'
@@ -67,6 +69,7 @@ once('EcstaticObsession', function()
 	modutil.mod.Path.Wrap('CharmClear', function(base, triggerArgs)
 		local victim = triggerArgs and triggerArgs.Victim
 		if victim then
+			obsession_release(victim)
 			game.RemoveOutgoingDamageModifier(victim, CHARM_MODIFIER_NAME)
 			if victim.ObjectId and (victim.IsBoss or victim.UseBossHealthBar) then
 				game.StopFlashing({ Id = victim.ObjectId })
@@ -74,7 +77,26 @@ once('EcstaticObsession', function()
 		end
 		return base(triggerArgs)
 	end)
+
+	modutil.mod.Path.Wrap('CalculateCritChance', function(base, attacker, victim, weaponData, triggerArgs)
+		local chance = base(attacker, victim, weaponData, triggerArgs)
+		if not obsession_crit_target(attacker, victim) then return chance end
+		chance = (chance or 0) + mod.tuning.EcstaticObsession.CritBonus
+		if triggerArgs then triggerArgs.CritChance = chance end
+		return chance
+	end)
 end)
+
+
+function obsession_crit_target(attacker, victim)
+	local tuning = mod.tuning.EcstaticObsession
+	if tuning.Alt or not tuning.CritBonus or tuning.CritBonus <= 0 then return false end
+	if not victim or victim.IsDead or victim.SkipModifiers then return false end
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or attacker ~= hero then return false end
+	if not (victim.BoonEditCharmed or victim.BoonEditSoftCharmed or victim.Charmed) then return false end
+	return game.HeroHasTrait(OBSESSION_TRAIT)
+end
 
 
 local function obsession_debug(message)
@@ -198,6 +220,15 @@ end
 CHARM_MODIFIER_NAME = 'BoonEditObsessionCharmed'
 
 
+function obsession_release(unit)
+	if not unit.BoonEditCharmed then return end
+	unit.BoonEditCharmed = nil
+	if unit.ObjectId then
+		game.SetUnitProperty({ DestinationId = unit.ObjectId, Property = 'NoAllegiance', Value = false })
+	end
+end
+
+
 local function obsession_break_pattern(unit)
 	local weaponData = unit.WeaponName and game.WeaponData[unit.WeaponName]
 	if weaponData and weaponData.BlockInterrupt then return false end
@@ -241,6 +272,7 @@ local function obsession_charm_watch(unit)
 
 	unit.BoonEditCharmWatch = nil
 	unit.Charmed = nil
+	obsession_release(unit)
 	game.RemoveOutgoingDamageModifier(unit, CHARM_MODIFIER_NAME)
 	if unit.ObjectId and (unit.IsBoss or unit.UseBossHealthBar) then
 		game.StopFlashing({ Id = unit.ObjectId })
@@ -281,6 +313,7 @@ end
 
 
 local function obsession_charm(unit, base)
+	if is_spared_ally(unit) then return end
 	local tuning = mod.tuning.EcstaticObsession
 	local duration = obsession_duration(unit, base)
 
@@ -305,6 +338,10 @@ local function obsession_charm(unit, base)
 	})
 
 	unit.Charmed = true
+	unit.BoonEditCharmed = true
+	if tuning.CharmedHittable then
+		game.SetUnitProperty({ DestinationId = unit.ObjectId, Property = 'NoAllegiance', Value = true })
+	end
 	if not unit.BoonEditCharmWatch then
 		unit.BoonEditCharmWatch = true
 		game.thread(obsession_charm_watch, unit)
@@ -392,7 +429,7 @@ function mod.EcstaticObsession(hero, args)
 		and game.HeroHasTrait(OBSESSION_TRAIT) do
 
 		local friendly = 0
-		if boon_edit_on('EcstaticObsession') then
+		if boon_edit_on('EcstaticObsession') and mod.tuning.EcstaticObsession.Alt then
 			local range = mod.tuning.EcstaticObsession.AllyRange
 			for _, unit in pairs(game.ActiveEnemies or {}) do
 				if unit and unit.ObjectId and not unit.IsDead and is_allied_summon(unit) then

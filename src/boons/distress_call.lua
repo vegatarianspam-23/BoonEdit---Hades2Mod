@@ -514,7 +514,7 @@ function distress_call_hangover(revel, generation)
 				local enemy = game.ActiveEnemies[id]
 
 				if enemy and not enemy.IsDead and not enemy.SkipModifiers
-					and enemy.TriggersOnHitEffects and not is_allied_summon(enemy) then
+					and enemy.TriggersOnHitEffects and not is_spared_ally(enemy) then
 
 					game.ApplyEffect({
 						DestinationId = enemy.ObjectId,
@@ -713,7 +713,7 @@ end
 
 
 function distress_call_strike(enemy, smite)
-	if not enemy or enemy.IsDead or is_allied_summon(enemy) then return end
+	if not enemy or enemy.IsDead or is_spared_ally(enemy) then return end
 
 	game.thread(game.DisplayDamageText, enemy, {
 		DamageAmount = smite.Damage, SourceProjectile = 'Athena', IsCrit = true,
@@ -735,7 +735,7 @@ end
 
 function distress_call_drop_hit(hero, spot, drop)
 	for _, enemy in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
-		if enemy.ObjectId and not enemy.IsDead and not is_allied_summon(enemy) and not boon_ignores(enemy)
+		if enemy.ObjectId and not enemy.IsDead and not is_spared_ally(enemy) and not boon_ignores(enemy)
 			and not game.IsInvulnerable({ Id = enemy.ObjectId })
 		then
 			local distance = game.GetDistance({ Id = spot, DestinationId = enemy.ObjectId })

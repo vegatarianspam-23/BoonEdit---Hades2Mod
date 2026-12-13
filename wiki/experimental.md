@@ -30,7 +30,6 @@ Each entry can be switched on in the config, under `Experimental`.
   - **Flawless Execution** becomes an Apollo x Hermes duo, replacing Golden Prodigy.
   - **Distress Call** becomes an Aphrodite x Hermes duo, replacing Adoration Fee.
   - **Flawless Execution** and **Distress Call** both removed as Hermes legendaries.
-  - **Paid Dues** also counts Water boons, and **Double Time** also counts Air boons, for their requirement and the 8-boon guarantee.
 
 - **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed) — compatibility only.
   - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor) and its lava pools count as fire puddles (Hot Spring).

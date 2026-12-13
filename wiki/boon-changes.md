@@ -5,7 +5,7 @@
 - **Glamour Gain** — New Effect: Every 1 second, you inflict Weak on nearby foes. Gain mana for each one.
 - **Passion Rush** — Attack also fires along your sprint trail.
 - **Secret Crush** — Also applies to your special.
-- **Nervous Wreck** replaced with **Ecstatic Obsession** (Legendary): when you inflict Weak, you have a 20% chance to inflict Charm for 5 seconds instead. 5-second cooldown between Charming the same foe again, and Charmed foes cannot damage Melinoe.
+- **Nervous Wreck** replaced with **Ecstatic Obsession** (Legendary): when you inflict Weak, you have a 20% chance to inflict Charm for 5 seconds instead. 5-second cooldown between Charming the same foe again, and Charmed foes cannot damage Melinoe. Charmed foes are +20% more likely to take Critical damage from you.
 
 ## Apollo
 
@@ -21,6 +21,7 @@
 - **Cut Above** — Fixed to work properly with Cutting Edge
 - **Meat Grinder** — Additionally, each hit of the blade rift per foe has a 30% chance to spill plasma. Counts as a plasma boon.
 - **Profuse Bleeding** — New(?) Effect: Foes with wounds have a small chance to drop plasma after taking damage. Inflicting wounds also gets the same chance. Counts as a plasma boon.
+- **Sanguinary Savor** (Legendary) — Additionally, whenever you inflict wounds or collect plasma, a falling blade strikes a nearby foe.
 - **Stabbing Rush** — Falling blades drop for the entire duration of your sprint.
 - **Sword Ring** — Each cast circle drops its own blades, so overlapping casts (Aspect of the Circle, Double Time) each strike a foe caught in more than one.
 
@@ -51,7 +52,7 @@
 
 - **Anvil Ring** — Additionally, inflicts Glow on each hit. Slightly decreased power.
 - **Heavy Metal** — Additionally, prevents foes attacks from knocking you back while you have Armor.
-- **Molten Touch** — Additionally, deals bonus damage to foes with Glow (15%/20%/25%/30% more).
+- **Molten Touch** — Additionally, against foes with Glow, your weapon strikes remove all armor and deal bonus damage(15%/20%/25%/30% more). Now requires a Glow boon.
 - **Smithy Rush** — New Effect: During your dash, a hammer strikes in your trail, dealing damage and inflicting Glow.
 - **Tough Gain** — Can now be upgraded with Poms: each adds 1 damage reduction, up to 10. Also compatible with Heinous Affront.
 - **Premium Service** (Legendary) — Additionally, all weapon upgrades increase in rank tonight, and you gain an Anvil of Fates on pickup.

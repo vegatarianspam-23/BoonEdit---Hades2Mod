@@ -114,7 +114,7 @@ end
 
 local function ionic_gain_foe(unit)
 	if not unit or not unit.ObjectId or unit.IsDead then return false end
-	if boon_ignores(unit) or is_allied_summon(unit) then return false end
+	if boon_ignores(unit) or is_spared_ally(unit) then return false end
 	if unit.IgnoreInvisibility or not unit.TriggersOnHitEffects then return false end
 
 	if not game.GetThingDataValue({ Id = unit.ObjectId, Property = 'StopsProjectiles' }) then return false end

@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Sanguinary Savor: added Profuse Bleeding's old effec - whenever you inflict Wounds or collect Plasma, a falling blade strikes a nearby foe (`SanguinarySavor.BladeMultiplier`). Offer requirements now need a falling blade boon.
 - Fine Line: the rift now inflicts Hitch on every foe it hits, and it counts as a Hitch boon for offers (Dying Wish, Hereditary Bane, Incandescent Aura).
 - Hostile Environment: each rift and storm now hunts its own nearest foe instead of merging into one storm.
+- Molten Touch: Weapon strikes now remove all armor against foes with Glow, and foes with Glow take an additional 15/20/25/30% from weapon strikes. Now requires a Glow boon to be offered.
+- Ecstatic Obsession: instead of dealing more damage for each nearby ally, Charmed foes are now +30% likelier to take Critical damage from you. The old version is kept as an option: set `EcstaticObsession.Alt = true` in your tuning file.
+- Charmed foes can now be hit by your attacks, specials and casts, and take full damage from boon effects and curses instead of being skipped as allies. Turn off with `EcstaticObsession.CharmedHittable`.
+- Hermes Legendaries: with Hermes Duos support, dropped Elemental requirements for Paid Dues and Double Time (so that they will be offered less frequently).
 
 
 ## [1.7.0] - 2026-12-08

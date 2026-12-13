@@ -98,7 +98,7 @@ function breaker_rush_caught(radius)
 	for _, id in pairs(nearby) do
 		local unit = game.ActiveEnemies[id]
 		if unit and not unit.IsDead and not boon_ignores(unit)
-			and not is_allied_summon(unit) then
+			and not is_spared_ally(unit) then
 			table.insert(caught, unit)
 		end
 	end

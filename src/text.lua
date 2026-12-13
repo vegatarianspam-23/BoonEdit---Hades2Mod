@@ -166,7 +166,10 @@ if boon_edit_on('EcstaticObsession') then
 			RandomStatusBoon = {
 				DisplayName = 'Ecstatic Obsession',
 				Description = 'Whenever you inflict {$Keywords.Weak}, you may inflict {$Keywords.Charm} ' ..
-					'instead. You deal more damage for each nearby character fighting for you.',
+					'instead. ' .. (mod.tuning.EcstaticObsession.Alt
+						and 'You deal more damage for each nearby character fighting for you.'
+						or 'Foes under {$Keywords.Charm} are {#BoldFormatGraft}+{$TooltipData.ExtractData.TooltipCritBonus}% ' ..
+							'{#Prev}likelier to take {$Keywords.Crit} damage.'),
 			},
 			CharmCrowdBoon = {
 				DisplayName = 'Nervous Wreck',
@@ -215,6 +218,21 @@ if boon_edit_on('ProfuseBleeding') then
 		},
 		StatLines = {
 			BoonEditBloodSpillChanceStatDisplay = { Name = '{$Keywords.BloodDrop_NoTooltip} Chance:', Index = 1 },
+		},
+	})
+end
+
+if boon_edit_on('SanguinarySavor') then
+	boon_text({
+		Traits = {
+			DoubleBloodDropBoon = {
+				Description = 'You inflict {$Keywords.Rend} with greater {$Keywords.BaseDamage}, and spilled ' ..
+					'{!Icons.BloodDropIcon} is drawn to you automatically. Whenever you inflict {$Keywords.Rend} ' ..
+					'or collect {!Icons.BloodDropIcon}, create a falling blade over a nearby foe.',
+			},
+		},
+		StatLines = {
+			BoonEditSanguinaryBladeStatDisplay = { Name = 'Blade Damage:', Index = 2 },
 		},
 	})
 end
@@ -397,7 +415,8 @@ if boon_edit_on('MoltenTouch') then
 		Traits = {
 			AntiArmorBoon = {
 				Description = 'Your {$Keywords.AttackSet} and {$Keywords.SpecialSet} deal more damage to ' ..
-					'{$Keywords.Armor} and foes with {$Keywords.DelayedKnockback}.',
+					'{$Keywords.Armor} and to foes with {$Keywords.DelayedKnockback}. Striking a foe with ' ..
+					'{$Keywords.DelayedKnockback} removes all its {$Keywords.Armor}.',
 			},
 		},
 		StatLines = {
@@ -1046,6 +1065,19 @@ if boon_edit_on('MoreDashBoons') then
 			SWuVolcanicBlinkBoon = blink('Volcanic Blink',
 				'Drops mines behind your dash trail, which go off in a large blast.',
 				'Drops mines behind your dash trail.'),
+		},
+		StatLines = {
+			BoonEditDashMagickStatDisplay = {
+				Name = 'Magick per Dash near Foes:',
+				Index = 2,
+				Suffix = '{!Icons.Mana}',
+			},
+			BoonEditDashMagickSprintStatDisplay = {
+				Name = 'Magick per Dash near Foes:',
+				Index = 2,
+				Suffix = '{!Icons.Mana} {#Prev}{#ItalicFormat}(+' .. mod.tuning.MoreDashBoons.DashMagickCost.SprintPerSecond ..
+					'{!Icons.Mana} per Sec. while Sprinting)',
+			},
 		},
 	})
 end

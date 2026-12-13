@@ -51,7 +51,7 @@ local function nuptial_vow_foe(unit)
 	if not unit or not unit.ObjectId or unit.IsDead then return false end
 	if not (game.ActiveEnemies or {})[unit.ObjectId] then return false end
 	if unit == (game.CurrentRun and game.CurrentRun.Hero) then return false end
-	if boon_ignores(unit) or is_allied_summon(unit) then return false end
+	if boon_ignores(unit) or is_spared_ally(unit) then return false end
 	return true
 end
 
@@ -61,7 +61,7 @@ function nuptial_vow_hitched()
 	local total = 0
 	for _, unit in pairs(game.ActiveEnemies or {}) do
 		if nuptial_vow_wears_hitch(unit) then
-			if is_allied_summon(unit) then
+			if is_spared_ally(unit) then
 				if summons then total = total + 1 end
 			elseif not boon_ignores(unit) then
 				total = total + 1

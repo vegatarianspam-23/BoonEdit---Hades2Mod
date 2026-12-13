@@ -60,6 +60,40 @@ function more_dash_tweaked(traitName)
 end
 
 
+function more_dash_magick_on()
+	local tweaks = mod.tuning.MoreDashBoons.Tweaks
+	if type(tweaks) ~= 'table' then return false end
+	return tweaks.All == true or tweaks.DashMagick == true
+end
+
+
+function more_dash_magick()
+	return more_dash_live() and more_dash_magick_on()
+end
+
+
+function more_dash_reserves(trait)
+	local setup = type(trait) == 'table' and trait.SetupFunction
+	return type(setup) == 'table' and setup.Name == 'TraitReserveMana'
+end
+
+
+function more_dash_priming(traitName)
+	for _, copy in ipairs(MORE_DASH_COPIES) do
+		if copy.Name == traitName then return more_dash_reserves(game.TraitData[more_dash_source(copy)]) end
+	end
+	return false
+end
+
+
+function more_dash_priming_held()
+	for _, copy in ipairs(MORE_DASH_COPIES) do
+		if game.HeroHasTrait(copy.Name) and more_dash_priming(copy.Name) then return true end
+	end
+	return false
+end
+
+
 local function more_dash_rename(value, from, to, seen)
 	if type(value) ~= 'table' or seen[value] then return end
 	seen[value] = true
@@ -140,6 +174,25 @@ local MORE_DASH_OVERRIDES = {
 }
 
 
+local MORE_DASH_SPRINT_LOOPS = { SWuWaveBlinkBoon = true, SWuSwornBlinkBoon = true }
+
+
+local function more_dash_magick_cost(trait, name)
+	local statLine = MORE_DASH_SPRINT_LOOPS[name] and more_dash_tweak_on(name)
+		and 'BoonEditDashMagickSprintStatDisplay' or 'BoonEditDashMagickStatDisplay'
+	trait.SetupFunction = nil
+	trait.BoonEditDashMagick = mod.tuning.MoreDashBoons.DashMagickCost.PerDash
+	for i, extract in ipairs(trait.ExtractValues or {}) do
+		if type(extract) == 'table' and extract.Key == 'ReportedManaReservationCost' then
+			trait.ExtractValues[i] = { Key = 'BoonEditDashMagick', ExtractAs = 'TooltipDashMagick' }
+		end
+	end
+	for i, line in ipairs(trait.StatLines or {}) do
+		if line == 'BlinkTrailReserveManaStatDisplay2' then trait.StatLines[i] = statLine end
+	end
+end
+
+
 local function more_dash_define(copy)
 	local sourceName = more_dash_source(copy)
 	local source = game.TraitData[sourceName]
@@ -161,6 +214,7 @@ local function more_dash_define(copy)
 
 	local override = MORE_DASH_OVERRIDES[copy.Name]
 	if override and (MORE_DASH_SUPPORT[copy.Name] or more_dash_tweak_on(copy.Name)) then override(trait, mod.tuning.MoreDashBoons) end
+	if more_dash_magick_on() and more_dash_reserves(trait) then more_dash_magick_cost(trait, copy.Name) end
 	game.TraitData[copy.Name] = trait
 
 	local requirements = game.TraitRequirements and game.TraitRequirements[sourceName]
@@ -303,6 +357,7 @@ function more_dash_sync()
 		more_dash_strip(more_dash_source(copy), wanted and defined)
 	end
 	more_dash_alias(wanted)
+	more_dash_magick_held()
 	more_dash_flutter_held()
 	more_dash_glow_cleanup()
 	more_dash_trail_hook()
@@ -432,10 +487,122 @@ function more_dash_trail_hook()
 end
 
 
+local function more_dash_copy_field(value)
+	if type(value) == 'table' then return game.DeepCopyTable(value) end
+	return value
+end
+
+
+function more_dash_magick_held()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero then return end
+	for _, copy in ipairs(MORE_DASH_COPIES) do
+		local data = game.TraitData[copy.Name]
+		if data and more_dash_priming(copy.Name) then
+			local held = false
+			for _, trait in ipairs(hero.Traits or {}) do
+				if trait.Name == copy.Name then
+					held = true
+					trait.SetupFunction = more_dash_copy_field(data.SetupFunction)
+					trait.StatLines = more_dash_copy_field(data.StatLines)
+					trait.ExtractValues = more_dash_copy_field(data.ExtractValues)
+					trait.BoonEditDashMagick = data.BoonEditDashMagick
+				end
+			end
+			local reserved = hero.ReserveManaSources and hero.ReserveManaSources[copy.Name]
+			if reserved and not data.SetupFunction then
+				game.UnreserveMana(copy.Name)
+			elseif held and not reserved and more_dash_reserves(data) then
+				game.TraitReserveMana(hero, data.SetupFunction.Args)
+			end
+		end
+	end
+end
+
+
+local function more_dash_foes()
+	for _, enemy in pairs(game.ActiveEnemies or {}) do
+		if type(enemy) == 'table' and not enemy.IsDead and not boon_ignores(enemy) and not is_spared_ally(enemy) then
+			return true
+		end
+	end
+	return false
+end
+
+
+local function more_dash_mana_cost(amount)
+	local hero = game.CurrentRun.Hero
+	local weapon = game.GetWeaponData(hero, 'WeaponSprint') or { Name = 'WeaponSprint' }
+	return game.GetManaCost(weapon, false, { ManaCostOverride = amount, TraitSource = true }) or amount
+end
+
+
+local function more_dash_in_fight()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or hero.IsDead then return false end
+	return more_dash_magick() and more_dash_foes()
+end
+
+
+function more_dash_sprint_broke()
+	if not more_dash_in_fight() then return false end
+	local cost = mod.tuning.MoreDashBoons.DashMagickCost
+	return (game.CurrentRun.Hero.Mana or 0) < more_dash_mana_cost(cost.SprintPerSecond) * cost.Interval
+end
+
+
+function more_dash_sprint_drain()
+	local state = game.MapState
+	if not state or state.SWuSprintDrain then return end
+	state.SWuSprintDrain = true
+
+	local cost = mod.tuning.MoreDashBoons.DashMagickCost
+	local owed = 0
+	while game.MapState == state and more_dash_magick() and (state.SWuWaveBlinkActive or state.SWuSwornActive) do
+		game.wait(cost.Interval, game.RoomThreadName)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if not hero or hero.IsDead then break end
+		if game.SessionMapState and game.SessionMapState.SprintActive and more_dash_in_fight() then
+			owed = owed + more_dash_mana_cost(cost.SprintPerSecond) * cost.Interval
+			local spend = math.floor(owed)
+			if spend > 0 then
+				owed = owed - spend
+				if (hero.Mana or 0) >= spend then game.ManaDelta(-spend) end
+			end
+		end
+	end
+	state.SWuSprintDrain = nil
+end
+
+
+local function more_dash_free_actions()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	local actions = {}
+	for _, trait in ipairs(hero and hero.Traits or {}) do
+		if trait[MORE_DASH_ON_SPRINT] and not more_dash_priming(trait.Name) then
+			table.insert(actions, trait[MORE_DASH_ON_SPRINT])
+		end
+	end
+	return actions
+end
+
+
+local function more_dash_pay_dash()
+	if not more_dash_in_fight() or not more_dash_priming_held() then return true end
+	local hero = game.CurrentRun.Hero
+	local price = more_dash_mana_cost(mod.tuning.MoreDashBoons.DashMagickCost.PerDash)
+	if (hero.Mana or 0) < price then return false end
+	if price > 0 then game.ManaDelta(-price) end
+	return true
+end
+
+
 function more_dash_trails(base, ...)
 	if not more_dash_live() or game.MapState.BabyPolymorph then return base(...) end
-	local actions = game.GetHeroTraitValues(MORE_DASH_ON_SPRINT)
-	if #actions < 2 then return base(...) end
+	local paid = more_dash_pay_dash()
+	local actions = paid and game.GetHeroTraitValues(MORE_DASH_ON_SPRINT) or more_dash_free_actions()
+	if not paid and #actions == 0 then return end
+	if paid and #actions < 2 then return base(...) end
 
 	for i, data in ipairs(actions) do
 		if i == 1 then
@@ -646,7 +813,7 @@ local function more_dash_aim_spark(args, tuning)
 	})
 	for _, id in ipairs(ids or {}) do
 		local enemy = game.ActiveEnemies[id]
-		if enemy and not enemy.IsDead and not boon_ignores(enemy) and not is_allied_summon(enemy) then
+		if enemy and not enemy.IsDead and not boon_ignores(enemy) and not is_spared_ally(enemy) then
 			local distance = game.GetDistance({ Id = args.FireFromId, DestinationId = id })
 			if distance and (not bestDistance or distance < bestDistance) then
 				best, bestDistance = id, distance
@@ -719,12 +886,14 @@ function mod.SWuWaveBlink(args)
 	local state = game.MapState
 	if not state or state.SWuWaveBlinkActive then return end
 	state.SWuWaveBlinkActive = true
+	game.thread(more_dash_sprint_drain)
 
 	local grace = game._worldTime + tuning.WaveGrace
 	while game.MapState == state and more_dash_tweak('SWuWaveBlinkBoon') do
 		game.wait(tuning.WaveInterval, game.RoomThreadName)
 		local sprinting = game.SessionMapState and game.SessionMapState.SprintActive
 		if not sprinting and game._worldTime > grace then break end
+		if more_dash_sprint_broke() then break end
 		more_dash_wave(args, tuning)
 	end
 	state.SWuWaveBlinkActive = nil
@@ -743,6 +912,8 @@ function mod.SWuSwornBlink(args)
 	if not hero or not state then return end
 	local run = (state.SWuSwornRun or 0) + 1
 	state.SWuSwornRun = run
+	state.SWuSwornActive = true
+	game.thread(more_dash_sprint_drain)
 
 	local tuning = mod.tuning.MoreDashBoons
 	local last = game.GetLocation({ Id = hero.ObjectId })
@@ -754,6 +925,7 @@ function mod.SWuSwornBlink(args)
 		delay = tuning.SwornInterval
 		if not (game.SessionMapState and game.SessionMapState.SprintActive) then break end
 		if not more_dash_tweaked('SWuSwornBlinkBoon') then break end
+		if more_dash_sprint_broke() then break end
 
 		local here = game.GetLocation({ Id = hero.ObjectId })
 		if type(here) == 'table' and here.X and type(last) == 'table' and last.X then
@@ -765,6 +937,7 @@ function mod.SWuSwornBlink(args)
 		end
 		last = here
 	end
+	if state.SWuSwornRun == run then state.SWuSwornActive = nil end
 end
 
 

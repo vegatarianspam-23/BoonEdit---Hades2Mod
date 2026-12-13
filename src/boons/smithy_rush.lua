@@ -90,7 +90,7 @@ end
 function smithy_rush_glow(radius)
 	local heroId = game.CurrentRun.Hero.ObjectId
 	for _, unit in pairs(game.ActiveEnemies or {}) do
-		if unit and unit.ObjectId and not unit.IsDead and not is_allied_summon(unit) and not boon_ignores(unit) then
+		if unit and unit.ObjectId and not unit.IsDead and not is_spared_ally(unit) and not boon_ignores(unit) then
 			local distance = game.GetDistance({ Id = unit.ObjectId, DestinationId = heroId })
 			if distance and distance <= radius then
 				glow_inflict(unit)

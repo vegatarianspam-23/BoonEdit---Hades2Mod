@@ -47,7 +47,7 @@ end
 ---@diagnostic disable-next-line: unused-local
 function mod.BloodSpreeKill(victim, _args, _triggerArgs)
 	if not boon_edit_on('BloodSpree') then return end
-	if is_allied_summon(victim) then return end
+	if is_spared_ally(victim) then return end
 
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero then return end

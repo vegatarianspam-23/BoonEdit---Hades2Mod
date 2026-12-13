@@ -21,6 +21,7 @@ local config = {
       BloodSpree = true;
       MeatGrinder = true;
       ProfuseBleeding = true;
+      SanguinarySavor = true;
       StabbingRush = true;
       SwordRing = true;
     };

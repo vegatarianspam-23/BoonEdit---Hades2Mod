@@ -285,6 +285,11 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('AresRendTraits'),
 		Group('SWuAresSupportTraits'),
 	} } },
+	{ Trait = 'DoubleBloodDropBoon', When = { 'SanguinarySavor' }, Set = { OneFromEachSet = {
+		Group('AresBloodDropTraits'),
+		Group('AresRendTraits'),
+		Group('AresSwordTraits'),
+	} } },
 
 	{ Trait = 'BloodManaBurstBoon', When = { 'CarnalPleasure' }, Set = { OneFromEachSet = {
 		Group('AresBloodDropTraits'),
@@ -294,6 +299,7 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('AphroditeCoreTraits'),
 		Group('SWuGlowTraits'),
 	} } },
+	{ Trait = 'AntiArmorBoon', When = { 'MoltenTouch' }, Set = { OneOf = Group('SWuGlowTraits') } },
 	{ Trait = 'ClearRootBoon', When = { 'CryoPounder' }, Set = { OneFromEachSet = {
 		Group('SWuGlowTraits'),
 		Group('DemeterRootTraits'),
