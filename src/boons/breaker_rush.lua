@@ -18,7 +18,6 @@ once('BreakerRushWaves', function()
 	end
 
 	local vanillaRarity = breaker.RarityLevels
-	print('[SWuBreakerDebug] setup alt=' .. tostring(alt) .. ' wave=' .. tostring(wave) .. ' froth=' .. tostring(tuning.Froth) .. ' baseDamage=' .. tostring(waveDamage) .. ' detonateFx=' .. tostring(game.GetBaseDataValue({ Type = 'Projectile', Name = wave, Property = 'DetonateFx' })))
 
 	if not alt then
 		if game.ProjectileData[tuning.RingBase] and not game.ProjectileData[wave] then
@@ -151,7 +150,6 @@ function breaker_rush_ring()
 	if not location then return end
 
 	local radius = mod.tuning.BreakerRush.ImpactRadius * mod.tuning.BreakerRush.RingScale
-	print('[SWuBreakerDebug] ring fired ' .. tostring(traitArgs.ProjectileName) .. ' radius=' .. tostring(radius) .. ' at ' .. tostring(location.X) .. ',' .. tostring(location.Y))
 	local tempObstacleId = game.SpawnObstacle({ Name = 'BlankObstacle', LocationX = location.X, LocationY = location.Y })
 
 	game.CreateProjectileFromUnit({
@@ -187,7 +185,6 @@ end
 function breaker_rush_splash()
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero then return end
-	print('[SWuBreakerDebug] splash alt=' .. tostring(mod.tuning.BreakerRush.Alt) .. ' heldFn=' .. tostring(game.GetHeroTrait('PoseidonSprintBoon') and game.GetHeroTrait('PoseidonSprintBoon').OnWeaponFiredFunctions and game.GetHeroTrait('PoseidonSprintBoon').OnWeaponFiredFunctions.FunctionName))
 	if not mod.tuning.BreakerRush.Alt then return breaker_rush_ring() end
 
 	local trait = game.GetHeroTrait('PoseidonSprintBoon')
@@ -241,7 +238,6 @@ end
 
 
 function mod.BreakerRushStart(weaponData, _args, _triggerArgs)
-	print('[SWuBreakerDebug] start weapon=' .. tostring(weaponData and weaponData.Name))
 	if weaponData and weaponData.Name == 'WeaponSprint' then
 		if mod.tuning.BreakerRush.StartEndOnly or not mod.tuning.BreakerRush.Alt then return end
 		if game.CheckCooldown('BoonEditBreakerRushTrail', stutter_step_interval(mod.tuning.BreakerRush.TrailInterval)) then
@@ -262,17 +258,6 @@ function mod.BreakerRushStart(weaponData, _args, _triggerArgs)
 end
 
 function mod.BreakerRushEnd(args, triggerArgs)
-	print('[SWuBreakerDebug] end started=' .. tostring(game.SessionMapState.BoonEditBreakerRushStarted))
 	if not game.SessionMapState.BoonEditBreakerRushStarted then return end
 	fire_breaker_rush_wave(args, triggerArgs)
 end
-
-
-once('BreakerRushDebug', function()
-	for _, name in ipairs({ 'PoseidonSprintSplash', 'PoseidonSprintSpend', 'CheckPoseidonCastSplash', 'ResetPoseidonSprint' }) do
-		modutil.mod.Path.Wrap(name, function(base, ...)
-			print('[SWuBreakerDebug] vanilla ' .. name)
-			return base(...)
-		end)
-	end
-end)
