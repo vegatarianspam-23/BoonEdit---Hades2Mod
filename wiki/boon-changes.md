@@ -138,7 +138,7 @@
 
 
 ## Keepsakes
-- **Aromatic Phial** (Narcissus) — New Heroic rarity, where it raises **two** Common blessings at the next fountain rather than one.
+- **Aromatic Phial** (Narcissus) — New Heroic rarity, where it raises **two** Common blessings at the next fountain rather than one. Until you use a fountain, a fountain room is always offered when one can appear, like Wishing Well (`AromaticPhial.FountainGuarantee`).
 - **Calling Card** (Zagreus) — Now rarifies a boons straight to Heroic.
 
 

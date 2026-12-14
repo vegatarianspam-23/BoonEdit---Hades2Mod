@@ -214,6 +214,7 @@ tuning_override_keys = {
 
 	{ 'AromaticPhial.Blessings', 'Blessings' },
 	{ 'AromaticPhial.HeroicBlessings', 'Blessings at Heroic' },
+	{ 'AromaticPhial.FountainGuarantee', 'Fountain room always offered until the next fountain' },
 
 	{ 'FigLeaf.HealFraction', 'Health restored by each fountain' },
 	{ 'FigLeaf.Spread', 'Distance of extra fountains from you' },

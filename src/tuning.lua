@@ -1113,6 +1113,8 @@ mod.tuning.ArachneDresses = {
 mod.tuning.AromaticPhial = {
 	Blessings = 1,
 	HeroicBlessings = 2,
+
+	FountainGuarantee = true,
 }
 
 mod.tuning.FigLeaf = {
@@ -1198,7 +1200,7 @@ mod.tuning.MoreDashBoons = {
 		PerDash = { FlutterBlink = 5, BloodyBlink = 5, VolcanicBlink = 10 },
 		PerCrystal = { CrystalBlink = 5 },
 		PerBlind = { BlindingBlink = 5 },
-		PerRift = { SwornBlink = 10 },
+		PerRift = { SwornBlink = 15 },
 		SprintPerSecond = { WaveBlink = 10, ThunderBlink = 10, FlameBlink = 10 },
 		Interval = 0.25,
 	},

@@ -47,6 +47,11 @@ modutil.mod.Path.Wrap("SetupMap", function(base, ...)
 	return base(...)
 end)
 
+modutil.mod.Path.Wrap("IsRoomForced", function(base, currentRun, currentRoom, nextRoomData, args, otherDoors)
+	if aromatic_phial_force_room(nextRoomData) then return true end
+	return base(currentRun, currentRoom, nextRoomData, args, otherDoors)
+end)
+
 modutil.mod.Path.Wrap("WeaponCastFired", function(base, owner, weaponData, args, triggerArgs)
 	if not triggerArgs or not triggerArgs.ProjectileId then return end
 	return base(owner, weaponData, args, triggerArgs)

@@ -558,6 +558,18 @@ if boon_edit_on('CherishedHeirloom') then
 	end
 end
 
+if boon_edit_on('AromaticPhial') and mod.tuning.AromaticPhial.FountainGuarantee then
+	boon_text({
+		Traits = {
+			FountainRarityKeepsake = {
+				Description = '{$Keywords.FountainPlural} restore {#BoldFormatGraft}{$TooltipData.ExtractData.Heal:P}{#Prev}{!Icons.Health}. ' ..
+					'The next is always offered when one can appear, and turns {#BoldFormatGraft}1 {#Prev}random ' ..
+					'{$Keywords.Common} {$Keywords.GodBoonNoTooltip} of yours {$TooltipData.ExtractData.RarityLevel}.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('ConcaveStone') then
 	boon_text({
 		Traits = {

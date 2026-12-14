@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Aromatic Phial: until you use your next fountain, a fountain room is always offered when one can appear, like Wishing Well (`AromaticPhial.FountainGuarantee`, on by default).
 ### Changed
 
 - Shocking Loss: now needs Heaven Strike or Heaven Flourish, Storm Ring or Thunder Rush, and a Zeus support boon.

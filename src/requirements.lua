@@ -217,7 +217,6 @@ BOON_EDIT_ROLES = {
 		Name = 'HeraLinkTraits',
 		Add = {
 			If('OmegaHeraProjectileBoon', { 'FineLine' }),
-			If('SpawnCastDamageBoon', { 'RousingReception' }),
 			If('SWuSwornBlinkBoon', MoreDashRework),
 		},
 	},
@@ -457,7 +456,6 @@ BOON_EDIT_INFECTION = {
 	DelayedKnockbackEffect = Group('SWuGlowTraits'),
 	DamageShareEffect = {
 		If('OmegaHeraProjectileBoon', { 'FineLine' }),
-		If('SpawnCastDamageBoon', { 'RousingReception' }),
 	},
 }
 
