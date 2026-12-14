@@ -102,6 +102,24 @@ local MORE_DASH_OVERRIDES = {
 	SWuFlameBlinkBoon = function(trait, tuning)
 		more_dash_rename(trait, tuning.FlameBlinkFireBase, tuning.FlameBlinkFire, {})
 		more_dash_rename(trait, tuning.FlameBlinkBallBase, tuning.FlameBlinkBall, {})
+		if not more_dash_rework_on() then return end
+		local puddles = tuning.FlameBlinkPuddles
+		trait.OnEnemyDamagedAction = {
+			ValidProjectiles = puddles,
+			ValidProjectilesLookup = game.ToLookup(puddles),
+			FunctionName = _PLUGIN.guid .. '.SWuFlameBlinkScorch',
+			Args = { EffectName = 'BurnEffect', Fraction = tuning.FlameBlinkPuddleScorch },
+		}
+		trait.BoonEditFlameBlinkPoolScale = tuning.FlameBlinkPoolDamage
+		local extracts = { { Key = 'BoonEditFlameBlinkPoolScale', ExtractAs = 'TooltipPoolScale', SkipAutoExtract = true } }
+		for _, entry in ipairs(trait.ExtractValues or {}) do
+			if type(entry) == 'table' and entry.Key == 'ReportedMultiplier' then entry.Multiplier = 'TooltipPoolScale' end
+			table.insert(extracts, entry)
+		end
+		trait.ExtractValues = with_keyword_extracts(extracts, 'Burn')
+		for i, line in ipairs(trait.StatLines or {}) do
+			if line == 'HestiaLavaPoolStatDisplay' then trait.StatLines[i] = 'BoonEditFlameBlinkLavaStatDisplay' end
+		end
 	end,
 
 	SWuFlutterBlinkBoon = function(trait, tuning)
@@ -936,6 +954,15 @@ local function more_dash_aim_spark(args, tuning)
 end
 
 
+local function more_dash_flat_pool(args, tuning)
+	args.DataProperties = args.DataProperties or {}
+	local damage = args.DataProperties.DamagePerConsecutiveHit
+	if type(damage) ~= 'number' then damage = 1 end
+	args.DataProperties.Damage = damage * tuning.FlameBlinkPoolDamage
+	args.DataProperties.DamagePerConsecutiveHit = 0
+end
+
+
 once('MoreDashBoonsProjectiles', function()
 	modutil.mod.Path.Wrap('CreateProjectileFromUnit', function(base, args)
 		local seen = game.SWuMoreDashSeen or setmetatable({}, { __mode = 'k' })
@@ -951,6 +978,9 @@ once('MoreDashBoonsProjectiles', function()
 
 		if args.Name == tuning.FlameBlinkFireBase and more_dash_holds('SWuFlameBlinkBoon') then
 			args.Name = tuning.FlameBlinkFire
+		end
+		if args.Name == tuning.FlameBlinkFire and more_dash_reworked('SWuFlameBlinkBoon') then
+			more_dash_flat_pool(args, tuning)
 		end
 
 		if args.Name == tuning.VolcanicMine and more_dash_reworked('SWuVolcanicBlinkBoon') then
@@ -1543,6 +1573,16 @@ end
 function mod.SWuSwornHitch(victim, args, triggerArgs)
 	if not more_dash_rework() or not victim or not args.VictimWillBeAlive then return end
 	apply_hitch(victim)
+end
+
+
+function mod.SWuFlameBlinkScorch(enemy, functionArgs, triggerArgs)
+	if not more_dash_rework() or not enemy or not enemy.ObjectId or enemy.IsDead then return end
+	local damage = triggerArgs and triggerArgs.DamageAmount
+	if type(damage) ~= 'number' or damage <= 0 then return end
+	local stacks = math.floor(damage * (functionArgs.Fraction or 1) + 0.5)
+	if stacks <= 0 then return end
+	return game.ApplyBurn(enemy, { EffectName = functionArgs.EffectName, NumStacks = stacks }, triggerArgs)
 end
 
 

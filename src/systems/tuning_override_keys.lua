@@ -71,6 +71,7 @@ tuning_override_keys = {
 
 	{ 'UnseenIre.DamageMultiplier', 'Damage multiplier while Invisible' },
 
+	{ 'SmithyRush.StartEndOnly', 'Blast only at dash start and stop' },
 	{ 'SmithyRush.TrailInterval', 'Seconds between blasts' },
 	{ 'SmithyRush.ImpactRadius', 'Blast radius' },
 
@@ -138,12 +139,17 @@ tuning_override_keys = {
 	{ 'GeyserSpout.BallAnimationSpeed', 'Geyser ball grows this many times faster (1 = vanilla)' },
 	{ 'GeyserSpout.AnimationLength', 'Seconds the vanilla geyser animation lasts at normal speed' },
 
-	{ 'BreakerRush.WaveDamage', 'Wave damage by rarity' },
-	{ 'BreakerRush.PomDamage', 'Damage per Pom level' },
-	{ 'BreakerRush.TrailInterval', 'Seconds between waves' },
-	{ 'BreakerRush.Knockback', 'Knockback force' },
-	{ 'BreakerRush.LimitWaves', 'Limit waves at once' },
-	{ 'BreakerRush.MaxWaves', 'Most waves at once' },
+	{ 'BreakerRush.Alt', 'Use the splash-wave version instead of the tidal ring' },
+	{ 'BreakerRush.RingDamage', 'Tidal ring damage by rarity' },
+	{ 'BreakerRush.RingPomDamage', 'Tidal ring damage per Pom level' },
+	{ 'BreakerRush.Froth', 'Tidal ring inflicts Froth' },
+	{ 'BreakerRush.StartEndOnly', 'Alt: Splash only at dash start and stop' },
+	{ 'BreakerRush.WaveDamage', 'Alt: Wave damage by rarity' },
+	{ 'BreakerRush.PomDamage', 'Alt: Damage per Pom level' },
+	{ 'BreakerRush.TrailInterval', 'Alt: Seconds between waves' },
+	{ 'BreakerRush.Knockback', 'Alt: Knockback force' },
+	{ 'BreakerRush.LimitWaves', 'Alt: Limit waves at once' },
+	{ 'BreakerRush.MaxWaves', 'Alt: Most waves at once' },
 
 	{ 'RippleEffect.RepeatChance', 'Repeat chance' },
 	{ 'RippleEffect.Falloff', 'Chance multiplier per repeat' },
@@ -237,6 +243,8 @@ tuning_override_keys = {
 	{ 'MoreDashBoons.FamilyTradeMaxHeld', 'Most held with Family Trade' },
 	{ 'MoreDashBoons.SavorSpeedCap', "Keep zerp's Sanguinary Savor +200% Plasma speed cap (off = vanilla +100%)" },
 	{ 'MoreDashBoons.ThunderSeekRange', 'Thunder Blink reach to the nearest foe' },
+	{ 'MoreDashBoons.FlameBlinkPoolDamage', 'Flame Blink (rework): lava pool damage per hit, as a multiple of the rarity value' },
+	{ 'MoreDashBoons.FlameBlinkPuddleScorch', 'Flame Blink (rework): Scorch fire puddles inflict, as a fraction of the damage they deal' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.FlutterBlink', 'Flutter Blink: Magick per dash near foes' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.BloodyBlink', 'Bloody Blink: Magick per dash near foes' },
 	{ 'MoreDashBoons.DashMagickCost.PerDash.VolcanicBlink', 'Volcanic Blink: Magick per dash near foes' },

@@ -52,8 +52,8 @@
 
 - **Anvil Ring** — Additionally, inflicts Glow on each hit. Slightly decreased power.
 - **Heavy Metal** — Additionally, prevents foes attacks from knocking you back while you have Armor.
-- **Molten Touch** — Additionally, against foes with Glow, your weapon strikes remove all armor and deal bonus damage(15%/20%/25%/30% more). Now requires a Glow boon.
-- **Smithy Rush** — New Effect: During your dash, a hammer strikes in your trail, dealing damage and inflicting Glow.
+- **Molten Touch** — Reworked: no longer deals bonus damage to Armor. Instead, against foes with Glow, your weapon strikes remove all armor and deal bonus damage (15%/20%/25%/30% more). Requires a Glow boon.
+- **Smithy Rush** — New Effect: When your start and stop sprinting, a hammer strikes where you are, dealing damage and inflicting Glow.
 - **Tough Gain** — Can now be upgraded with Poms: each adds 1 damage reduction, up to 10. Also compatible with Heinous Affront.
 - **Premium Service** (Legendary) — Additionally, all weapon upgrades increase in rank tonight, and you gain an Anvil of Fates on pickup.
 
@@ -94,10 +94,9 @@
 
 ## Poseidon
 
-- **Breaker Rush** — New Effect: Your dash creates a pulsing puddle that creates a wave when coming in contact with foes, knocking them back and dealing **20 / 25 / 30 / 35** damage. Counts as a splash boon.
+- **Breaker Rush** — Reworked: When you start and stop your sprint, create a splash puddle that deals **20 / 25 / 30 / 35** damage and inflicting Froth.
 - **High Surf** — Gains splash boon bonuses. Does not count as a splash boon requirement.
 - **Geyser Spout** — Your Omega Cast detonates as soon as it lands. Gains splash boon bonuses. Does not count as a splash boon requirement.
-- **Tidal Ring** — Gains splash boon bonuses. Does not count as a splash boon requirement.
 
 ## Selene
 

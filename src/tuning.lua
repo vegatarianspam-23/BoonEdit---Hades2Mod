@@ -308,6 +308,7 @@ mod.tuning.UnseenIre = {
 }
 
 mod.tuning.SmithyRush = {
+	StartEndOnly = true,
 	TrailInterval = 0.5,
 
 	ChainDelay = 0.15,
@@ -916,6 +917,17 @@ mod.tuning.GeyserSpout = {
 }
 
 mod.tuning.BreakerRush = {
+	Alt = false,
+
+	RingProjectile = 'SWuBreakerRushRing',
+	RingBase = 'PoseidonCastSplashSplinter',
+	RingDamage = { Common = 20, Rare = 25, Epic = 30, Heroic = 35 },
+	RingPomDamage = { First = 10, Rest = 5 },
+	RingAnchorLife = 2,
+	Froth = true,
+
+	StartEndOnly = true,
+
 	WaveDamage = { Common = 20, Rare = 25, Epic = 30, Heroic = 35 },
 
 	PomDamage = { First = 20, Rest = 10 },
@@ -1162,6 +1174,12 @@ mod.tuning.MoreDashBoons = {
 	FlameBlinkFireSource = 'DevotionHestiaFire',
 	FlameBlinkFireDuration = 3.6,
 	FlameBlinkFireRadius = 170,
+	FlameBlinkPoolDamage = 2,
+	FlameBlinkPuddleScorch = 1.0,
+	FlameBlinkPuddles = {
+		'SWuFlameBlinkFire', 'BlinkTrailProjectileFireHestia', 'HestiaSprintPuddle',
+		mod.tuning.VolcanicCrown.FireProjectile, 'SWuVolcanicRiftFire',
+	},
 
 	FlutterProjectile = 'BlinkTrailProjectileAphrodite',
 	FlutterCharmChance = 0.15,

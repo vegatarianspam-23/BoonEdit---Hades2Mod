@@ -789,6 +789,13 @@ function sjson_PlayerProjectiles(data)
 		end
 	end
 
+	local ring = mod.tuning.BreakerRush
+	if not existing[ring.RingProjectile] then
+		table.insert(data.Projectiles, sjson.to_object(
+			{ Name = ring.RingProjectile, InheritFrom = ring.RingBase, DetonateFx = 'null' },
+			{ 'Name', 'InheritFrom', 'DetonateFx' }))
+	end
+
 	if not existing[CRYO_POUNDER_SHATTER] then
 		table.insert(data.Projectiles, sjson.to_object(
 			{ Name = CRYO_POUNDER_SHATTER, InheritFrom = 'DemeterChillKill' }, { 'Name', 'InheritFrom' }))

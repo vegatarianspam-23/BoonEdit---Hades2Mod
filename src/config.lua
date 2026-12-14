@@ -89,7 +89,7 @@ local config = {
     Poseidon = {
       BreakerRush = true;
       GeyserSpout = true;
-      TidalRing = true;
+      TidalRing = false;
     };
 
     Selene = {

@@ -59,6 +59,8 @@ local function Infusion(god) return If(BOON_EDIT_INFUSIONS[god], { 'InfusionSupp
 
 local function MoreDash() return more_dash_on() and true or false end
 local function MoreDashRework() return more_dash_on() and more_dash_rework_on() end
+local function BreakerSplash() return boon_edit_on('BreakerRush') and mod.tuning.BreakerRush.Alt and true or false end
+local function BreakerFroth() return boon_edit_on('BreakerRush') and not mod.tuning.BreakerRush.Alt and mod.tuning.BreakerRush.Froth and true or false end
 local function Blink(god) return 'zerp-More_Dash_Boons-' .. god .. 'BlinkTrailBoon' end
 
 
@@ -96,7 +98,7 @@ BOON_EDIT_ROLES = {
 		Name = 'SWuSplashBonusTraits',
 		Base = { 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
 		Add = {
-			If('PoseidonSprintBoon', { 'BreakerRush' }),
+			If('PoseidonSprintBoon', BreakerSplash),
 			If('PoseidonSplashSprintBoon', { 'BeachBall' }),
 			If('PoseidonCastBoon', { 'TidalRing' }),
 			If('PoseidonExCastBoon', { 'GeyserSpout' }),
@@ -194,6 +196,10 @@ BOON_EDIT_ROLES = {
 		Add = { If('SWuCrystalBlinkBoon', MoreDashRework) },
 	},
 	{
+		Name = 'HestiaBurnTraits',
+		Add = { If('SWuFlameBlinkBoon', MoreDashRework) },
+	},
+	{
 		Name = 'SWuHammerTraits',
 		Base = { 'HephaestusCastBoon' },
 		Add = { If('HephaestusSprintBoon', { 'SmithyRush' }) },
@@ -211,7 +217,11 @@ BOON_EDIT_ROLES = {
 	},
 	{
 		Name = 'PoseidonSplashTraits',
-		Add = { If('PoseidonSprintBoon', { 'BreakerRush' }) },
+		Add = { If('PoseidonSprintBoon', BreakerSplash) },
+	},
+	{
+		Name = 'PoseidonKnockbackAmplifyTraits',
+		Add = { If('PoseidonSprintBoon', BreakerFroth) },
 	},
 	{
 		Name = 'HeraLinkTraits',
@@ -370,11 +380,11 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'BurnSprintBoon', When = { 'BurningMeteor' }, Set = { OneFromEachSet = {
 		{ 'HestiaWeaponBoon', 'HestiaSpecialBoon', 'HestiaCastBoon' },
 		Group('SWuFireballTraits'),
-		{ 'BurnExplodeBoon', 'BurnArmorBoon', If('AloneDamageBoon', { '!VolcanicCrown' }), Infusion('Hestia') },
+		Group('SWuHestiaSupportTraits'),
 	} } },
 
 	{ Trait = 'AmplifyConeBoon', When = { 'BreakerRush' }, Set = { OneFromEachSet = {
-		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', 'PoseidonSprintBoon', Blink('Poseidon'), If('SWuWaveBlinkBoon', MoreDash) },
+		{ 'PoseidonWeaponBoon', 'PoseidonSpecialBoon', If('PoseidonSprintBoon', BreakerSplash), Blink('Poseidon'), If('SWuWaveBlinkBoon', MoreDash) },
 		{ 'PoseidonStatusBoon', 'PoseidonCastBoon' },
 		Group('SWuPoseidonSupport2Traits'),
 	} } },

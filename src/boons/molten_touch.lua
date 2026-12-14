@@ -10,6 +10,7 @@ once('MoltenTouchGlow', function()
 	local tuning = mod.tuning.MoltenTouch
 	local weapons = game.AddLinkedWeapons(game.WeaponSets.HeroPrimarySecondaryWeapons)
 
+	moltenTouch.AddOutgoingDamageModifiers = nil
 	moltenTouch.AddOutgoingDamageModifiersArray = {
 		{
 			ValidActiveEffects = { GLOW_EFFECT },
@@ -27,9 +28,10 @@ once('MoltenTouchGlow', function()
 		ValidWeaponsLookup = game.ToLookup(weapons),
 	}
 
-	boon_edit_add_stat('AntiArmorBoon', 'BoonEditMoltenGlowStatDisplay',
-		{ Key = 'BoonEditMoltenGlowBonus', ExtractAs = 'TooltipGlowBonus', Format = 'Percent' })
-	moltenTouch.ExtractValues = with_keyword_extracts(moltenTouch.ExtractValues, 'DelayedKnockback')
+	moltenTouch.StatLines = { 'BoonEditMoltenGlowStatDisplay' }
+	moltenTouch.ExtractValues = with_keyword_extracts({
+		{ Key = 'BoonEditMoltenGlowBonus', ExtractAs = 'TooltipGlowBonus', Format = 'Percent' },
+	}, 'DelayedKnockback')
 
 	modutil.mod.Path.Wrap('GetProcessedTraitData', function(base, args)
 		local trait = base(args)

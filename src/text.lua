@@ -390,7 +390,9 @@ if boon_edit_on('SmithyRush') then
 	boon_text({
 		Traits = {
 			HephaestusSprintBoon = {
-				Description = '{$Keywords.DashSet} damages surrounding foes and inflicts {$Keywords.DelayedKnockback}, and again once you stop.',
+				Description = mod.tuning.SmithyRush.StartEndOnly
+					and '{$Keywords.DashSet} damages surrounding foes and inflicts {$Keywords.DelayedKnockback}, and again once you stop.'
+					or '{$Keywords.DashSet} damages surrounding foes and inflicts {$Keywords.DelayedKnockback}, repeatedly while you sprint, and again once you stop.',
 			},
 		},
 	})
@@ -412,9 +414,8 @@ if boon_edit_on('MoltenTouch') then
 	boon_text({
 		Traits = {
 			AntiArmorBoon = {
-				Description = 'Your {$Keywords.AttackSet} and {$Keywords.SpecialSet} deal more damage to ' ..
-					'{$Keywords.Armor} and to foes with {$Keywords.DelayedKnockback}. Striking a foe with ' ..
-					'{$Keywords.DelayedKnockback} removes all its {$Keywords.Armor}.',
+				Description = 'Your {$Keywords.AttackSet} and {$Keywords.SpecialSet} deal more damage to foes with ' ..
+					'{$Keywords.DelayedKnockback}. Striking a foe with {$Keywords.DelayedKnockback} removes all its {$Keywords.Armor}.',
 			},
 		},
 		StatLines = {
@@ -806,7 +807,13 @@ if boon_edit_on('BreakerRush') then
 	boon_text({
 		Traits = {
 			PoseidonSprintBoon = {
-				Description = '{$Keywords.DashSet} launches a splash at each surrounding foe, and again once you stop.',
+				Description = not mod.tuning.BreakerRush.Alt
+					and (mod.tuning.BreakerRush.Froth
+						and '{$Keywords.DashSet} hits surrounding foes with a splash that inflicts {$Keywords.KnockbackAmplify}, and again once you stop.'
+						or '{$Keywords.DashSet} hits surrounding foes with a splash, and again once you stop.')
+					or mod.tuning.BreakerRush.StartEndOnly
+					and '{$Keywords.DashSet} launches a splash at each surrounding foe, and again once you stop.'
+					or '{$Keywords.DashSet} launches a splash at each surrounding foe, repeatedly while you sprint, and again once you stop.',
 			},
 		},
 	})
@@ -1046,7 +1053,9 @@ if boon_edit_on('MoreDashBoons') then
 	boon_text({
 		Traits = {
 			SWuFlameBlinkBoon = blink('Flame Blink',
-				'Spawns fireballs along your dash and sprint trail that leave behind lava pools.',
+				'Spawns fireballs along your dash and sprint trail that leave behind lava pools. Your fire puddles also inflict {$Keywords.Burn} ' ..
+				(mod.tuning.MoreDashBoons.FlameBlinkPuddleScorch == 1 and 'equal to the damage they deal.'
+					or 'equal to {#UpgradeFormat}' .. math.floor(mod.tuning.MoreDashBoons.FlameBlinkPuddleScorch * 100 + 0.5) .. '% {#Prev}of the damage they deal.'),
 				'Spawns fireballs from your dash trail that leave behind lava pools.'),
 			SWuFlutterBlinkBoon = blink('Flutter Blink',
 				'Fires large arrows at targets where your dash starts and ends, each with a ' ..
@@ -1096,6 +1105,10 @@ if boon_edit_on('MoreDashBoons') then
 				Name = 'Magick per Crystal:',
 				Index = 2,
 				Suffix = '{!Icons.Mana}',
+			},
+			BoonEditFlameBlinkLavaStatDisplay = {
+				Name = 'Lava Damage:',
+				Index = 1,
 			},
 			BoonEditDashMagickSprintStatDisplay = {
 				Name = 'Magick per Sec. while Sprinting:',

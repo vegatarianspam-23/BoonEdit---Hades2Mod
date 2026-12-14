@@ -10,7 +10,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Hereditary Bane, Dying Wish, Rousing Reception
 - **Arterial Spray**
   - Vicious Strike, Vicious Flourish, Sword Ring, Stabbing Rush, Grisly Gain
-  - Wave Strike, Wave Flourish, Breaker Rush
+  - Wave Strike, Wave Flourish
 - **Back Burner** — Solar Ring, Blinding Rush, Light Smite, Dazzling Display or Prominence Flare.
 - **Brave Face**
   - Extended Family, Bridal Glow, Uncommon Grace
@@ -18,7 +18,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
 - **Burning Meteor**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Glowing Coal, Controlled Burn, Volcanic Crown
-  - Flash Fry, Hot Pot
+  - Hot Pot, Flash Fry, Volcanic Crown
 - **Carnal Pleasure**
   - Grisly Gain, Visceral Impact, Meat Grinder, Profuse Bleeding
   - Heart Breaker
@@ -60,10 +60,10 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
   - Flutter Strike, Flutter Flourish, Glamour Gain
 - **Killer Current**
-  - Tidal Ring, Slippery Slope
+  - Tidal Ring, Slippery Slope, Breaker Rush
   - Heaven Strike, Heaven Flourish
 - **King Tide**
-  - Wave Strike, Wave Flourish, Breaker Rush
+  - Wave Strike, Wave Flourish
   - Slippery Slope, Tidal Ring
   - Hydraulic Might, Geyser Spout, High Surf
 - **Local Climate**
@@ -94,7 +94,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
   - Heat Rush, Volcanic Crown
 - **Scalding Vapor**
-  - Tidal Ring, Slippery Slope
+  - Tidal Ring, Slippery Slope, Breaker Rush
   - Glowing Coal, Controlled Burn, Volcanic Crown
 - **Hermes Legendaries** — each needs a Hermes boon of its own Element, or 8 boons of that Element from any god. 
   - **Double Time** (Earth) — Nimble Limbs, Racing Thoughts, Winner's Circle or Stutter Step.
@@ -108,7 +108,7 @@ With the `InfusionSupport` setting on (off by default), each god's Infusion also
   - Heaven Strike, Heaven Flourish
   - Storm Ring, Thunder Rush (Thunder Blink with MoreDashBoons)
   - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
-- **Slippery Slope** — Wave Strike, Wave Flourish or Breaker Rush.
+- **Slippery Slope** — Wave Strike or Wave Flourish
 - **Smoldering Forge**
   - Flutter Strike, Flutter Flourish, Rapture Ring, Passion Rush, Glamour Gain
   - Furnace Blast, Anvil Ring, Smithy Rush

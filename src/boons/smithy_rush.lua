@@ -141,6 +141,7 @@ end
 ---@diagnostic disable-next-line: unused-local
 function mod.SmithyRushStart(weaponData, _args, _triggerArgs)
 	if weaponData and weaponData.Name == 'WeaponSprint' then
+		if mod.tuning.SmithyRush.StartEndOnly then return end
 		if game.CheckCooldown('BoonEditSmithyRushTrail', stutter_step_interval(mod.tuning.SmithyRush.TrailInterval)) then
 			smithy_rush_strike()
 		end
