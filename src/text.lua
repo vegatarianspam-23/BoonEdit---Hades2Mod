@@ -770,11 +770,9 @@ if boon_edit_on('CardioGain') then
 	boon_text({
 		Traits = {
 			HestiaManaBoon = {
-				Description = 'Whenever your {$Keywords.Attack} or {$Keywords.Special} deals damage, or you {$Keywords.Sprint}, restore {!Icons.Mana}.',
+				Description = 'Whenever your {$Keywords.Attack} or {$Keywords.Special} deals damage, restore {!Icons.Mana}. While you {$Keywords.Sprint}, restore that much every {#BoldFormatGraft}' ..
+					tostring(mod.tuning.CardioGain.SprintSecondsPerHit) .. ' Sec.{#Prev}, a little at a time.',
 			},
-		},
-		StatLines = {
-			BoonEditCardioGainSprintStatDisplay = { Name = 'Magick Restored on Sprint:', Index = 2 },
 		},
 	})
 end

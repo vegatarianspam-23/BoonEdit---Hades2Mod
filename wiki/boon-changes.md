@@ -9,7 +9,6 @@
 
 ## Apollo
 
-- **Easy Shot** — Piercing arrow damage increased to 100 / 120 / 140 / 160, and has a 20% chance to crit.
 - **Dazzling Display** — Nova Flourish also applies Daze. Daze rate bumped up to 100%, and rarity scaling improves Daze potency by +3% / +6% / +9% / +12%.
 - **Extra Dose** — Also applies to your special.
 - **Prominence Flare** — The flare also inflicts Daze on every foe it hits.
@@ -24,6 +23,10 @@
 - **Sanguinary Savor** (Legendary) — Additionally, whenever you inflict wounds or collect plasma, a falling blade strikes a nearby foe.
 - **Stabbing Rush** — Falling blades drop for the entire duration of your sprint.
 - **Sword Ring** — Each cast circle drops its own blades, so overlapping casts (Aspect of the Circle, Double Time) each strike a foe caught in more than one.
+
+## Artemis
+
+- **Easy Shot** — Piercing arrow damage increased to 100 / 120 / 140 / 160, and has a 20% chance to crit.
 
 ## Athena
 
@@ -78,7 +81,7 @@
 
 ## Hestia
 
-- **Cardio Gain** — Additionally, restores mana while sprinting.
+- **Cardio Gain** — Also restores mana while sprinting, trickling in one hit's worth every 0.4 seconds.
 - **Controlled Burn** — Also applies to omega attack.
 - **Snuffed Candle** replaced with: **Volcanic Crown**: when your Omega Cast fires, release a ring of 5 fireballs from the center that hit for 100 / 125 / 150 / 175 damage each bounce.
 - **Fire Away** replaced with **Burning Meteor** (Legendary): Fireball effects from Hestia are 50% larger and stronger, and inflict Scorch equal to the damage they deal.

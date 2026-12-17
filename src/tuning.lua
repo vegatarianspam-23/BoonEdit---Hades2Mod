@@ -862,7 +862,7 @@ mod.tuning.BurningMeteor = {
 }
 
 mod.tuning.CardioGain = {
-	SprintManaGain = 1.0,
+	SprintSecondsPerHit = 0.4,
 }
 
 mod.tuning.VolcanicCrown = {

@@ -108,7 +108,7 @@ tuning_override_keys = {
 
 	{ 'PassionRush.TrailInterval', 'Seconds between trail hits' },
 
-	{ 'CardioGain.SprintManaGain', 'Magick per second sprinting' },
+	{ 'CardioGain.SprintSecondsPerHit', 'Seconds of sprinting to restore the Magick of one hit' },
 
 	{ 'VolcanicCrown.FireballDamage', 'Fireball damage by rarity' },
 	{ 'VolcanicCrown.PomDamage', 'Damage per Pom level' },
