@@ -86,6 +86,8 @@ tuning_override_keys = {
 	{ 'CryoPounder.ShatterDamage', 'Icy shatter damage' },
 	{ 'CryoPounder.EndFreeze', 'Glow blasts end Freeze (cooldown kept)' },
 
+	{ 'CoffinNail.BladeDamage', 'Falling blade bonus damage' },
+
 	{ 'SeismicHammer.RechargeReduction', 'Seconds of cooldown removed' },
 	{ 'SeismicHammer.OmegaCastReducesCooldowns', 'Omega Cast also reduces cooldowns' },
 	{ 'SeismicHammer.ArmingBlasts', 'Hephaestus blasts that erupt your Cast' },

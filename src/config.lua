@@ -112,6 +112,7 @@ local config = {
       CarnalPleasure = true;
       ChainReaction = true;
       CherishedHeirloom = true;
+      CoffinNail = true;
       CryoPounder = true;
       CuttingEdge = true;
       EcstaticObsession = true;

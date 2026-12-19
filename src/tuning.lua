@@ -100,6 +100,10 @@ mod.tuning.CuttingEdge = {
 	BladeSpacing = 0.3,
 }
 
+mod.tuning.CoffinNail = {
+	BladeDamage = 50,
+}
+
 mod.tuning.EcstaticObsession = {
 	Alt = false,
 

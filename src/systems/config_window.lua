@@ -36,6 +36,7 @@ local CONFIG_DUO_GODS = {
 	CarnalPleasure = { 'Aphrodite', 'Ares' },
 	ChainReaction = { 'Hephaestus', 'Hestia' },
 	CherishedHeirloom = { 'Demeter', 'Hera' },
+	CoffinNail = { 'Ares', 'Hephaestus' },
 	CryoPounder = { 'Demeter', 'Hephaestus' },
 	CuttingEdge = { 'Apollo', 'Ares' },
 	EcstaticObsession = { 'Aphrodite', 'Hera' },

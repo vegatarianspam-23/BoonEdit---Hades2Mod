@@ -122,6 +122,7 @@
 - **Burning Desire** — additionally lifts the ceiling on Scorch, from vanilla's 999.
 - **Chain Reaction** (Hestia × Hephaestus) — New Effect: Hephaestus blasts (and More Duos' Land Mine) have a 25% chance to skip their recharge.
 - **Carnal Pleasure** (Aphrodite × Ares) — Reworked: each Plasma collected counts as using 10 Magick for all effects that trigger on Magick use (Heart Breaker, Power Surge, Cinerary Circle, Righteous Pike), and Heartthrob blasts grow 1% in size for each Plasma you have.
+- **Coffin Nail** (Hephaestus × Ares) — Falling blades from Ares deal +50 damage instead of +25.
 - **Cherished Heirloom** (Demeter × Hera) — Every keepsake is upgraded by one rarity this night, and your current one is refreshed at its new rarity. Additionally, choose another to keep for the rest of the night on pickup. Zagreus' Journey support is experimental and off by default (`Experimental.Mods.WrathOfOlympus` in config).
 - **Cryo Pounder** (Demeter × Hephaestus) — Reworked: blasts and projectiles that inflict Glow (from Furnace Blast, Anvil Ring or Smithy Rush) deal 50% extra damage to Frozen foes and shatter them like Winter Harvest, dealing 100 damage to nearby foes.
 - **Ecstatic Obsession** replaced with **Nervous Wreck** (Aphrodite x Hera): same effect as before (as Aphrodite's legendary), but kept Ecstatic Obession's old requirements.
