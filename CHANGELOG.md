@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Cardio Gain: sprinting still trickles Magick, now metered to one hit's worth every 0.4 seconds, so it scales with rarity and Poms like the default hit value.
+- Coffin Nail: falling blades from Ares now deal +50 damage (was +25).
+
+## [1.7.2] - 2026-12-14
+
 ### Added
 
 - Aromatic Phial: until you use your next fountain, a fountain room is always offered when one can appear, like Wishing Well (`AromaticPhial.FountainGuarantee`, on by default).
@@ -14,8 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Adjusted offer requirements for Shocking Loss and Burning Meteor.
 - Breaker Rush: reworked, splash circle now deals damage and applies froth but does not create additional wave or count as a splash boon. Old version kept in the tuning override file with `BreakerRush.Alt = true`.
-- Cardio Gain: sprinting still trickles Magick, now metered to one hit's worth every 0.4 seconds, so it scales with rarity and Poms like the default hit value.
-- Coffin Nail: falling blades from Ares now deal +50 damage (was +25).
 - Smithy Rush: now strikes only when your dash starts and when you stop sprinting, instead of repeatedly while you sprint. Old version kept in the tuning override file with `SmithyRush.StartEndOnly = false`.
 
 ## [1.7.1] - 2026-12-13
@@ -401,6 +406,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.7.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.1...1.7.2
 [1.7.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.0...1.7.1
 [1.7.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.3...1.7.0
 [1.6.3]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.6.2...1.6.3
