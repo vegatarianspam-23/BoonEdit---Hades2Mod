@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-29
+
 ### Added
 
 - Naglfar Wake (experimental): new Daedalus Hammer upgrade for the Argent Skull's Aspect of Hel. Your Specials (and Omega Specials) trigger the effects of your dash boon along their path. Only offered while you have a dash boon.
@@ -417,6 +419,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.8.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.8.0...1.8.1
 [1.8.0]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.2...1.8.0
 [1.7.2]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.1...1.7.2
 [1.7.1]: https://github.com/vegatarianspam-23/BoonEdit---Hades2Mod/compare/1.7.0...1.7.1
