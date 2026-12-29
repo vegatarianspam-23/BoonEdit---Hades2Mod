@@ -43,6 +43,24 @@ mod.tuning.HiddenKnives = {
 	RingDegrees = 360,
 }
 
+mod.tuning.NaglfarWake = {
+	Projectiles = { 'ProjectileLobSpecialBounce', 'ProjectileLobGunRift' },
+
+	SprintBoons = true,
+
+	FollowInterval = 0.03,
+	AnchorLinger = 3.5,
+
+	SprintInterval = 0.1,
+	DashInterval = 0.4,
+	GigarosInterval = 0.4,
+	TrailSpan = 0.8,
+
+	EffectRadius = 250,
+	StormRefresh = 0.3,
+	WaveRearm = 0.7,
+}
+
 mod.tuning.RisingHelix = {
 	MaxDamageBonus = 0.50,
 }
@@ -1228,6 +1246,13 @@ mod.tuning.MoreDashBoons = {
 	},
 
 	SavorSpeedCap = false,
+}
+
+mod.tuning.ZagreusJourney = {
+	SkellyHitch = true,
+	HitchAmount = 0.30,
+	ShareFullHits = true,
+	IgnoreHitchDamage = true,
 }
 
 mod.tuning.WrathOfOlympus = {

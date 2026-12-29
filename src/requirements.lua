@@ -353,6 +353,10 @@ BOON_EDIT_REQUIREMENTS = {
 		Group('PoseidonCoreTraits'),
 		Group('SWuFirePuddleTraits'),
 	} } },
+	{ Trait = 'DoubleMassiveAttackBoon', Set = { OneFromEachSet = {
+		{ 'HephaestusWeaponBoon', 'HephaestusSpecialBoon', If('HephaestusSprintBoon', { '!SmithyRush' }) },
+		Group('HestiaCoreTraits'),
+	} } },
 	{ Trait = 'MassiveCastBoon', When = { 'SeismicHammer' }, Set = { OneFromEachSet = {
 		Group('HephaestusMassiveTraits'),
 		Group('SWuPoseidonSupport2Traits'),
@@ -397,19 +401,13 @@ BOON_EDIT_REQUIREMENTS = {
 	{ Trait = 'LuckyBoon', Patch = function(requirement) boon_edit_success_rate(requirement.OneOf) end },
 }
 
-for _, traitName in ipairs({ 'MassiveDamageBoon', 'MassiveKnockupBoon', 'DoubleMassiveAttackBoon', 'BlindClearBoon', 'ClearRootBoon' }) do
+for _, traitName in ipairs({ 'MassiveDamageBoon', 'MassiveKnockupBoon', 'BlindClearBoon', 'ClearRootBoon' }) do
 	table.insert(BOON_EDIT_REQUIREMENTS, {
 		Trait = traitName,
 		When = traitName == 'ClearRootBoon' and { 'SmithyRush', '!CryoPounder' } or { 'SmithyRush' },
 		Patch = function(requirement) boon_edit_without(requirement, 'HephaestusSprintBoon') end,
 	})
 end
-
-table.insert(BOON_EDIT_REQUIREMENTS, {
-	Trait = 'DoubleMassiveAttackBoon',
-	When = MoreDash,
-	Patch = function(requirement) boon_edit_with(requirement, 'SWuVolcanicBlinkBoon', 'HephaestusSpecialBoon') end,
-})
 
 
 local function rolls(name, chance)
@@ -527,13 +525,6 @@ end
 function boon_edit_without(requirement, traitName)
 	for _, list in ipairs(explicit_lists(requirement, group_names())) do
 		boon_list_set(list, traitName, false)
-	end
-end
-
-
-function boon_edit_with(requirement, traitName, beside)
-	for _, list in ipairs(explicit_lists(requirement, group_names())) do
-		if game.Contains(list, beside) then boon_list_set(list, traitName, true, beside) end
 	end
 end
 

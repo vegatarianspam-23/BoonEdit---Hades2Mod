@@ -234,6 +234,10 @@ tuning_override_keys = {
 	{ 'EnduringCoil.FuseMultiplier', 'Fuse multiplier' },
 	{ 'HiddenHelix.ExtraProjectiles', 'Extra projectiles' },
 	{ 'HiddenKnives.RingDegrees', 'Spread in degrees' },
+	{ 'NaglfarWake.SprintBoons', 'Works with boons that only act while you Sprint (Heat, Frigid, Nexus and Blinding Rush, and Breaker Rush with its rework off)' },
+	{ 'NaglfarWake.DashInterval', 'Seconds between bursts of boons that trigger once per dash' },
+	{ 'NaglfarWake.GigarosInterval', 'Seconds between Gigaros Dash sweeps' },
+	{ 'NaglfarWake.WaveRearm', 'Seconds before Breaker Rush can hit again (SprintBoons on, rework off)' },
 	{ 'RisingHelix.MaxDamageBonus', 'Most damage bonus' },
 	{ 'WhirlingHelix.SpeedMultiplier', 'Speed multiplier' },
 
@@ -269,4 +273,9 @@ tuning_override_keys = {
 	{ 'WrathOfOlympus.Offers.HestiaWrathBoon', "Cindered Ritual offer requirements" },
 	{ 'WrathOfOlympus.Offers.PoseidonWrathBoon', "Trident Squall offer requirements" },
 	{ 'WrathOfOlympus.Offers.ZeusWrathBoon', "Spurned Patriarch offer requirements" },
+
+	{ 'ZagreusJourney.SkellyHitch', "Skelly's companion summon can be Hitched" },
+	{ 'ZagreusJourney.HitchAmount', 'Share of the damage Skelly takes that other Hitched foes take' },
+	{ 'ZagreusJourney.ShareFullHits', 'Your hits on Skelly are shared at full strength (off: only the 5% he takes)' },
+	{ 'ZagreusJourney.IgnoreHitchDamage', "Skelly doesn't take Hitch damage from other foes" },
 }

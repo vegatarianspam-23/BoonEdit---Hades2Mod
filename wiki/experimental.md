@@ -12,6 +12,8 @@ Each entry can be switched on in the config, under `Experimental`.
 - **Hidden Knives** (Dagger) — Fires in a Spiral pattern around you (like Spiral Knives in EA-launch), with extra knives. Firing angle overridden by Sureshot Flurry if also held.
 - **Enduring Coil** (Torch) — Special projectiles last +100% longer (double) rather than adding a flat +2 Sec., and applies to the regular special projectile as well.
 - **Hidden Helix** (Torch) — Gain +2 extra projectiles instead of +1.
+- **Naglfar Wake** (Argent Skull, Aspect of Hel) — New upgrade: your Specials and Omega Specials trigger the effects of your dash boon along their path.
+  - Only offered while you have a dash boon: any god's Rush boon, Gigaros Dash (Hades).
 - **Rising Helix** (Torch) — Makes bonus damage increased to 50%.
 - **Whirling Helix** (Torch) — Projectile speed bonus increased to 100%.
 
@@ -34,10 +36,13 @@ Each entry can be switched on in the config, under `Experimental`.
 - **MoreDashBoons** (`Experimental.Mods.MoreDashBoons`, needs zerp-More_Dash_Boons installed) — compatibility only.
   - **Flame Blink** — counts as a fireball from Hestia (Burning Meteor, Scalding Vapor) and its lava pools count as fire puddles (Hot Spring).
   - **Thunder Blink** — counts as a chain-lightning boon (Master Conductor, Electric Overload, Storm Front).
-  - **Volcanic Blink** — counts as a Hephaestus blast boon for offer requirements (Seismic Hammer, Chain Reaction, Land Mine).
+  - **Volcanic Blink** — counts as a Hephaestus blast boon for offer requirements (Seismic Hammer, Land Mine, Volcanic Eruption)
   - **Flutter Blink** and **Wave Blink** — repeat with Ripple Effect.
   - **Bloody Blink** — blade rifts seek with Hostile Environment.
   - **Sworn Blink** — compatible with MoreDuos Volcanic Rift.
+
+- **ZagreusJourney** (`Experimental.Mods.ZagreusJourney`, needs NikkelM-Zagreus_Journey installed)
+  - **Skelly** (companion summon) — can be Hitch-afflicted by your boons like any foe, so damage he takes is shared with other Hitch-afflicted foes. Your own hits on him are shared at full strength, though he still only takes 5% of them himself. He doesn't take Hitch damage.
 
 ## Keepsakes
 - **Concave Stone** (Echo) — New Effect: Chance to copy your next Boon or Hammer reward instead.

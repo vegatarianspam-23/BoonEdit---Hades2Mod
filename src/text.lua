@@ -1044,6 +1044,19 @@ if boon_edit_on('HiddenKnives') then
 	})
 end
 
+if boon_edit_on('NaglfarWake') then
+	boon_text({
+		Traits = {
+			SWuNaglfarWakeTrait = {
+				InheritFrom = 'BaseBoonMultiline',
+				DisplayName = 'Naglfar Wake',
+				Description = 'Your {$Keywords.SpecialSet} trigger the effects of your {$Keywords.Dash} boon along their path, ' ..
+					'without using {!Icons.Mana}.',
+			},
+		},
+	})
+end
+
 if boon_edit_on('MoreDashBoons') then
 	local function blink(name, tweaked, original)
 		return { InheritFrom = 'BaseBoonMultiline', DisplayName = name, Description = more_dash_rework_on() and tweaked or original or tweaked }

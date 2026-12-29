@@ -166,6 +166,7 @@ local config = {
       EnduringCoil = false;
       HiddenHelix = false;
       HiddenKnives = false;
+      NaglfarWake = false;
       PharaohEtchings = false;
       ReaperKnives = false;
       RisingHelix = false;
@@ -195,6 +196,7 @@ local config = {
       WrathOfOlympus = false;
       MoreDashBoons = false;
       HermesDuos = false;
+      ZagreusJourney = false;
     };
   };
 }

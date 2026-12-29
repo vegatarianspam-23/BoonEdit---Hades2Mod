@@ -165,6 +165,7 @@ function prefix_SetupMap()
 	distress_call_reset()
 	boon_edit_sync_groups()
 	more_dash_sync()
+	naglfar_wake_sync()
 	ripple_effect_snapshot_wrap()
 	boon_patches_reconcile()
 	more_dash_projectiles()
@@ -1294,13 +1295,16 @@ import 'hammeredit/whirling_helix.lua'
 
 import 'systems/hermes_legendaries.lua'
 import 'systems/mod_support.lua'
+import 'systems/skelly_hitch.lua'
 import 'systems/more_dash_boons.lua'
 import 'systems/recharges.lua'
 import 'systems/scythe_slows.lua'
 import 'systems/shared_wealth_on_trade.lua'
+import 'systems/spawn_guard.lua'
 import 'systems/multihit_limits.lua'
 import 'systems/combat_text_stack.lua'
 import 'systems/sprint_follows_speed.lua'
+import 'hammeredit/naglfar_wake.lua'
 import 'systems/config_window.lua'
 
 boon_patches_reconcile()

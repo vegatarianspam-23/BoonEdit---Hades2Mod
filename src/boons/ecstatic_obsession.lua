@@ -78,14 +78,54 @@ once('EcstaticObsession', function()
 		return base(triggerArgs)
 	end)
 
+	modutil.mod.Path.Wrap('CalculateDamageMultipliers', function(base, attacker, victim, weaponData, triggerArgs)
+		return obsession_weak_stand_in(attacker, victim, function()
+			return base(attacker, victim, weaponData, triggerArgs)
+		end)
+	end)
+
 	modutil.mod.Path.Wrap('CalculateCritChance', function(base, attacker, victim, weaponData, triggerArgs)
-		local chance = base(attacker, victim, weaponData, triggerArgs)
+		local chance = obsession_weak_stand_in(attacker, victim, function()
+			return base(attacker, victim, weaponData, triggerArgs)
+		end)
 		if not obsession_crit_target(attacker, victim) then return chance end
 		chance = (chance or 0) + mod.tuning.EcstaticObsession.CritBonus
 		if triggerArgs then triggerArgs.CritChance = chance end
 		return chance
 	end)
 end)
+
+
+function obsession_weak_stand_in(attacker, victim, call)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or attacker ~= hero or not victim or not victim.BoonEditCharmWeak or victim.IsDead then
+		return call()
+	end
+
+	local active = victim.ActiveEffects
+	local vulnerable = victim.VulnerabilityEffects
+	local addEffect = active == nil or active.WeakEffect == nil
+	local addVulnerable = vulnerable == nil or vulnerable.Weak == nil
+	if addEffect then
+		victim.ActiveEffects = active or {}
+		victim.ActiveEffects.WeakEffect = 1
+	end
+	if addVulnerable then
+		victim.VulnerabilityEffects = vulnerable or {}
+		victim.VulnerabilityEffects.Weak = true
+	end
+
+	local ok, result = pcall(call)
+
+	if addEffect then
+		if active then active.WeakEffect = nil else victim.ActiveEffects = nil end
+	end
+	if addVulnerable then
+		if vulnerable then vulnerable.Weak = nil else victim.VulnerabilityEffects = nil end
+	end
+	if not ok then error(result, 0) end
+	return result
+end
 
 
 function obsession_crit_target(attacker, victim)
@@ -134,11 +174,43 @@ local function obsession_attacker_charmed(attacker)
 end
 
 
+local function obsession_hero_hit(attacker, victim)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	return hero ~= nil and attacker == hero and victim ~= nil and victim ~= hero
+end
+
+
+local function obsession_charm_label(unit)
+	local parts = {}
+	if unit.BoonEditCharmed then table.insert(parts, 'BoonEdit') end
+	if unit.BoonEditSoftCharmed then table.insert(parts, 'Soft') end
+	if unit.Charmed then table.insert(parts, 'Charmed') end
+	if unit.ObjectId and game.IsCharmed({ Id = unit.ObjectId }) then table.insert(parts, 'Engine') end
+	if #parts == 0 then return 'none' end
+	return table.concat(parts, '+')
+end
+
+
+local function obsession_incoming_label(unit)
+	local names = {}
+	for _, modifier in ipairs(unit.IncomingDamageModifiers or {}) do
+		table.insert(names, tostring(modifier.Name))
+	end
+	return table.concat(names, '; ')
+end
+
+
 once('EcstaticObsessionDebug', function()
 	if not boon_edit_on('EcstaticObsession') then return end
 
 	modutil.mod.Path.Wrap('CalculateDamageMultipliers', function(base, attacker, victim, weaponData, triggerArgs)
+		local baseDamage = triggerArgs and triggerArgs.DamageAmount
 		local multipliers = base(attacker, victim, weaponData, triggerArgs)
+		if mod.tuning.EcstaticObsession.Debug and triggerArgs and obsession_hero_hit(attacker, victim) then
+			triggerArgs.BoonEditDebugBase = baseDamage
+			triggerArgs.BoonEditDebugMultiplier = multipliers
+			triggerArgs.BoonEditDebugReduction = game.damageReductionMultipliers
+		end
 		if mod.tuning.EcstaticObsession.Debug and obsession_attacker_charmed(attacker) then
 			obsession_debug('charmed hit: ' .. obsession_unit_label(attacker) .. ' -> ' .. obsession_unit_label(victim)
 				.. ' weapon=' .. tostring(triggerArgs and triggerArgs.SourceWeapon)
@@ -148,6 +220,30 @@ once('EcstaticObsessionDebug', function()
 				.. ' | attacker ' .. obsession_unit_state(attacker))
 		end
 		return multipliers
+	end)
+
+	modutil.mod.Path.Wrap('DamageEnemy', function(base, victim, triggerArgs)
+		if mod.tuning.EcstaticObsession.Debug and triggerArgs
+			and obsession_hero_hit(triggerArgs.AttackerTable, victim) then
+			local health = victim.Health
+			local result = base(victim, triggerArgs)
+			obsession_debug('hero hit: ' .. obsession_unit_label(victim)
+				.. ' charm=' .. obsession_charm_label(victim)
+				.. ' weapon=' .. tostring(triggerArgs.SourceWeapon)
+				.. ' projectile=' .. tostring(triggerArgs.SourceProjectile)
+				.. ' effect=' .. tostring(triggerArgs.EffectName)
+				.. ' base=' .. tostring(triggerArgs.BoonEditDebugBase)
+				.. ' multiplier=' .. tostring(triggerArgs.BoonEditDebugMultiplier)
+				.. ' reduction=' .. tostring(triggerArgs.BoonEditDebugReduction)
+				.. ' pure=' .. tostring(triggerArgs.PureDamage == true)
+				.. ' crit=' .. tostring(triggerArgs.IsCrit == true)
+				.. ' final=' .. tostring(triggerArgs.DamageAmount)
+				.. ' health=' .. tostring(health) .. '->' .. tostring(victim.Health)
+				.. ' armor=' .. tostring(victim.HealthBuffer)
+				.. ' incoming=[' .. obsession_incoming_label(victim) .. ']')
+			return result
+		end
+		return base(victim, triggerArgs)
 	end)
 end)
 
@@ -221,6 +317,7 @@ CHARM_MODIFIER_NAME = 'BoonEditObsessionCharmed'
 
 
 function obsession_release(unit)
+	unit.BoonEditCharmWeak = nil
 	if not unit.BoonEditCharmed then return end
 	unit.BoonEditCharmed = nil
 	if unit.ObjectId then
@@ -288,6 +385,7 @@ function obsession_soft_charm_end(unit, duration)
 	if not unit then return end
 
 	unit.BoonEditSoftCharmed = nil
+	unit.BoonEditCharmWeak = nil
 	game.RemoveOutgoingDamageModifier(unit, SOFT_CHARM_MODIFIER_NAME)
 end
 
@@ -487,6 +585,9 @@ function obsession_take(victim, effectName)
 	if obsession_charmable(victim) then
 		if not obsession_charm_ready(victim) then return end
 		obsession_charm(victim)
+		if victim.BoonEditCharmed or victim.BoonEditSoftCharmed then
+			victim.BoonEditCharmWeak = true
+		end
 	elseif not obsession_interrupt(victim) then
 		return
 	end

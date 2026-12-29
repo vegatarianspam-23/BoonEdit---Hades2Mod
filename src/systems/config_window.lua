@@ -25,6 +25,7 @@ local CONFIG_LABELS = {
 	AnkhSwapSecondaries = 'Ankh Scepter: Attack draws foes in, Special launches shades',
 	PharaohEtchings = 'Pharaoh Etchings: longer field instead of Omega Special shades',
 	HermesDuos = 'HermesDuos support',
+	ZagreusJourney = "Zagreus' Journey support (Skelly's summon can be Hitched)",
 	ArachneDresses = "Arachne's dresses return while you have Armor",
 }
 

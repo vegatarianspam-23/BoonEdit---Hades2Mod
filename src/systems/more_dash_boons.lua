@@ -1528,10 +1528,11 @@ function mod.SWuBlindingBlink(enemy, functionArgs, triggerArgs)
 	end
 	if not enemy or not enemy.ObjectId or enemy.IsDead then return end
 
-	if not more_dash_blind_ready() then return end
+	local free = naglfar_wake_fired(triggerArgs)
+	if not free and not more_dash_blind_ready() then return end
 	local cooldown = functionArgs.Cooldown * game.GetTotalHeroTraitValue('OlympianRechargeMultiplier', { IsMultiplier = true })
 	if not game.CheckCooldown('ApolloSuperBlind' .. tostring(enemy.ObjectId), cooldown) then return end
-	if not more_dash_pay('SWuBlindingBlinkBoon') then return end
+	if not free and not more_dash_pay('SWuBlindingBlinkBoon') then return end
 
 	local blind = game[MORE_DASH_GUID] and game[MORE_DASH_GUID].SuperBlind
 	if blind then game.thread(blind, enemy, functionArgs, triggerArgs) end

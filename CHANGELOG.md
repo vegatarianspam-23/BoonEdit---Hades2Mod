@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Naglfar Wake (experimental): new Daedalus Hammer upgrade for the Argent Skull's Aspect of Hel. Your Specials (and Omega Specials) trigger the effects of your dash boon along their path. Only offered while you have a dash boon.
+- Zagreus' Journey support (experimental): Skelly's companion summon can now be Hitch-afflicted by your boons like any foe, so damage he takes is shared with other Hitch-afflicted foes. Off by default, turn it on with `Experimental.Mods.ZagreusJourney`.
+
+### Fixed
+
+- Ecstatic Obsession: foes Charmed in place of Weak still count as Weak for your damage while Charmed, so Weak bonuses like Sweet Surrender and Origination no longer drop off when the Charm removes their Weak.
+
 ## [1.8.0] - 2026-12-18
 
 ### Changed
